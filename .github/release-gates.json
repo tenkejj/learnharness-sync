@@ -14,5 +14,5 @@
   "existing_user_import_verified": true,
   "physical_alpha_validation_documented": true,
   "dependency_security_review_verified": true,
-  "dependency_redistribution_verified": false
+  "dependency_redistribution_verified": true
 }

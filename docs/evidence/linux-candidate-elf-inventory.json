@@ -1,5 +1,5 @@
 {
-  "appimage_sha256": "eb8a4c89369c19ade0761a28d503bad6a4aff0d89331937f7b8282830b924c0c",
+  "appimage_sha256": "fe6e2ab2bfeda5b3e7deb0c8ffb3fc4a325f10bdbaa56f16d9e400fd00c00abd",
   "elf_files": [
     {
       "path": "AppRun.wrapped",
@@ -9,8 +9,8 @@
     },
     {
       "path": "usr/bin/learnharness-sync",
-      "sha256": "fb7ce37c3d3aa0b621f8b5acda4a3aed41ce7e197d545a274dd029a89c6e71ad",
-      "build_id": "0b6cb75ea7d9c0054ea1a58f87ec41061b525bc1",
+      "sha256": "cbe205e410a28803e82cb6ec3d5c613eca0af8975aae9de7d4650c064a56c7db",
+      "build_id": "e018c3095f3e92b1e1ce6431081d14309c9669e0",
       "host_matches": []
     },
     {

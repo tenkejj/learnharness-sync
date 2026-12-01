@@ -39,7 +39,8 @@ for artifact in artifacts:
             for p in stage.glob('*.tar.*'): p.unlink()
         else:
             subprocess.run(['bsdtar','-xf',str(artifact),'-C',str(stage)],check=True)
-        notices = stage / 'usr/lib/LearnHarness Sync/licenses/third-party'
+        payload_root = stage / 'squashfs-root' if artifact.suffix == '.AppImage' else stage
+        notices = payload_root / 'usr/lib/LearnHarness Sync/licenses/third-party'
         for name in ('manifest.json', 'LICENSES-and-MPL-sources.tar.gz', 'SOURCE_OFFER.txt'):
             packaged = notices / name
             prepared = root / 'packaging/third-party' / name

@@ -19,9 +19,9 @@ neither is a passed release test.
 - [x] Third-party versions, licenses, available notices and a corresponding
   source offer are prepared for inclusion in the installers.
 - [x] Native, frontend and Python regressions passed on the release source.
-- [ ] Final AppImage, DEB and RPM were built, extracted, checked for notices,
+- [x] Final AppImage, DEB and RPM were built, extracted, checked for notices,
   private artifacts and credentials, and their checksums generated.
-- [ ] Public AppImage smoke and installer qualification passed on the final
+- [x] Public AppImage smoke and installer qualification passed on the final
   artifacts.
 - [ ] Git tag, GitHub public prerelease and binary/checksum uploads are verified.
 
