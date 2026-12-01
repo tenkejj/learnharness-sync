@@ -2,6 +2,8 @@
 
 Use the **same checksummed candidate** on the PC and laptop. This is a private physical-test package, not a public release. The transfer folder is `build/physical-070/` in the development checkout. Its six files are:
 
+For continuation after the reported Super+W failure, use the separate rebuilt `build/physical-070-fixed/` folder and the [retained-profile commands](TWO_DEVICE_ACCEPTANCE.md#continue-the-retained-foxhound-and-sheikah-profiles). Keep the original folder available because `rebind` verifies it before updating the disposable runner markers. The new bundle's `SHA256SUMS` digest is recorded in its [candidate evidence](evidence/physical-070-fixed-candidate-2026-12-01.md). Neither folder is a public release asset.
+
 | File | Purpose |
 |---|---|
 | `LearnHarness-Sync_0.2.0-alpha.1_amd64.AppImage` | Ordinary desktop candidate; no test console |

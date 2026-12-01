@@ -1,7 +1,7 @@
 # LearnHarness Sync
 <!-- impeccable:product-schema 1 -->
 ## Platform
-web
+Linux desktop
 Desktop control center for Linux, backed by a local engine.
 ## Stack
 Tauri 2, Rust/Quinn/rustls/Tokio/mdns-sd, React and TypeScript. One desktop process owns the native engine. Python code remains behavioral reference only. Linux is the initial build target.
@@ -10,10 +10,10 @@ LearnHarness users alternating laptop and desktop on Omarchy, including offline 
 ## Product Purpose
 Private, local-first synchronization for LearnHarness, with immutable histories and explicit divergence.
 ## Capabilities and Constraints
-Never overwrite active data. Never modify production data, system services or existing launcher in this session. Unsupported lifecycle integrations fail closed. Use synthetic fixtures for tests. Product copy is English.
+Never overwrite active data or silently adopt an ordinary LearnHarness profile. Managed 0.6.1 and 0.7.0 profiles use explicit consent, quarantine, backed-up Apply and application readback for a narrow verified data contract. Keep credentials local. Provider authentication, existing-user import and physical reverse acceptance remain release blockers. Use disposable profiles for tests. Product copy is English.
 ## Brand Commitments
 LearnHarness Sync. Canonical approved PNGs in assets/brand, unchanged. Black, white and gray. Unofficial community companion.
 ## Product Principles
 Preserve recoverability; report uncertainty; use causal ancestry; do not fabricate connectivity.
 ## Evidence on Hand
-A complete explicit user brief in PROMPT_FOR_CODEX.md; approved bitmap branding. No authorized production integration or second-machine access.
+The owner reported secure physical pairing and A→B display readback of four LearnHarness 0.7.0 messages and a folder on foxhound/sheikah. Super+W closure blocked automated verification; B→A remains unverified. See docs/evidence/physical-070-owner-report-2026-12-01.md. Packaged A→B→A tests on one host do not certify physical completion.

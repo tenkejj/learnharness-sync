@@ -52,10 +52,13 @@ preserved versions. Expanding a preserved version reads its verified invented
 note. Technical identifiers need a further explicit details expansion. Restore
 retains the exact existing confirmation phrase and backs up current test data.
 
-Settings contains device name, reduced motion, About, Advanced diagnostics and
-opt-in Developer Mode for manual invented notes. No real-data operation is offered.
-A persistent footer says real LearnHarness synchronization is not enabled and
-that both applications must remain open.
+The main navigation includes a LearnHarness workspace for the isolated managed
+profile, explicit send and Apply actions, and recovery status. Home links to it
+when a supported upstream AppImage is detected. Settings contains device name,
+reduced motion, About, Advanced diagnostics and opt-in Developer Mode for
+manual invented notes. The workspace states that provider authentication and
+existing-profile import are not yet qualified. Both Sync applications must
+remain open for a transfer.
 
 ## Accessibility and motion
 

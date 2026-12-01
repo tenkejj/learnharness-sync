@@ -269,35 +269,17 @@ fn merge_chat(old: &[u8], new: &[u8]) -> Result<Vec<u8>> {
             .and_then(serde_json::Value::as_array)
             .cloned()
             .unwrap_or_default();
-        let mut rows = Vec::new();
-        let additions = right
+        let incoming_rows = right
             .get(field)
             .and_then(serde_json::Value::as_array)
             .cloned()
             .unwrap_or_default();
-        let mut by_id = std::collections::BTreeMap::new();
-        for row in local_rows {
-            let id = stable_row_id(field, identity, &row)?;
-            ensure!(
-                !by_id.contains_key(&id),
-                "Duplicate local conversation metadata identity"
-            );
-            by_id.insert(id, row.clone());
-            rows.push(row);
-        }
-        for row in additions {
-            let id = stable_row_id(field, identity, &row)?;
-            if let Some(previous) = by_id.get(&id) {
-                ensure!(
-                    previous == &row,
-                    "Conflicting edit to a conversation record; both histories were preserved"
-                );
-            } else {
-                by_id.insert(id, row.clone());
-                rows.push(row);
-            }
-        }
-        left[field] = serde_json::Value::Array(rows);
+        left[field] = serde_json::Value::Array(merge_ordered_rows(
+            field,
+            identity,
+            &local_rows,
+            &incoming_rows,
+        )?);
     }
     let left_updated = left
         .get("updatedAt")
@@ -309,6 +291,68 @@ fn merge_chat(old: &[u8], new: &[u8]) -> Result<Vec<u8>> {
         .unwrap_or("");
     left["updatedAt"] = serde_json::Value::String(left_updated.max(right_updated).to_owned());
     Ok(serde_json::to_vec(&left)?)
+}
+
+fn merge_ordered_rows(
+    field: &str,
+    identity: &str,
+    local: &[serde_json::Value],
+    incoming: &[serde_json::Value],
+) -> Result<Vec<serde_json::Value>> {
+    use std::collections::{BTreeMap, BTreeSet};
+    let mut rows = BTreeMap::<String, serde_json::Value>::new();
+    let mut edges = BTreeMap::<String, BTreeSet<String>>::new();
+    let mut indegree = BTreeMap::<String, usize>::new();
+    for source in [local, incoming] {
+        let mut seen = BTreeSet::new();
+        let mut prior: Option<String> = None;
+        for row in source {
+            let id = stable_row_id(field, identity, row)?;
+            ensure!(
+                seen.insert(id.clone()),
+                "Duplicate conversation record identity"
+            );
+            if let Some(existing) = rows.get(&id) {
+                ensure!(
+                    existing == row,
+                    "Conflicting edit to a conversation record; both histories were preserved"
+                );
+            } else {
+                rows.insert(id.clone(), row.clone());
+                indegree.insert(id.clone(), 0);
+            }
+            if let Some(before) = prior {
+                if edges.entry(before).or_default().insert(id.clone()) {
+                    *indegree.get_mut(&id).expect("known row") += 1;
+                }
+            }
+            prior = Some(id);
+        }
+    }
+    // Both histories impose their original order. Lexical identity breaks ties
+    // between independent additions so the result is the same on either peer.
+    let mut ready: BTreeSet<String> = indegree
+        .iter()
+        .filter_map(|(id, count)| (*count == 0).then_some(id.clone()))
+        .collect();
+    let mut ordered = Vec::with_capacity(rows.len());
+    while let Some(id) = ready.pop_first() {
+        ordered.push(rows.remove(&id).expect("known row"));
+        if let Some(after) = edges.get(&id) {
+            for next in after {
+                let count = indegree.get_mut(next).expect("known row");
+                *count -= 1;
+                if *count == 0 {
+                    ready.insert(next.clone());
+                }
+            }
+        }
+    }
+    ensure!(
+        rows.is_empty(),
+        "Conversation order conflicts; both histories were preserved"
+    );
+    Ok(ordered)
 }
 
 fn stable_row_id(field: &str, key: &str, row: &serde_json::Value) -> Result<String> {
@@ -460,7 +504,14 @@ fn merge_positions(old: &[u8], new: &[u8]) -> Result<Vec<u8>> {
         .and_then(serde_json::Value::as_object)
         .context("Invalid incoming graph layout")?;
     for (id, point) in rp {
-        lp.entry(id.clone()).or_insert_with(|| point.clone());
+        if let Some(local) = lp.get(id) {
+            ensure!(
+                local == point,
+                "Conflicting graph layout; both histories were preserved"
+            );
+        } else {
+            lp.insert(id.clone(), point.clone());
+        }
     }
     let updated = left["updatedAt"]
         .as_str()

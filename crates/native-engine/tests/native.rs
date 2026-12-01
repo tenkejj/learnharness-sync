@@ -184,6 +184,70 @@ fn managed_merge_preserves_both_chat_branches_and_rejects_identity_edits() -> Re
     Ok(())
 }
 
+#[test]
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+fn managed_merge_preserves_message_order_and_refuses_layout_conflicts() -> Result<()> {
+    let base = valid_learnharness_payload();
+    let chat_path = "chats/chat_abc123_1234abcd.json";
+    let mut local = base.clone();
+    let mut incoming = base.clone();
+    let make_message =
+        |id: &str| json!({"role":"user", "id":id, "content":id, "timestamp":1795514400001i64});
+    let mut local_chat: serde_json::Value = serde_json::from_slice(&base[chat_path])?;
+    local_chat["messages"]
+        .as_array_mut()
+        .unwrap()
+        .push(make_message("msg_last_1234abcd"));
+    local.insert(chat_path.into(), serde_json::to_vec(&local_chat)?);
+    let mut incoming_chat: serde_json::Value = serde_json::from_slice(&base[chat_path])?;
+    incoming_chat["messages"].as_array_mut().unwrap().extend([
+        make_message("msg_middle_1234abcd"),
+        make_message("msg_last_1234abcd"),
+    ]);
+    incoming.insert(chat_path.into(), serde_json::to_vec(&incoming_chat)?);
+    let forward = harness_sync_native::managed_profile::merge_records(&local, &incoming)?;
+    let reverse = harness_sync_native::managed_profile::merge_records(&incoming, &local)?;
+    assert_eq!(forward, reverse, "merge order must converge on both peers");
+    let chat: serde_json::Value = serde_json::from_slice(&forward[chat_path])?;
+    let ids: Vec<_> = chat["messages"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|row| row["id"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        ids,
+        [
+            "msg_abc123_1234abcd",
+            "msg_middle_1234abcd",
+            "msg_last_1234abcd"
+        ]
+    );
+    let mut reversed_order = incoming.clone();
+    let mut reversed_chat: serde_json::Value = serde_json::from_slice(&incoming[chat_path])?;
+    reversed_chat["messages"].as_array_mut().unwrap().swap(1, 2);
+    reversed_order.insert(chat_path.into(), serde_json::to_vec(&reversed_chat)?);
+    assert!(
+        harness_sync_native::managed_profile::merge_records(&incoming, &reversed_order).is_err(),
+        "incompatible existing message order must remain a conflict"
+    );
+
+    let mut local = base.clone();
+    let mut incoming = base;
+    local.insert(
+        "graph/positions.json".into(),
+        br#"{"positions":{"n_export":{"x":2.0,"y":2.0}},"updatedAt":"2026-11-24T10:00:01.000Z"}"#
+            .to_vec(),
+    );
+    incoming.insert(
+        "graph/positions.json".into(),
+        br#"{"positions":{"n_export":{"x":3.0,"y":2.0}},"updatedAt":"2026-11-24T10:00:01.000Z"}"#
+            .to_vec(),
+    );
+    assert!(harness_sync_native::managed_profile::merge_records(&local, &incoming).is_err());
+    Ok(())
+}
+
 #[cfg(target_os = "linux")]
 #[test]
 #[ignore = "Requires running inside the managed mapped-UID vault so Btrfs cleanup is permitted"]

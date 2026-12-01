@@ -1,6 +1,51 @@
 # Physical two-computer LearnHarness 0.7.0 acceptance
 
-**Status: pending owner results from both computers.** The owner has verified bidirectional **synthetic** sync on two Omarchy computers. Packaged real LearnHarness 0.7.0 A → B → A passed on one host with independent disposable peers; that does not replace this physical test.
+**Status: physical A→B display readback observed; automated verification and B→A pending.** The owner verified bidirectional **synthetic** sync on foxhound and sheikah. The laptop then displayed four real transferred LearnHarness 0.7.0 messages and their folder after A→B Apply. Hyprland Super+W closure entered recovery before automated verification. [Owner report](evidence/physical-070-owner-report-2026-12-01.md). Packaged A→B→A on one host does not replace the remaining physical test.
+
+## Continue the retained foxhound and sheikah profiles
+
+Keep the original six-file `learnharness-sync-physical-070` package in place: the private runner verifies its original hashes before changing either root's package references. Put the [rebuilt six-file package](evidence/physical-070-fixed-candidate-2026-12-01.md) in a **different** directory named `$HOME/Downloads/learnharness-sync-physical-070-fixed` on both machines. Compare its `SHA256SUMS` digest with the handoff value before trusting a transferred copy. Close old Sync and managed LearnHarness windows before continuing. On each machine, first run:
+
+```sh
+cd "$HOME/Downloads/learnharness-sync-physical-070-fixed"
+sha256sum -c SHA256SUMS
+```
+
+On **foxhound**, retain its original root and bind it to the rebuilt package:
+
+```sh
+ROOT_A="$HOME/learnharness-sync-disposable-test/learnharness-sync-physical-ve23m8s9"
+test -d "$ROOT_A"
+python3 physical-managed-acceptance.py rebind "$ROOT_A" \
+  --ordinary "$PWD/LearnHarness-Sync_0.2.0-alpha.1_amd64.AppImage" \
+  --acceptance "$PWD/LearnHarness-Sync_0.2.0-alpha.1_PRIVATE-ACCEPTANCE.AppImage"
+```
+
+On **sheikah**, use its different retained root:
+
+```sh
+ROOT_B="$HOME/learnharness-sync-disposable-test/learnharness-sync-physical-wwan4kkm"
+test -d "$ROOT_B"
+python3 physical-managed-acceptance.py rebind "$ROOT_B" \
+  --ordinary "$PWD/LearnHarness-Sync_0.2.0-alpha.1_amd64.AppImage" \
+  --acceptance "$PWD/LearnHarness-Sync_0.2.0-alpha.1_PRIVATE-ACCEPTANCE.AppImage"
+```
+
+The `rebind` command changes only the disposable runner marker after verifying the old and new artifacts; it does not open a vault or alter the existing LearnHarness data. On sheikah, open `python3 physical-managed-acceptance.py app "$ROOT_B"`. If the managed workspace reports **Recovery required**, authorize recovery; the interrupted generation remains retained, and an unverified Apply may roll back. If it did, apply the already staged A revision again with explicit consent and its new backup. Close Sync, then run `python3 physical-managed-acceptance.py learnharness "$ROOT_B"`; inspect the four messages and folder, close the managed window with Super+W, and run:
+
+```sh
+python3 physical-managed-acceptance.py verify "$ROOT_B" \
+  --chat-id chat_mx4z73o6_9c7cee20 --messages 4
+```
+
+Only after that command passes, run `python3 physical-managed-acceptance.py extend "$ROOT_B"`, then perform B→A Send and explicit Apply in the two ordinary desktops. Close Sync on foxhound, reopen its managed LearnHarness, inspect the six messages and graph, close with Super+W, and run:
+
+```sh
+python3 physical-managed-acceptance.py verify "$ROOT_A" \
+  --chat-id chat_mx4z73o6_9c7cee20 --messages 6
+```
+
+If any check fails, keep both roots unchanged and report the exact error. Do not re-seed, remove a marker, or substitute an ordinary profile. Complete the active-writer refusal and restart checks in the full procedure below before marking physical acceptance complete.
 
 Use the private transfer folder described in [SECOND_COMPUTER.md](SECOND_COMPUTER.md). It contains exactly two distinct LearnHarness Sync AppImages, the reviewed LearnHarness 0.7.0 AppImage, the private runner, the reviewed build registry, and `SHA256SUMS`. The `PRIVATE-ACCEPTANCE` AppImage contains offline test commands. **Never publish it or run it under your normal HOME.** The ordinary AppImage has no acceptance console. Python 3 is needed only for this physical test runner.
 

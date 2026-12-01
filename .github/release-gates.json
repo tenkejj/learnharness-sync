@@ -8,6 +8,9 @@
   "native_quic_two_process_verified": true,
   "two_physical_devices_verified": false,
   "production_crash_recovery_verified": true,
+  "managed_compositor_close_verified": false,
+  "provider_authentication_verified": false,
+  "existing_user_import_verified": false,
   "dependency_security_review_verified": false,
   "dependency_redistribution_verified": false
 }

@@ -1,6 +1,12 @@
 # Recovery
 
-Production LearnHarness data is never imported or exported by this native build. These procedures concern invented synthetic engine profiles only.
+Managed LearnHarness export and Apply are supported for the narrow verified 0.6.1/0.7.0 profile contract. The synthetic history procedures below concern invented test profiles. Never use a synthetic restore action on a managed LearnHarness vault.
+
+## Managed LearnHarness recovery
+
+If Sync reports **Recovery required**, retain the entire managed vault and all backups. Close the managed LearnHarness window and use **Recover managed session** in Sync. Recovery keeps the interrupted generation separately and resumes the last sealed generation; an unverified Apply may be rolled back. Check the managed status and received revision again before deciding whether to reapply it. A received transfer is only quarantined until explicit Apply, and Apply is not complete until the real pinned LearnHarness reopens, closes cleanly, and readback verifies the result. Do not remove `active`, `current`, `apply.pending.json`, subvolumes, or backup files by hand. [Managed launcher details](MANAGED_LINUX.md) · [Physical acceptance status](evidence/physical-070-owner-report-2026-12-01.md).
+
+## Synthetic test-profile recovery
 
 Immutable payload objects are `objects/<sha256>`, canonical manifests are `manifests/<sha256>`, and `ledger.json` atomically selects the active head and retains conflict/backup references. Objects are immutable and all received bytes are verified before manifest commit. Unfinished transfers cannot appear as a valid head. Restart removes unpublished staging files while holding the exclusive profile lock and resumes by requesting missing verified objects.
 

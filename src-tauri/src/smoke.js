@@ -28,7 +28,7 @@
     if (!document.fonts.check("16px Manrope")) throw Error("Packaged font unavailable");
     await pause(800);
     const nav = [...document.querySelectorAll("nav button")];
-    if (nav.length !== 3 || !nav.some(b => b.textContent === "Home")) throw Error("Simplified navigation unavailable");
+    if (nav.length !== 4 || !nav.some(b => b.textContent === "Home") || !nav.some(b => b.textContent === "LearnHarness")) throw Error("LearnHarness navigation unavailable");
     const devices = nav.find(b => b.textContent === "Devices");
     if (!devices) throw Error("Devices navigation missing");
     devices.click(); await pause(200);
@@ -61,7 +61,7 @@
       const current = await cmd("status");
       if (current.head !== after.head || current.snapshots.length !== after.snapshots.length) throw Error("Inspection changed sync history");
     }
-    await invoke("smoke_report", { report: { ok: true, backup_inspection: !!window.__CHECK_TEST_BACKUP__, managed_snapshot: managedSnapshot, installation, identity: before.transport.device_id, snapshot: after.head, native_commands: true, production_refused: true, offline_test_refused: true, preserved_note: true, navigation_destinations: 3, packaged_font: true, devices_ui: true, add_device_action: true, pairing_dismissal: true, settings_ui: true } });
+    await invoke("smoke_report", { report: { ok: true, backup_inspection: !!window.__CHECK_TEST_BACKUP__, managed_snapshot: managedSnapshot, installation, identity: before.transport.device_id, snapshot: after.head, native_commands: true, production_refused: true, offline_test_refused: true, preserved_note: true, navigation_destinations: 4, packaged_font: true, devices_ui: true, add_device_action: true, pairing_dismissal: true, settings_ui: true } });
   } catch (e) {
     await invoke("smoke_report", { report: { ok: false, error: String(e) } });
   }

@@ -23,8 +23,9 @@ function BackupInspection() {
     <section>
       <h3>Check a LearnHarness backup</h3>
       <p>
-        Inspect the 0.6.1 record format locally. Choose a read-only Btrfs backup
-        containing LearnHarness data. Only counts appear here.
+        Inspect the narrow 0.6.1/0.7.0 record subset locally. Choose a read-only
+        Btrfs backup containing LearnHarness data. Only counts appear here; this
+        does not verify its version or import it.
       </p>
       <form
         onSubmit={(event) => {

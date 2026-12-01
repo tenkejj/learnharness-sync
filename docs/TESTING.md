@@ -45,7 +45,7 @@ Chromium (`npx playwright install chromium`). No browser automation dependency i
 included in the desktop runtime. `npm test` remains the fast bridge/state unit suite.
 
 The current AppImage `--smoke-test` checks the real packaged WebKit renderer,
-self-hosted font, three navigation destinations, native fixture creation/readback,
+self-hosted font, four navigation destinations, native fixture creation/readback,
 production/offline refusal, discovery opening/dismissal and Settings. It writes a
 new isolated report and exits. The Linux application sets a conservative renderer
 variable for itself before GTK starts; no shell override or system edit is needed

@@ -159,7 +159,8 @@ def exercise(package, image, weston_root, host_display=False, release="0.6.1", h
                                check=True)
             else:
                 subprocess.run([root/"close"], env=xenv, check=True)
-            assert process.communicate(timeout=40)[0].strip() == "saved" and process.returncode == 0
+            output = process.communicate(timeout=40)[0].strip()
+            assert output == "saved" and process.returncode == 0, (output, process.returncode)
     def run_acceptance():
         display = None
         try:

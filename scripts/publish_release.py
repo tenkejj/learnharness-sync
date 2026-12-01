@@ -7,7 +7,7 @@ import subprocess
 import sys
 from check_release import VERSION
 
-AUTHORIZATION = 'I AUTHORIZE HARNESSYNC v0.2.0-alpha.1 PUBLIC RELEASE'
+AUTHORIZATION = 'I AUTHORIZE LEARNHARNESS SYNC v0.2.0-alpha.1 PUBLIC RELEASE'
 EXTENSIONS = {'.appimage': 'linux', '.deb': 'linux', '.rpm': 'linux', '.exe': 'windows', '.dmg': 'macos'}
 
 
@@ -25,6 +25,8 @@ def collect_assets(root, readiness):
             raise ValueError('Artifact symlinks refused')
         if not file.is_file():
             continue
+        if 'PRIVATE-ACCEPTANCE' in file.name.upper():
+            raise ValueError('Private acceptance artifact in release directory')
         platform = EXTENSIONS.get(file.suffix.lower())
         if not platform or readiness[platform] is not True:
             continue
@@ -35,6 +37,19 @@ def collect_assets(root, readiness):
     if not any(EXTENSIONS[file.suffix.lower()] == 'linux' for file in files):
         raise ValueError('No verified Linux installer; cannot publish a source-only beta')
     return files
+
+
+def verify_public_appimages(files):
+    for file in files:
+        if file.suffix.lower() != '.appimage':
+            continue
+        result = subprocess.run(
+            [str(file), '--managed-acceptance-peer'],
+            env={'PATH': '/usr/bin', 'HOME': '/nonexistent'},
+            capture_output=True, text=True, timeout=30,
+        )
+        if result.returncode != 64 or 'test-only peer console is absent from production builds' not in result.stderr:
+            raise ValueError(f'AppImage does not prove the private acceptance console is absent: {file.name}')
 
 
 def main():
@@ -48,6 +63,7 @@ def main():
     subprocess.run([sys.executable, str(root / 'scripts/check_release.py')], check=True)
     readiness = json.loads((root / '.github/platform-readiness.json').read_text())
     files = collect_assets(args.artifacts, readiness)
+    verify_public_appimages(files)
     checksums = args.artifacts / 'SHA256SUMS'
     checksums.write_text(''.join(hashlib.sha256(file.read_bytes()).hexdigest()+'  '+file.name+'\n' for file in files))
     subprocess.run(['gh','release','create','v'+VERSION,'--repo','tenkejj/learnharness-sync','--prerelease','--verify-tag',

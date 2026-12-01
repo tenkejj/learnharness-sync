@@ -5,7 +5,7 @@ LearnHarness Sync does not import an ordinary LearnHarness profile into a manage
 ## Start with a separate managed profile
 
 1. Install the exact reviewed LearnHarness 0.7.0 Linux x86_64 AppImage and meet the managed-session prerequisites in [INSTALL.md](INSTALL.md). Sync verifies the complete executable digest before launching it.
-2. In Sync, open **Managed LearnHarness**. This creates a separate, isolated profile. Its first session starts empty. Close its window and make sure Sync reports a saved session before using snapshot or transfer actions.
+2. In Sync, open **LearnHarness** from the main navigation, then **Open managed LearnHarness**. This creates a separate, isolated profile. Its first session starts empty. Close its window and make sure Sync reports a saved session before using snapshot or transfer actions.
 3. Pair a second computer only after comparing the complete verification string on both screens. Sending places a verified copy in quarantine on the receiver. Applying it requires a separate confirmation, an independent managed backup, and a clean LearnHarness reopen for application readback.
 
 The current managed application is offline and supports only the qualified, keyless `custom:qa-model` text-and-graph contract. Provider sign-in, API keys, ordinary model conversations, attachments, imported notes, unsupported jobs/plugins, profile deletion propagation, and arbitrary existing-profile import are not qualified. This workflow is for isolated acceptance and supported data, not general daily use.

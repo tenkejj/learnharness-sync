@@ -191,6 +191,46 @@ def prepare(args):
     print(root)
 
 
+def rebind(root, state, ordinary_path, acceptance_path):
+    """Point a retained disposable root at a newly checksummed test package.
+
+    The old package is verified by read_state before this call. Only the
+    acceptance marker changes; vaults, identity, conversations, and backups
+    are not opened or copied.
+    """
+    if state["state"] == "operation-in-progress":
+        raise RuntimeError("An acceptance operation has an uncertain outcome")
+    ordinary = regular_file(ordinary_path)
+    acceptance = regular_file(acceptance_path)
+    if ordinary == acceptance or "PRIVATE-ACCEPTANCE" in ordinary.name or "PRIVATE-ACCEPTANCE" not in acceptance.name:
+        raise RuntimeError("Select distinct ordinary and PRIVATE-ACCEPTANCE AppImages")
+    ordinary_check = subprocess.run(
+        [str(ordinary), "--managed-acceptance-peer"],
+        env=environment(root), capture_output=True, text=True, timeout=20,
+    )
+    if ordinary_check.returncode != 64 or "absent from production builds" not in ordinary_check.stderr:
+        raise RuntimeError("New ordinary AppImage unexpectedly contains the acceptance console")
+    with tempfile.TemporaryDirectory(prefix="learnharness-sync-package-probe-", dir=root.parent) as probe_dir:
+        probe_root = Path(probe_dir)
+        for name in ("home", "data"):
+            (probe_root / name).mkdir(mode=0o700)
+        acceptance_check = subprocess.run(
+            [str(acceptance), "--managed-acceptance-peer"],
+            input='{"command":"__shutdown","args":{}}\n',
+            env=environment(probe_root, test=True),
+            capture_output=True, text=True, timeout=30,
+        )
+        if acceptance_check.returncode != 0 or 'ACCEPTANCE_RESULT {"ok":true}' not in acceptance_check.stdout:
+            raise RuntimeError("New PRIVATE-ACCEPTANCE AppImage did not pass its isolated console probe")
+    updated = dict(state)
+    updated["ordinary"] = {"path": str(ordinary), "sha256": digest(ordinary)}
+    updated["acceptance"] = {"path": str(acceptance), "sha256": digest(acceptance)}
+    if updated["ordinary"]["sha256"] == updated["acceptance"]["sha256"]:
+        raise RuntimeError("Ordinary and private AppImages must differ")
+    write_state(root, updated)
+    print(json.dumps({"rebound": True, "root": str(root), "state": state["state"]}, sort_keys=True))
+
+
 def console_request(root, state, command):
     request = json.dumps({"command": command, "args": {}}) + "\n"
     shutdown = json.dumps({"command": "__shutdown", "args": {}}) + "\n"
@@ -304,11 +344,18 @@ def main():
         if name == "verify":
             action.add_argument("--chat-id", required=True)
             action.add_argument("--messages", type=int, required=True)
+    update = choices.add_parser("rebind", help="Use a new private package with an existing disposable root")
+    update.add_argument("root", type=Path)
+    update.add_argument("--ordinary", type=Path, required=True)
+    update.add_argument("--acceptance", type=Path, required=True)
     args = parser.parse_args()
     if args.action == "prepare":
         prepare(args)
         return
     root, state = read_state(args.root)
+    if args.action == "rebind":
+        rebind(root, state, args.ordinary, args.acceptance)
+        return
     if args.action in ("seed", "extend"):
         test_operation(root, state, "__qa_populate_profile" if args.action == "seed" else "__qa_extend_profile")
         return
