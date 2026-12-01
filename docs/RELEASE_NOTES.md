@@ -5,7 +5,7 @@ Public Linux x86_64 prerelease of an unofficial, independent LearnHarness compan
 ## What is usable
 
 - Pair two computers on a reachable IPv4 LAN, verify the full eight-group string on both screens, and exchange authenticated, encrypted revisions.
-- Use a separate managed LearnHarness 0.7.0 workspace with persistent text conversations from the supported online AI provider allowlist. The legacy 0.6.1 workspace retains its reviewed offline test-model contract. Credentials and settings remain on each device and never enter the sync wire.
+- Use a separate managed LearnHarness 0.7.0 workspace with persistent text conversations from the supported API-key provider allowlist or a custom endpoint. The legacy 0.6.1 workspace retains its reviewed offline test-model contract. Credentials and settings remain on each device and never enter the sync wire. Browser-based OAuth is not qualified.
 - Explicitly import supported conversations and graph records from a user-selected read-only Btrfs snapshot of a cleanly closed existing profile into an empty managed vault. The original profile remains untouched. The source must be from the same supported LearnHarness version as the selected managed AppImage; persisted chat and graph schemas cannot prove the source version automatically.
 - Send a verified managed revision, review it in quarantine on the receiver, explicitly Apply with an independent backup, and reopen LearnHarness for application readback. Divergent history is preserved and unsafe merges are refused.
 - Recover a managed session after an interrupted close while retaining the interrupted tree and sealed generations.

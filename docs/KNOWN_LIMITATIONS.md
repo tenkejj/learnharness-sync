@@ -12,7 +12,7 @@ This is a usable Linux alpha with a deliberately strict data contract. Keep a se
 ## Everyday operation
 
 - Both LearnHarness Sync applications must be open for transfer on a reachable IPv4 LAN. There is no background daemon, cloud relay, or internet peer traversal. The managed LearnHarness window must close cleanly before capture or Apply.
-- AI provider credentials and settings are configured separately on each computer. They are excluded from the synchronization contract. The managed LearnHarness application has host network access for provider calls, including potential access to LAN and localhost services; it is not an egress sandbox.
+- AI provider credentials and settings are configured separately on each computer. They are excluded from the synchronization contract. API-key providers and custom endpoints have a disposable provider-flow regression; browser-based OAuth sign-in has not been qualified. The managed LearnHarness application has host network access for provider calls, including potential access to LAN and localhost services; it is not an egress sandbox.
 - An incoming verified transfer is quarantined. You must authorize Apply on the receiver, then reopen and cleanly close LearnHarness for application readback. A connected peer or a durable transfer receipt alone does not mean conversations are current in the application.
 - Managed Btrfs generations and independent backups consume space. There is no automatic history pruning or at-rest encryption. The native object store is capped at 1 GiB.
 

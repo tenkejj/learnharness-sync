@@ -10,9 +10,9 @@
   "production_crash_recovery_verified": true,
   "managed_compositor_close_verified": false,
   "provider_authentication_verified": false,
-  "provider_flow_automated_verified": false,
-  "existing_user_import_verified": false,
-  "physical_alpha_validation_documented": false,
+  "provider_flow_automated_verified": true,
+  "existing_user_import_verified": true,
+  "physical_alpha_validation_documented": true,
   "dependency_security_review_verified": true,
   "dependency_redistribution_verified": false
 }

@@ -33,7 +33,7 @@ Managed profiles require:
 - `bubblewrap`, util-linux and `btrfs-progs`.
 - `xauth` plus rootful Xwayland on Wayland, or Xephyr for an X11 session.
 
-Sync reports a specific managed-launch refusal when a prerequisite is missing. It creates a separate, subordinate-UID-owned vault; it does not select or edit your ordinary LearnHarness profile. The managed 0.7.0 application has network access for supported online providers. Set provider credentials again inside the managed window on each computer; settings and secrets are device-local. The managed window must close cleanly before Sync can send or apply data. The legacy 0.6.1 contract remains limited to the reviewed offline test model.
+Sync reports a specific managed-launch refusal when a prerequisite is missing. It creates a separate, subordinate-UID-owned vault; it does not select or edit your ordinary LearnHarness profile. The managed 0.7.0 application has network access for supported API-key providers and custom endpoints. Set provider credentials again inside the managed window on each computer; settings and secrets are device-local. Browser-based OAuth sign-in has not been qualified for this alpha. The managed window must close cleanly before Sync can send or apply data. The legacy 0.6.1 contract remains limited to the reviewed offline test model.
 
 ## First use
 

@@ -15,7 +15,7 @@ Both builds use the same upstream chat version 2, graph version 1 and source-org
 | API families | `anthropic-messages`, `openai-completions`, `openai-responses`, `google-generative-ai` |
 | Conversation data | App-generated text, thinking, plan and supported tool history records; no images, side chats, imported files, attachments, structured filesystem paths or credential fields |
 
-This matrix describes the validated on-disk and wire formats, not a guarantee of any external provider account or model. The release gate uses a disposable provider-flow regression. Live sign-in with personal credentials was not part of automated release testing.
+This matrix describes the validated on-disk and wire formats, not a guarantee of any external provider account or model. The release gate uses a disposable API-key provider-flow regression. Live sign-in with personal credentials and browser-based OAuth were not part of release testing.
 
 Existing-profile import reads a user-selected read-only Btrfs snapshot of a cleanly closed source and requires an empty managed vault. The source must have come from the same supported LearnHarness version as the selected managed AppImage. The 0.6.1 and 0.7.0 persisted chat and graph schemas do not prove that version, so the user must verify it. Import excludes source credentials, settings and caches; the destination retains its own device-local configuration. A separate destination backup and application readback complete the import.
 
