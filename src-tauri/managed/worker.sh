@@ -157,9 +157,22 @@ chmod 700 "$run"
 # The lock belongs to this supervisor. Application descendants live in a
 # separate PID namespace. Recovery never reuses an interrupted writable tree.
 run_app() {
-  bwrap --die-with-parent --new-session --unshare-all --clearenv \
+  # Production uses the host network for online providers. Application
+  # filesystem, user, process, IPC and UTS namespaces remain private.
+  app_network_args=()
+  app_network_mounts=()
+  if [[ $op == launch ]]; then
+    app_network_args=(--share-net)
+    for file in /etc/resolv.conf /etc/hosts /etc/nsswitch.conf; do
+      [[ -f $file ]] && app_network_mounts+=(--ro-bind "$file" "$file")
+    done
+    for directory in /etc/ssl /etc/pki; do
+      [[ -d $directory ]] && app_network_mounts+=(--ro-bind "$directory" "$directory")
+    done
+  fi
+  bwrap --die-with-parent --new-session --unshare-all "${app_network_args[@]}" --clearenv \
   --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib /lib64 --symlink usr/bin /bin \
-  --dir /etc --ro-bind /etc/fonts /etc/fonts --proc /proc --dev /dev --tmpfs /tmp \
+  --dir /etc --ro-bind /etc/fonts /etc/fonts "${app_network_mounts[@]}" --proc /proc --dev /dev --tmpfs /tmp \
   --ro-bind /app /app --ro-bind /auth /auth --ro-bind /display "/tmp/.X11-unix/X$number" \
   "${qa_app_mounts[@]}" \
   --bind "$PWD/$run" /profile --chdir /profile --setenv HOME /profile \

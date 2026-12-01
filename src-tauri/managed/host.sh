@@ -118,9 +118,24 @@ if [[ $op == apply && ${LEARNHARNESS_SYNC_ACCEPTANCE_FAILPOINT:-} == pause-after
    || $op == apply && ${LEARNHARNESS_SYNC_ACCEPTANCE_FAILPOINT:-} == enospc-after-backup ]]; then
   acceptance_env+=(--setenv LEARNHARNESS_SYNC_ACCEPTANCE_FAILPOINT "${LEARNHARNESS_SYNC_ACCEPTANCE_FAILPOINT}")
 fi
+# The real managed app needs provider access. Keep the existing isolated
+# namespace for helpers and disposable offline QA; only a normal launch sees
+# the host network namespace. The inner app still receives no host HOME,
+# XDG paths, credential stores or user runtime directory.
+network_args=(--unshare-net)
+host_network_mounts=()
+if [[ $op == launch ]]; then
+  network_args=()
+  for file in /etc/resolv.conf /etc/hosts /etc/nsswitch.conf; do
+    [[ -f $file ]] && host_network_mounts+=(--ro-bind "$file" "$file")
+  done
+  for directory in /etc/ssl /etc/pki; do
+    [[ -d $directory ]] && host_network_mounts+=(--ro-bind "$directory" "$directory")
+  done
+fi
 unshare --user --map-auto --map-root-user --mount --propagation private \
-  bwrap --die-with-parent --new-session --unshare-pid --unshare-net --unshare-ipc --unshare-uts --clearenv \
+  bwrap --die-with-parent --new-session --unshare-pid "${network_args[@]}" --unshare-ipc --unshare-uts --clearenv \
   --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib /lib64 --symlink usr/bin /bin \
-  --dir /etc --ro-bind /etc/fonts /etc/fonts --proc /proc --dev /dev --tmpfs /tmp \
+  --dir /etc --ro-bind /etc/fonts /etc/fonts "${host_network_mounts[@]}" --proc /proc --dev /dev --tmpfs /tmp \
   --bind "$base/slot" /slot "${mounts[@]}" --setenv PATH /usr/bin --setenv LANG C.UTF-8 "${acceptance_env[@]}" \
   setpriv --reuid=1 --regid=1 --clear-groups bash -c "$worker" worker "$op" "$displaynum" "${LEARNHARNESS_SYNC_MANAGED_QA_LOG:-}" "" "$helper" "$qa_root" "$release" "$expected_sha"

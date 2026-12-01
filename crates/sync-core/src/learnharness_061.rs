@@ -21,7 +21,7 @@ pub fn supported_path(path: &str) -> bool {
             .and_then(|s| s.strip_suffix(".json"))
             .is_some_and(|s| generated_id(s, "chat_"))
 }
-fn generated_id(id: &str, prefix: &str) -> bool {
+pub(crate) fn generated_id(id: &str, prefix: &str) -> bool {
     id.strip_prefix(prefix)
         .and_then(|s| s.split_once('_'))
         .is_some_and(|(stamp, nonce)| {
@@ -294,6 +294,9 @@ fn require(ok: bool, reason: &str) -> Result<(), String> {
     }
 }
 fn decode<T: DeserializeOwned>(bytes: &[u8]) -> Result<T, String> {
+    decode_with_policy(bytes, false)
+}
+fn decode_with_policy<T: DeserializeOwned>(bytes: &[u8], modern: bool) -> Result<T, String> {
     // The native composer embeds quoted filesystem paths inside ordinary text.
     // QA deliberately refuses all path separators, including innocent fractions and URLs.
     fn contains_path(value: &serde_json::Value) -> bool {
@@ -307,16 +310,20 @@ fn decode<T: DeserializeOwned>(bytes: &[u8]) -> Result<T, String> {
         }
     }
     let value: serde_json::Value = serde_json::from_slice(bytes).map_err(|_| "Malformed record")?;
-    require(
-        !contains_path(&value),
-        "Potential nonportable file reference",
-    )?;
+    if !modern {
+        require(
+            !contains_path(&value),
+            "Potential nonportable file reference",
+        )?;
+    }
     serde_json::from_slice(bytes).map_err(|_| "Malformed or unsupported 0.6.1 record".into())
 }
-fn lines<T: DeserializeOwned>(bytes: &[u8]) -> Result<Vec<T>, String> {
+fn lines_with_policy<T: DeserializeOwned>(bytes: &[u8], modern: bool) -> Result<Vec<T>, String> {
     let text = std::str::from_utf8(bytes).map_err(|_| "Invalid ledger encoding")?;
     require(text.ends_with('\n'), "Incomplete ledger")?;
-    text.lines().map(|line| decode(line.as_bytes())).collect()
+    text.lines()
+        .map(|line| decode_with_policy(line.as_bytes(), modern))
+        .collect()
 }
 fn chat_ids(chat: Chat, path: &str) -> Result<BTreeSet<String>, String> {
     require(
@@ -392,8 +399,12 @@ fn anchors(rows: &[Anchor], messages: &Messages, allow_chat: bool) -> bool {
         })
 }
 
-fn validate_source_organization(bytes: &[u8], messages: &Messages) -> Result<(), String> {
-    let organization: SourceOrganization = decode(bytes)?;
+fn validate_source_organization(
+    bytes: &[u8],
+    messages: &Messages,
+    modern: bool,
+) -> Result<(), String> {
+    let organization: SourceOrganization = decode_with_policy(bytes, modern)?;
     require(
         organization.version == 1,
         "Unknown source organization version",
@@ -455,6 +466,10 @@ fn validate_source_organization(bytes: &[u8], messages: &Messages) -> Result<(),
     Ok(())
 }
 pub fn validate(payload: &Payload) -> Result<(), String> {
+    validate_with_policy(payload, false)
+}
+
+pub(crate) fn validate_with_policy(payload: &Payload, modern: bool) -> Result<(), String> {
     require(
         !payload.is_empty() && payload.len() <= MAX_FILES,
         "Invalid inventory",
@@ -469,9 +484,19 @@ pub fn validate(payload: &Payload) -> Result<(), String> {
         )?;
         total += bytes.len();
         if path.starts_with("chats/") {
-            let chat: Chat = decode(bytes)?;
-            has_extraction |= !chat.extractions.is_empty();
-            messages.insert(chat.id.clone(), chat_ids(chat, path)?);
+            if modern {
+                let (chat_id, ids, extraction) =
+                    crate::learnharness_070::inspect_chat(bytes, path)?;
+                has_extraction |= extraction;
+                require(
+                    messages.insert(chat_id, ids).is_none(),
+                    "Duplicate chat identity",
+                )?;
+            } else {
+                let chat: Chat = decode(bytes)?;
+                has_extraction |= !chat.extractions.is_empty();
+                messages.insert(chat.id.clone(), chat_ids(chat, path)?);
+            }
         }
     }
     require(!messages.is_empty(), "Missing sessions")?;
@@ -485,11 +510,11 @@ pub fn validate(payload: &Payload) -> Result<(), String> {
             .ok_or_else(|| "Incomplete graph inventory".to_string())
     };
     require(
-        decode::<Stamp>(file(GRAPH[0])?)?.version == 1,
+        decode_with_policy::<Stamp>(file(GRAPH[0])?, modern)?.version == 1,
         "Unknown graph format",
     )?;
     let mut nodes = BTreeSet::new();
-    for n in lines::<Node>(file(GRAPH[1])?)? {
+    for n in lines_with_policy::<Node>(file(GRAPH[1])?, modern)? {
         require(
             n.id.starts_with("n_")
                 && nodes.insert(n.id)
@@ -499,7 +524,7 @@ pub fn validate(payload: &Payload) -> Result<(), String> {
     }
     let mut chains = BTreeSet::new();
     let mut junctions = BTreeSet::new();
-    for c in lines::<Chain>(file(GRAPH[2])?)? {
+    for c in lines_with_policy::<Chain>(file(GRAPH[2])?, modern)? {
         if c.premises.len() > 1 {
             junctions.insert(c.id.clone());
         }
@@ -513,13 +538,13 @@ pub fn validate(payload: &Payload) -> Result<(), String> {
             "Invalid chain or missing endpoint",
         )?;
     }
-    for row in lines::<Coverage>(file(GRAPH[3])?)? {
+    for row in lines_with_policy::<Coverage>(file(GRAPH[3])?, modern)? {
         require(
             messages.contains_key(&row.chat_id) && super::valid_id(&row.fp),
             "Invalid coverage",
         )?;
     }
-    let positions: Positions = decode(file(GRAPH[4])?)?;
+    let positions: Positions = decode_with_policy(file(GRAPH[4])?, modern)?;
     require(
         positions
             .positions
@@ -528,7 +553,7 @@ pub fn validate(payload: &Payload) -> Result<(), String> {
         "Unknown layout node",
     )?;
     if let Some(bytes) = payload.get(SOURCE_ORGANIZATION) {
-        validate_source_organization(bytes, &messages)?;
+        validate_source_organization(bytes, &messages, modern)?;
     }
     Ok(())
 }
