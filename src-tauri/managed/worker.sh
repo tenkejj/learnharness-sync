@@ -188,10 +188,43 @@ run_app() {
       exec /app/learnharness --disable-gpu
     fi' managed "$op" 9<&-
 }
+app_result=0
 if [[ $qa_log == 1 ]]; then
-  run_app || { echo 'Managed LearnHarness stopped abnormally. Recovery required.' >&2; exit 76; }
+  run_app || app_result=$?
 else
-  run_app >/dev/null 2>&1 || { echo 'Managed LearnHarness stopped abnormally. Recovery required.' >&2; exit 76; }
+  run_app >/dev/null 2>&1 || app_result=$?
+fi
+if (( app_result != 0 )); then
+  # With a rootful private display, the compositor closes the Xwayland
+  # surface itself. Electron then loses its X connection and may exit nonzero.
+  # Accept that path only after the host-owned display supervisor records a
+  # successful Xwayland exit. A crash, signal, or missing receipt still leaves
+  # the writable generation untouched for explicit recovery.
+  normal_display_close=false
+  display_result=pending
+  if [[ $op == launch ]]; then
+    # Xwayland can report the compositor close after its X clients exit.
+    # Wait only for this host-owned result; a nonzero display exit fails fast.
+    for _ in {1..30}; do
+      if [[ -f /display-close/exit && ! -L /display-close/exit ]]; then
+        display_result=$(cat /display-close/exit)
+        [[ $display_result == 0 ]] || break
+      fi
+      if [[ -f /display-close/normal && ! -L /display-close/normal ]] \
+          && [[ $(cat /display-close/normal) == closed ]]; then
+        normal_display_close=true
+        break
+      fi
+      sleep .1
+    done
+  fi
+  if [[ $normal_display_close != true ]]; then
+    if [[ $qa_log == 1 ]]; then
+      echo "Private display exit: $display_result" >&2
+    fi
+    echo "Managed LearnHarness stopped abnormally (exit $app_result). Recovery required." >&2
+    exit 76
+  fi
 fi
 [[ -z $(find "$run" -mindepth 1 -inum 256 -print -quit) ]] || { echo 'Nested subvolume requires manual recovery.' >&2; exit 76; }
 if [[ $op == qa-populate || $op == qa-extend ]]; then

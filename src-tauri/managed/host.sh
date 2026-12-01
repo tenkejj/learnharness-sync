@@ -47,9 +47,32 @@ displaynum=0
 if [[ $op == launch || $op == qa-populate || $op == qa-extend ]]; then
   tmp=$(mktemp -d)
   server=''
+  mkdir -m 755 -- "$tmp/display-close"
   cleanup() {
     if [[ -n $server ]]; then kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true; fi
     rm -r -- "$tmp"
+  }
+  # A rootful Xwayland surface is the window seen by Hyprland. Its normal
+  # compositor close terminates the display before Electron can exit cleanly.
+  # Record only Xwayland exit 0; the subordinate worker may read this receipt,
+  # but neither it nor the application can write it.
+  run_display() {
+    "$@" &
+    local child=$!
+    local result=0
+    trap 'kill "$child" 2>/dev/null || true; wait "$child" 2>/dev/null || true; exit 143' TERM INT
+    wait "$child" || result=$?
+    printf '%s\n' "$result" > "$tmp/display-close/exit.next"
+    chmod 644 -- "$tmp/display-close/exit.next"
+    mv -T -- "$tmp/display-close/exit.next" "$tmp/display-close/exit"
+    if (( result == 0 )); then
+      printf 'closed\n' > "$tmp/display-close/normal.next"
+      chmod 644 -- "$tmp/display-close/normal.next"
+      mv -T -- "$tmp/display-close/normal.next" "$tmp/display-close/normal"
+      sync -f "$tmp/display-close"
+    else
+      exit "$result"
+    fi
   }
   trap cleanup EXIT
   cd "$tmp"
@@ -62,15 +85,16 @@ if [[ $op == launch || $op == qa-populate || $op == qa-extend ]]; then
   cookie=$(mcookie)
   start=$((16#${cookie:0:4} % 100 + 40))
   for offset in {0..99}; do
+    rm -f -- "$tmp/display-close/normal" "$tmp/display-close/exit"
     candidate=$(((start + offset - 40) % 100 + 40))
     [[ ! -e /tmp/.X11-unix/X$candidate ]] || continue
     rm -f -- "$auth"
     xauth -q -f "$auth" add ":$candidate" . "$cookie"
     chmod 444 "$auth"
     if [[ -n ${WAYLAND_DISPLAY:-} && -x /usr/bin/Xwayland ]]; then
-      Xwayland ":$candidate" -geometry 1120x760 -decorate -noreset -nolisten tcp -auth "$auth" >display.log 2>&1 &
+      run_display Xwayland ":$candidate" -geometry 1120x760 -decorate -noreset -nolisten tcp -auth "$auth" >display.log 2>&1 &
     elif [[ -n ${DISPLAY:-} && -x /usr/bin/Xephyr ]]; then
-      Xephyr ":$candidate" -screen 1120x760 -noreset -nolisten tcp -auth "$auth" >display.log 2>&1 &
+      run_display Xephyr ":$candidate" -screen 1120x760 -noreset -nolisten tcp -auth "$auth" >display.log 2>&1 &
     else
       fail 'A Wayland session with Xwayland, or an X11 session with Xephyr, is required.'
     fi
@@ -86,7 +110,8 @@ if [[ $op == launch || $op == qa-populate || $op == qa-extend ]]; then
     server=''
   done
   [[ $displaynum =~ ^[0-9]+$ && -S /tmp/.X11-unix/X$displaynum ]] || fail 'The private display did not start.'
-  mounts+=(--ro-bind "$tmp/squashfs-root" /app --ro-bind "$auth" /auth --ro-bind "/tmp/.X11-unix/X$displaynum" /display)
+  mounts+=(--ro-bind "$tmp/squashfs-root" /app --ro-bind "$auth" /auth --ro-bind "/tmp/.X11-unix/X$displaynum" /display
+           --ro-bind "$tmp/display-close" /display-close)
 fi
 acceptance_env=()
 if [[ $op == apply && ${LEARNHARNESS_SYNC_ACCEPTANCE_FAILPOINT:-} == pause-after-apply-switch\

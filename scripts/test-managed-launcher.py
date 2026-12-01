@@ -1,6 +1,7 @@
 """Exercise the packaged launcher on a private Wayland display and disposable Btrfs home."""
 import argparse
 import errno
+import json
 import os
 from pathlib import Path
 import shutil
@@ -52,7 +53,9 @@ def find_descendant_command(process, marker):
             pass
 
 
-def exercise(package, image, weston_root, host_display=False, release="0.6.1"):
+def exercise(package, image, weston_root, host_display=False, release="0.6.1", hyprland_close=False, close_only=False):
+    if hyprland_close and (not host_display or not os.environ.get("HYPRLAND_INSTANCE_SIGNATURE")):
+        raise RuntimeError("Hyprland close regression requires --host-display in a Hyprland session")
     repo = Path(__file__).resolve().parents[1]
     root = Path(tempfile.mkdtemp(prefix="managed-accept-", dir=repo/"build"))
     home, data = (root/p for p in ("home", "data"))
@@ -98,7 +101,7 @@ def exercise(package, image, weston_root, host_display=False, release="0.6.1"):
         return vault('gen=$(cat current); [[ $(btrfs property get -ts "$gen" ro) == ro=true ]]; '
                      'test -d "$gen/config/LearnHarness"; echo "$gen"; '
                      'find "$gen" -type f -print0 | sort -z | xargs -0 -r sha256sum | sha256sum')
-    def close_window(process, crash=False):
+    def close_window(process, crash=False, display_crash=False):
         server = until(lambda: find_child(process, "Xwayland"))
         tmp = Path(f"/proc/{server}/cwd").resolve(strict=True)
         def display_number():
@@ -124,7 +127,11 @@ def exercise(package, image, weston_root, host_display=False, release="0.6.1"):
             assert e.errno == errno.EACCES
         else:
             raise RuntimeError("An unmanaged writer reached the vault")
-        if crash:
+        if display_crash:
+            print("Forcing private Xwayland crash", flush=True)
+            os.kill(server, signal.SIGKILL)
+            assert process.wait(timeout=20) != 0
+        elif crash:
             print("Forcing managed supervisor termination", flush=True)
             refused = subprocess.run([package, "--managed-recover-confirmed"], env=env, capture_output=True, text=True)
             assert refused.returncode and "Close the managed" in refused.stderr
@@ -133,7 +140,25 @@ def exercise(package, image, weston_root, host_display=False, release="0.6.1"):
             assert process.wait(timeout=20) != 0
         else:
             print("Closing real LearnHarness window", flush=True)
-            subprocess.run([root/"close"], env=xenv, check=True)
+            if hyprland_close:
+                # The rootful private Xwayland is the Hyprland window. Super+W
+                # closes this surface, rather than LearnHarness's X11 child.
+                def managed_window():
+                    result = subprocess.run(["hyprctl", "clients", "-j"],
+                                            capture_output=True, text=True, check=True)
+                    clients = json.loads(result.stdout)
+                    matches = [client for client in clients
+                               if client.get("pid") == server
+                               and client.get("class") == "org.freedesktop.Xwayland"]
+                    if len(matches) > 1:
+                        raise RuntimeError("Multiple managed compositor windows matched")
+                    return matches[0]["address"] if matches else None
+                address = until(managed_window, seconds=10)
+                dispatcher = f"hl.dsp.window.close({{ window = 'address:{address}' }})"
+                subprocess.run(["hyprctl", "dispatch", dispatcher],
+                               check=True)
+            else:
+                subprocess.run([root/"close"], env=xenv, check=True)
             assert process.communicate(timeout=40)[0].strip() == "saved" and process.returncode == 0
     def run_acceptance():
         display = None
@@ -143,6 +168,11 @@ def exercise(package, image, weston_root, host_display=False, release="0.6.1"):
                 display = subprocess.Popen(compositor, env=env, stdout=log, stderr=log)
                 until(lambda: (runtime/"managed-test").is_socket())
             assert request("status") == "new"
+            if close_only:
+                close_window(launch())
+                assert request("status") == "saved"
+                print("Disposable managed session saved after window close.", flush=True)
+                return
             debug_binary = repo/"target/debug/learnharness-sync"
             populate = subprocess.run([debug_binary, "--managed-populate-real-app-test"], env=env,
                                       capture_output=True, text=True, timeout=180)
@@ -280,9 +310,13 @@ def exercise(package, image, weston_root, host_display=False, release="0.6.1"):
             assert request("status") == "recovery" and saved() == previous
             assert request("recover-confirmed") == "recovered" and request("status") == "saved"
             assert saved() == previous
+            close_window(launch(), display_crash=True)
+            assert request("status") == "recovery" and saved() == previous
+            assert request("recover-confirmed") == "recovered" and request("status") == "saved"
+            assert saved() == previous
             close_window(launch())
             assert saved() != previous
-            print("Real packaged window reopened. Kernel writer denial, busy recovery refusal, supervisor death, retained generation and restart passed.")
+            print("Real managed window reopened. Kernel writer denial, busy recovery refusal, supervisor death, Xwayland crash, retained generation and restart passed.")
         finally:
             if display:
                 display.terminate()
@@ -312,7 +346,11 @@ if __name__ == "__main__":
     parser.add_argument("--host-display", action="store_true",
                         help="Use the current Wayland/X11 compositor instead of launching Weston")
     parser.add_argument("--release", choices=("0.6.1", "0.7.0"), default="0.6.1")
+    parser.add_argument("--hyprland-close", action="store_true",
+                        help="Close the disposable app through Hyprland like Super+W")
+    parser.add_argument("--close-only", action="store_true",
+                        help="Run only the disposable managed window-close regression")
     args = parser.parse_args()
     exercise(args.package.resolve(strict=True), args.upstream_image.resolve(strict=True),
              args.weston_root.resolve(strict=True) if args.weston_root else None,
-             args.host_display, args.release)
+             args.host_display, args.release, args.hyprland_close, args.close_only)
