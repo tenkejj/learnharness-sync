@@ -20,6 +20,7 @@ enum Command {
     ManagedSnapshot,
     ManagedExport,
     ManagedApply,
+    ManagedImport,
     Status,
     Settings,
     SaveSettings,
@@ -52,6 +53,7 @@ impl Command {
             Self::ManagedSnapshot => "managed_snapshot",
             Self::ManagedExport => "managed_export",
             Self::ManagedApply => "managed_apply",
+            Self::ManagedImport => "managed_import",
             Self::Status => "status",
             Self::Settings => "settings",
             Self::SaveSettings => "save_settings",
@@ -145,6 +147,33 @@ async fn dispatch_engine_request(
             })
             .await
             .map_err(|_| "Managed apply helper stopped unexpectedly.")??;
+            return Ok(result);
+        }
+        if op == "import" {
+            if args.get("confirmed") != Some(&Value::Bool(true)) {
+                return Err("Confirm importing supported data from the selected read-only LearnHarness backup.".into());
+            }
+            let path = args
+                .get("path")
+                .and_then(Value::as_str)
+                .filter(|value| !value.is_empty() && value.len() <= 4096)
+                .ok_or("Choose a read-only LearnHarness backup")?
+                .to_owned();
+            let result = tauri::async_runtime::spawn_blocking(move || {
+                let selected = harness_sync_native::compatibility::detect_from_env()
+                    .map_err(|error| error.to_string())?;
+                let (manifest, payload) = harness_sync_native::backup_inspection::import_bundle(
+                    std::path::Path::new(&path),
+                    &selected.build.wire_format,
+                )
+                .map_err(|error| error.to_string())?;
+                let bundle =
+                    harness_sync_native::learnharness_export::bundle_value(&manifest, &payload)
+                        .map_err(|error| error.to_string())?;
+                managed::import(manifest.revision, bundle)
+            })
+            .await
+            .map_err(|_| "Managed import worker stopped unexpectedly.")??;
             return Ok(result);
         }
         if op == "recover" && args.get("confirmed") != Some(&Value::Bool(true)) {
@@ -367,6 +396,26 @@ fn main() {
                         std::thread::sleep(Duration::from_secs(300));
                     }
                     Ok(applied)
+                }
+                harness_sync_native::managed_bridge::Operation::PrepareImport {
+                    head,
+                    bundle,
+                    consent: true,
+                } => {
+                    let vault = std::path::Path::new("/vault");
+                    anyhow::ensure!(
+                        std::fs::read(vault.join("active"))? == b"apply\n",
+                        "Managed import is not exclusively active"
+                    );
+                    let (manifest, payload) =
+                        harness_sync_native::learnharness_export::parse_bundle(&bundle)?;
+                    anyhow::ensure!(
+                        manifest.revision == head,
+                        "Import revision does not match its verified content"
+                    );
+                    harness_sync_native::managed_profile::apply_initial_import(
+                        vault, &manifest, &payload,
+                    )
                 }
                 harness_sync_native::managed_bridge::Operation::ConfirmReadback => {
                     let vault = std::path::Path::new("/vault");

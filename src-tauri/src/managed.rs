@@ -260,6 +260,24 @@ pub fn apply(revision: String, bundle: serde_json::Value) -> Result<serde_json::
 }
 
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+pub fn import(revision: String, bundle: serde_json::Value) -> Result<serde_json::Value, String> {
+    request_via(
+        harness_sync_native::managed_bridge::Operation::PrepareImport {
+            head: revision,
+            bundle,
+            consent: true,
+        },
+        "apply",
+        false,
+    )
+}
+
+#[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
+pub fn import(_revision: String, _bundle: serde_json::Value) -> Result<serde_json::Value, String> {
+    Err("Managed import requires Linux x86_64".into())
+}
+
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 fn confirm_readback() -> Result<bool, String> {
     let value = request_via(
         harness_sync_native::managed_bridge::Operation::ConfirmReadback,
@@ -304,6 +322,7 @@ fn request_via(
         &operation,
         harness_sync_native::managed_bridge::Operation::Capture { consent: true }
             | harness_sync_native::managed_bridge::Operation::PrepareApply { consent: true, .. }
+            | harness_sync_native::managed_bridge::Operation::PrepareImport { consent: true, .. }
     ) {
         180
     } else {

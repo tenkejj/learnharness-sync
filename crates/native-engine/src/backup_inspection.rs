@@ -1,6 +1,6 @@
 //! Local read-only schema inspection. No engine store, peer, launcher or apply capability.
 use anyhow::{ensure, Context, Result};
-use harness_sync_core::{learnharness_061, Payload, MAX_FILES};
+use harness_sync_core::{learnharness_061, Payload, MAX_FILE, MAX_FILES, MAX_TOTAL};
 use rustix::fs::{openat2, Dir, FileType, Mode, OFlags, ResolveFlags, CWD};
 use serde_json::{json, Value};
 use std::{
@@ -44,7 +44,7 @@ fn child(parent: &File, name: &str, flags: OFlags) -> Result<File> {
     Ok(file)
 }
 
-pub fn inspect(path: &Path) -> Result<Value> {
+fn read_supported_records(path: &Path, limit: usize) -> Result<Payload> {
     ensure!(
         path.is_absolute() && !path.components().any(|c| c == Component::ParentDir),
         "Enter an absolute backup path without parent traversal"
@@ -115,10 +115,13 @@ pub fn inspect(path: &Path) -> Result<Value> {
             );
             let file = child(&dir, filename, OFlags::RDONLY | OFlags::NONBLOCK)?;
             let meta = file.metadata()?;
-            let remaining = LIMIT - total;
+            let remaining = limit - total;
             ensure!(
-                meta.is_file() && meta.nlink() == 1 && meta.len() <= remaining as u64,
-                "Invalid record or 16 MiB inspection limit exceeded"
+                meta.is_file()
+                    && meta.nlink() == 1
+                    && meta.len() <= remaining as u64
+                    && meta.len() <= MAX_FILE as u64,
+                "Invalid record or profile size limit exceeded"
             );
             let mut bytes = Vec::new();
             file.take(remaining as u64 + 1).read_to_end(&mut bytes)?;
@@ -130,8 +133,24 @@ pub fn inspect(path: &Path) -> Result<Value> {
             records.insert(key, bytes);
         }
     }
-    learnharness_061::validate(&records).map_err(anyhow::Error::msg)?;
     readonly_snapshot(&snapshot)?;
+    Ok(records)
+}
+
+pub fn import_bundle(
+    path: &Path,
+    format: &str,
+) -> Result<(crate::learnharness_export::ExportManifest, Payload)> {
+    let records = read_supported_records(path, MAX_TOTAL)?;
+    crate::learnharness_export::validate_payload_for_format(format, &records)?;
+    let manifest =
+        crate::learnharness_export::ExportManifest::from_payload_for_format(&records, format)?;
+    Ok((manifest, records))
+}
+
+pub fn inspect(path: &Path) -> Result<Value> {
+    let records = read_supported_records(path, LIMIT)?;
+    learnharness_061::validate(&records).map_err(anyhow::Error::msg)?;
     let rows = |name: &str| {
         records
             .get(name)
@@ -142,4 +161,140 @@ pub fn inspect(path: &Path) -> Result<Value> {
         "propositions": rows("graph/nodes.jsonl"),
         "chains": rows("graph/chains.jsonl")
     }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use harness_sync_core::learnharness_070;
+    use std::{fs, process::Command};
+
+    #[test]
+    fn import_reads_only_an_immutable_supported_backup() -> Result<()> {
+        let target = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../target")
+            .canonicalize()?;
+        let temporary = tempfile::Builder::new()
+            .prefix("learnharness-import-test-")
+            .tempdir_in(target)?;
+        let source = temporary.path().join("source");
+        if !Command::new("btrfs")
+            .args(["subvolume", "create"])
+            .arg(&source)
+            .output()?
+            .status
+            .success()
+        {
+            eprintln!("Btrfs unavailable; immutable import fixture skipped");
+            return Ok(()); // Btrfs is unavailable in this test environment.
+        }
+        let data = source.join("config/LearnHarness/data/chats");
+        fs::create_dir_all(&data)?;
+        let chat = serde_json::json!({
+            "version": 2,
+            "id": "chat_abc123_1234abcd",
+            "title": "Synthetic import",
+            "createdAt": "2026-11-24T10:00:00.000Z",
+            "updatedAt": "2026-11-24T10:00:00.000Z",
+            "messages": [{
+                "role": "user", "id": "msg_abc123_1234abcd",
+                "content": "Synthetic only", "timestamp": 1795514400000i64
+            }]
+        });
+        let original = serde_json::to_vec(&chat)?;
+        fs::write(data.join("chat_abc123_1234abcd.json"), &original)?;
+        fs::write(
+            source.join("config/LearnHarness/data/settings.json"),
+            b"{\"secret\":\"local\"}",
+        )?;
+        let snapshot = temporary.path().join("snapshot");
+        let created = Command::new("btrfs")
+            .args(["subvolume", "snapshot", "-r"])
+            .arg(&source)
+            .arg(&snapshot)
+            .output()?;
+        if !created.status.success() {
+            eprintln!("Btrfs readonly snapshot unavailable; immutable import fixture skipped");
+            return Ok(());
+        }
+        assert!(import_bundle(&source, learnharness_070::FORMAT).is_err());
+        let (manifest, records) = import_bundle(&snapshot, learnharness_070::FORMAT)?;
+        assert_eq!(manifest.format, learnharness_070::FORMAT);
+        assert_eq!(records.len(), 1);
+        assert_eq!(records["chats/chat_abc123_1234abcd.json"], original);
+        assert!(!records.contains_key("settings.json"));
+        assert_eq!(fs::read(data.join("chat_abc123_1234abcd.json"))?, original);
+        let vault = temporary.path().join("vault");
+        let generation = "session.12345678-1234-1234-1234-123456789abc";
+        let destination = vault
+            .join(generation)
+            .join("config/LearnHarness/data/chats");
+        fs::create_dir_all(&destination)?;
+        fs::write(
+            vault.join("profile-format"),
+            format!("{}\n", learnharness_070::FORMAT),
+        )?;
+        fs::write(vault.join("current"), format!("{generation}\n"))?;
+        fs::write(destination.join("chat_abc123_1234abcd.json"), &original)?;
+        let refusal =
+            crate::managed_profile::apply_initial_import(&vault, &manifest, &records).unwrap_err();
+        assert!(refusal.to_string().contains("empty managed profile"));
+        assert!(!vault.join("backups").exists());
+
+        let empty_vault = temporary.path().join("empty-vault");
+        fs::create_dir(&empty_vault)?;
+        fs::write(
+            empty_vault.join("profile-format"),
+            format!("{}\n", learnharness_070::FORMAT),
+        )?;
+        fs::write(empty_vault.join("current"), format!("{generation}\n"))?;
+        fs::write(empty_vault.join("active"), b"apply\n")?;
+        let old = empty_vault.join(generation);
+        assert!(Command::new("btrfs")
+            .args(["subvolume", "create"])
+            .arg(&old)
+            .output()?
+            .status
+            .success());
+        fs::create_dir_all(old.join("config/LearnHarness/data"))?;
+        assert!(Command::new("btrfs")
+            .args(["property", "set", "-ts"])
+            .arg(&old)
+            .args(["ro", "true"])
+            .output()?
+            .status
+            .success());
+        let receipt =
+            crate::managed_profile::apply_initial_import(&empty_vault, &manifest, &records)?;
+        assert_eq!(receipt["state"], "awaiting_readback");
+        let current = fs::read_to_string(empty_vault.join("current"))?
+            .trim()
+            .to_owned();
+        let applied = crate::managed_profile::Tree::records_for_format(
+            &empty_vault.join(&current).join("config/LearnHarness/data"),
+            learnharness_070::FORMAT,
+        )?;
+        assert_eq!(applied, records);
+        assert!(empty_vault.join("apply.pending.json").exists());
+        assert_eq!(fs::read(data.join("chat_abc123_1234abcd.json"))?, original);
+        let backup = empty_vault
+            .join("backups")
+            .join(receipt["backup"].as_str().unwrap());
+        assert!(crate::managed_profile::Tree::records_for_format(
+            &backup.join("config/LearnHarness/data"),
+            learnharness_070::FORMAT,
+        )?
+        .is_empty());
+        for subvolume in [backup, empty_vault.join(current), old, snapshot, source] {
+            assert!(Command::new("btrfs")
+                .args(["property", "set", "-ts"])
+                .arg(&subvolume)
+                .args(["ro", "false"])
+                .output()?
+                .status
+                .success());
+            fs::remove_dir_all(subvolume)?;
+        }
+        Ok(())
+    }
 }

@@ -32,6 +32,11 @@ pub enum Operation {
         bundle: Value,
         consent: bool,
     },
+    PrepareImport {
+        head: String,
+        bundle: Value,
+        consent: bool,
+    },
     ConfirmReadback,
     Recover,
 }
@@ -222,7 +227,9 @@ where
 fn requires_consent(operation: &Operation) -> bool {
     matches!(
         operation,
-        Operation::Capture { consent: false } | Operation::PrepareApply { consent: false, .. }
+        Operation::Capture { consent: false }
+            | Operation::PrepareApply { consent: false, .. }
+            | Operation::PrepareImport { consent: false, .. }
     )
 }
 

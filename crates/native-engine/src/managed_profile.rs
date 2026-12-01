@@ -25,6 +25,10 @@ pub struct Tree {
 
 impl Tree {
     pub fn read(root: &Path) -> Result<Self> {
+        Self::read_for_format(root, learnharness_061::FORMAT)
+    }
+
+    pub fn read_for_format(root: &Path, format: &str) -> Result<Self> {
         safe_path(root)?;
         ensure!(root.is_dir(), "Managed data directory is unavailable");
         let mut tree = Self::default();
@@ -53,7 +57,12 @@ impl Tree {
                     .map_err(|_| anyhow::anyhow!("Invalid LearnHarness record name"))?;
                 let path = format!("{name}/{filename}");
                 ensure!(
-                    file.file_type()?.is_file() && learnharness_061::supported_path(&path),
+                    file.file_type()?.is_file()
+                        && match format {
+                            learnharness_061::FORMAT => learnharness_061::supported_path(&path),
+                            learnharness_070::FORMAT => learnharness_070::supported_path(&path),
+                            _ => false,
+                        },
                     "Unsupported durable LearnHarness record"
                 );
                 ensure!(
@@ -74,13 +83,17 @@ impl Tree {
         let mut records = tree.files.clone();
         records.remove("settings.json");
         if !records.is_empty() {
-            learnharness_061::validate(&records).map_err(anyhow::Error::msg)?;
+            crate::learnharness_export::validate_payload_for_format(format, &records)?;
         }
         Ok(tree)
     }
 
     pub fn records(root: &Path) -> Result<Payload> {
-        let mut tree = Self::read(root)?;
+        Self::records_for_format(root, learnharness_061::FORMAT)
+    }
+
+    pub fn records_for_format(root: &Path, format: &str) -> Result<Payload> {
+        let mut tree = Self::read_for_format(root, format)?;
         tree.files.remove("settings.json");
         Ok(tree.files)
     }
@@ -94,7 +107,7 @@ impl Tree {
             matches!(format, learnharness_061::FORMAT | learnharness_070::FORMAT),
             "Unsupported managed profile release"
         );
-        let tree = Self::read(root)?;
+        let tree = Self::read_for_format(root, format)?;
         let mut records = tree.files.clone();
         records.remove("settings.json");
         let bytes = records
@@ -139,7 +152,7 @@ impl Tree {
 
     pub fn export_bundle_for_format(root: &Path, format: &str) -> Result<serde_json::Value> {
         use base64::Engine as _;
-        let records = Self::records(root)?;
+        let records = Self::records_for_format(root, format)?;
         let manifest =
             crate::learnharness_export::ExportManifest::from_payload_for_format(&records, format)?;
         let encoded: Vec<_> = records
@@ -175,6 +188,10 @@ impl Tree {
     }
 
     pub fn copy_to(&self, target: &Path) -> Result<()> {
+        self.copy_to_for_format(target, learnharness_061::FORMAT)
+    }
+
+    pub fn copy_to_for_format(&self, target: &Path, format: &str) -> Result<()> {
         private_dir(target)?;
         for dir in &self.directories {
             private_dir(&target.join(dir))?;
@@ -185,14 +202,22 @@ impl Tree {
         sync_dir(target)?;
         sync_dir(target.parent().context("Missing managed profile parent")?)?;
         ensure!(
-            Self::read(target)? == *self,
+            Self::read_for_format(target, format)? == *self,
             "Managed profile copy failed verification"
         );
         Ok(())
     }
 
     pub fn from_records(records: Payload, settings: Option<Vec<u8>>) -> Result<Self> {
-        learnharness_061::validate(&records).map_err(anyhow::Error::msg)?;
+        Self::from_records_for_format(records, settings, learnharness_061::FORMAT)
+    }
+
+    pub fn from_records_for_format(
+        records: Payload,
+        settings: Option<Vec<u8>>,
+        format: &str,
+    ) -> Result<Self> {
+        crate::learnharness_export::validate_payload_for_format(format, &records)?;
         let mut tree = Self {
             files: records,
             ..Self::default()
@@ -217,8 +242,16 @@ impl Tree {
 /// Existing sessions and graph identities are retained; a same-identity
 /// semantic edit becomes a conflict instead of an overwrite.
 pub fn merge_records(current: &Payload, incoming: &Payload) -> Result<Payload> {
-    learnharness_061::validate(current).map_err(anyhow::Error::msg)?;
-    learnharness_061::validate(incoming).map_err(anyhow::Error::msg)?;
+    merge_records_for_format(current, incoming, learnharness_061::FORMAT)
+}
+
+pub fn merge_records_for_format(
+    current: &Payload,
+    incoming: &Payload,
+    format: &str,
+) -> Result<Payload> {
+    crate::learnharness_export::validate_payload_for_format(format, current)?;
+    crate::learnharness_export::validate_payload_for_format(format, incoming)?;
     let mut merged = incoming.clone();
     for (path, old) in current {
         let Some(new) = incoming.get(path) else {
@@ -245,14 +278,22 @@ pub fn merge_records(current: &Payload, incoming: &Payload) -> Result<Payload> {
         };
         merged.insert(path.clone(), bytes);
     }
-    learnharness_061::validate(&merged).map_err(anyhow::Error::msg)?;
+    crate::learnharness_export::validate_payload_for_format(format, &merged)?;
     Ok(merged)
 }
 
 fn merge_chat(old: &[u8], new: &[u8]) -> Result<Vec<u8>> {
     let mut left: serde_json::Value = serde_json::from_slice(old)?;
     let right: serde_json::Value = serde_json::from_slice(new)?;
-    for key in ["version", "id", "title", "createdAt", "kind", "settings"] {
+    for key in [
+        "version",
+        "id",
+        "title",
+        "createdAt",
+        "kind",
+        "settings",
+        "tree",
+    ] {
         if left.get(key) != right.get(key) {
             anyhow::bail!(
                 "Concurrent metadata edit to a conversation; both histories were preserved"
@@ -576,13 +617,14 @@ pub fn apply_incoming(
         subvolume_readonly(&old_path)?,
         "Current managed generation is writable"
     );
-    let old_tree = Tree::read(&old_path.join("config/LearnHarness/data"))?;
+    let old_tree =
+        Tree::read_for_format(&old_path.join("config/LearnHarness/data"), &manifest.format)?;
     let mut local_records = old_tree.files.clone();
     let settings = local_records.remove("settings.json");
     let merged = if local_records.is_empty() {
         incoming.clone()
     } else {
-        merge_records(&local_records, incoming)?
+        merge_records_for_format(&local_records, incoming, &manifest.format)?
     };
     let merged_revision = crate::learnharness_export::ExportManifest::from_payload_for_format(
         &merged,
@@ -593,7 +635,7 @@ pub fn apply_incoming(
         local_records != *incoming,
         "This LearnHarness revision is already present in the managed profile"
     );
-    let next_tree = Tree::from_records(merged.clone(), settings)?;
+    let next_tree = Tree::from_records_for_format(merged.clone(), settings, &manifest.format)?;
 
     let backups = vault.join("backups");
     private_dir(&backups)?;
@@ -605,7 +647,10 @@ pub fn apply_incoming(
         "Independent managed backup is not immutable"
     );
     ensure!(
-        Tree::read(&backup_path.join("config/LearnHarness/data"))? == old_tree,
+        Tree::read_for_format(
+            &backup_path.join("config/LearnHarness/data"),
+            &manifest.format
+        )? == old_tree,
         "Independent backup does not match the prior managed profile"
     );
     sync_dir(&backups)?;
@@ -623,12 +668,12 @@ pub fn apply_incoming(
     fs::set_permissions(&new_path, fs::Permissions::from_mode(0o700))?;
     let data = new_path.join("config/LearnHarness/data");
     let staging = new_path.join(format!("config/LearnHarness/data.next.{}", uuid()?));
-    next_tree.copy_to(&staging)?;
+    next_tree.copy_to_for_format(&staging, &manifest.format)?;
     exchange_directories(&staging, &data)?;
     fs::remove_dir_all(&staging)?;
     sync_dir(data.parent().context("Managed data parent missing")?)?;
     ensure!(
-        Tree::read(&data)? == next_tree,
+        Tree::read_for_format(&data, &manifest.format)? == next_tree,
         "Staged managed profile readback failed"
     );
     btrfs_set_readonly(&new_path)?;
@@ -662,6 +707,30 @@ pub fn apply_incoming(
     }))
 }
 
+/// Initial import uses the same durable transaction as peer apply, but
+/// refuses any destination that already contains conversation or graph data.
+/// The check runs under the managed writer lock held by the supervisor.
+pub fn apply_initial_import(
+    vault: &Path,
+    manifest: &crate::learnharness_export::ExportManifest,
+    incoming: &Payload,
+) -> Result<serde_json::Value> {
+    ensure!(
+        manifest.format == vault_format(vault)?,
+        "Import source differs from the managed LearnHarness version"
+    );
+    let generation = read_generation(vault)?;
+    let existing = Tree::records_for_format(
+        &vault.join(generation).join("config/LearnHarness/data"),
+        &manifest.format,
+    )?;
+    ensure!(
+        existing.is_empty(),
+        "Existing managed conversations or graph data must be retained; import requires an empty managed profile"
+    );
+    apply_incoming(vault, manifest, incoming)
+}
+
 pub fn confirm_readback(vault: &Path, incoming_revision: &str) -> Result<serde_json::Value> {
     let path = vault.join("apply.pending.json");
     if !path.try_exists()? {
@@ -673,7 +742,10 @@ pub fn confirm_readback(vault: &Path, incoming_revision: &str) -> Result<serde_j
         "Readback request does not match the pending revision"
     );
     let current = read_generation(vault)?;
-    let records = Tree::records(&vault.join(current).join("config/LearnHarness/data"))?;
+    let records = Tree::records_for_format(
+        &vault.join(current).join("config/LearnHarness/data"),
+        vault_format(vault)?,
+    )?;
     let revision = crate::learnharness_export::ExportManifest::from_payload_for_format(
         &records,
         vault_format(vault)?,
@@ -721,8 +793,10 @@ pub fn recover_transaction(vault: &Path) -> Result<serde_json::Value> {
             outcome = "rolled_back_unverified_apply";
         } else {
             validate_generation_name(&current)?;
-            let current_records =
-                Tree::records(&vault.join(&current).join("config/LearnHarness/data"))?;
+            let current_records = Tree::records_for_format(
+                &vault.join(&current).join("config/LearnHarness/data"),
+                vault_format(vault)?,
+            )?;
             let current_revision =
                 crate::learnharness_export::ExportManifest::from_payload_for_format(
                     &current_records,
