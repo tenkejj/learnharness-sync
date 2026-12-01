@@ -10,7 +10,6 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { command, loadSettings, type Configuration, type Status } from "./api";
-import { ManagedSession } from "./ManagedSession";
 import { ErrorNotice } from "./Controls";
 import { useOperation } from "./useEngine";
 function countLabel(value: number, noun: string) {
@@ -291,7 +290,6 @@ export function SettingsContent({
             : "Install a verified 0.7.0 or 0.6.1 AppImage in ~/Applications. Existing managed data and trusted devices stay in place."}
         </p>
       </section>
-      {config?.compatible && <ManagedSession />}
       <section className="about">
         <h3>
           <Info size={21} aria-hidden="true" />

@@ -467,16 +467,81 @@ main {
   min-width: 190px;
   min-height: 50px;
 }
+.home-action .home-test-action {
+  margin-top: 8px;
+  min-height: 46px;
+}
 .action-caption {
   color: var(--muted);
   font-size: 0.875rem;
   text-align: center;
 }
-.waiting-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 50px;
+.learnharness-page .page-heading {
+  margin-bottom: 24px;
+}
+.learnharness-page .page-heading p {
+  max-width: 62ch;
+}
+.managed-installation {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-bottom: 8px;
+}
+.managed-limit {
+  max-width: 68ch;
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.managed-session,
+.managed-unavailable {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+.managed-session > h2,
+.managed-unavailable > h2 {
+  margin-bottom: 12px;
+}
+.managed-session > p,
+.managed-unavailable > p {
+  max-width: 68ch;
+}
+.managed-session > p[role="status"]:empty {
+  display: none;
+}
+.managed-session > button {
+  margin: 20px 12px 0 0;
+}
+.managed-export {
+  border-top: 1px solid var(--border);
+  margin-top: 32px;
+  padding-top: 24px;
+  max-width: 68ch;
+}
+.managed-export > h4 {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+}
+.managed-export > label:not(.check-row) {
+  display: block;
+  margin-bottom: 8px;
+}
+.managed-export > select {
+  display: block;
+  margin-bottom: 20px;
+  max-width: 100%;
+}
+.managed-export > button,
+.managed-staged > button {
+  margin-top: 16px;
+}
+.managed-export > p[role="status"] {
+  margin-top: 16px;
+}
+.managed-staged {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 16px;
 }
 .exchange-note {
   display: flex;
@@ -1260,9 +1325,11 @@ details[open] > :not(summary) {
     order: 3;
     width: 100%;
     margin: 6px 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   nav button {
-    flex: 1;
+    min-width: 0;
     justify-content: center;
   }
   main {

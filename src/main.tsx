@@ -2,6 +2,7 @@ import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowRight,
+  BookOpen,
   History as HistoryIcon,
   Home as HomeIcon,
   Laptop,
@@ -14,6 +15,7 @@ import {
 import { command, runSyncTest } from "./api";
 import { ErrorNotice, Modal } from "./Controls";
 import { Home } from "./Home";
+import { LearnHarnessWorkspace } from "./LearnHarnessWorkspace";
 import { Devices } from "./Devices";
 import { History } from "./History";
 import { Pairing } from "./Pairing";
@@ -22,6 +24,7 @@ import { useEngine, useOperation } from "./useEngine";
 import "./style.css";
 const routes = [
   ["Home", HomeIcon],
+  ["LearnHarness", BookOpen],
   ["Devices", Laptop],
   ["History", HistoryIcon],
 ] as const;
@@ -191,11 +194,13 @@ function App() {
                   data={data}
                   add={add}
                   review={() => navigate("History")}
+                  openManaged={() => navigate("LearnHarness")}
                   testing={test.busy}
                   testError={test.error}
                   runTest={runTest}
                 />
               )}
+              {route === "LearnHarness" && <LearnHarnessWorkspace />}
               {route === "Devices" && (
                 <Devices
                   data={data}
@@ -214,7 +219,7 @@ function App() {
             <strong>
               {data?.detected
                 ? "LearnHarness detected. Sync uses an isolated managed profile."
-                : "Connect a managed LearnHarness profile in Settings."}
+                : "Open LearnHarness to check managed-profile compatibility."}
             </strong>
             <span>
               Only supported managed-profile data is exchanged. Keep both apps

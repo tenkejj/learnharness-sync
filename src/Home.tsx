@@ -76,14 +76,12 @@ function ContextAction({
   state,
   add,
   review,
-  testing,
-  runTest,
+  openManaged,
 }: {
   state: HomeState;
   add: () => void;
   review: () => void;
-  testing: boolean;
-  runTest: (id: string) => void;
+  openManaged: () => void;
 }) {
   if (state.kind === "new") return <AddButton onClick={add} />;
   if (state.kind === "conflict")
@@ -94,28 +92,11 @@ function ContextAction({
         <ArrowRight aria-hidden="true" />
       </button>
     );
-  const peer = state.peer;
-  if (!peer?.connected)
-    return (
-      <span className="waiting-label">
-        <History size={20} aria-hidden="true" />
-        Reconnecting automatically
-      </span>
-    );
   return (
-    <button
-      className={state.kind === "success" ? "secondary" : "primary"}
-      disabled={testing}
-      onClick={() => runTest(peer.id)}
-    >
-      {testing ? (
-        <Working>Running sync test…</Working>
-      ) : (
-        <>
-          <FlaskConical aria-hidden="true" />
-          Run sync test
-        </>
-      )}
+    <button className="primary" onClick={openManaged}>
+      <LockKeyhole aria-hidden="true" />
+      Sync LearnHarness
+      <ArrowRight aria-hidden="true" />
     </button>
   );
 }
@@ -162,6 +143,7 @@ export function Home({
   data,
   add,
   review,
+  openManaged,
   testing,
   testError,
   runTest,
@@ -169,6 +151,7 @@ export function Home({
   data: Status;
   add: () => void;
   review: () => void;
+  openManaged: () => void;
   testing: boolean;
   testError: string;
   runTest: (id: string) => void;
@@ -216,13 +199,28 @@ export function Home({
             state={state}
             add={add}
             review={review}
-            testing={testing}
-            runTest={runTest}
+            openManaged={openManaged}
           />
           <span className="action-caption">
             {captions[state.kind] ??
-              "Test data only. Your LearnHarness data stays untouched."}
+              "Send and apply managed data only when you approve each step."}
           </span>
+          {peer?.connected && state.kind !== "conflict" && (
+            <button
+              className="secondary home-test-action"
+              disabled={testing}
+              onClick={() => runTest(peer.id)}
+            >
+              {testing ? (
+                <Working>Running sync test…</Working>
+              ) : (
+                <>
+                  <FlaskConical aria-hidden="true" />
+                  Run sync test
+                </>
+              )}
+            </button>
+          )}
         </div>
       </section>
       <ErrorNotice error={testError} />

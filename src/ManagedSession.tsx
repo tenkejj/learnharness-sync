@@ -64,17 +64,17 @@ export function ManagedSession() {
     };
   }, []);
   return (
-    <section>
-      <h3>Managed LearnHarness</h3>
+    <section className="managed-session">
+      <h2>Managed LearnHarness</h2>
       <p>
         Open an isolated, offline LearnHarness window. Each clean exit saves a
         local generation. Your ordinary profile stays separate.
       </p>
       <p role="status">
         {state === "active"
-          ? "Waiting for LearnHarness to close."
+          ? "LearnHarness is open. Close its window to save this session before sending or applying data."
           : state === "recovery"
-            ? "Recovery required. The interrupted session will be retained separately."
+            ? "The previous session did not finish saving. Recover the last clean generation before continuing; the interrupted files are retained separately."
             : state === "saved"
               ? "Managed session saved locally."
               : state === "awaiting-readback"

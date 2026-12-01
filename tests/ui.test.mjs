@@ -168,9 +168,10 @@ after(async () => {
   );
 });
 
-test("three destinations, large local typography, honest first launch at three sizes", async () => {
+test("managed sync is a main destination at desktop and laptop sizes", async () => {
   assert.deepEqual(await pageA.locator("nav button").allTextContents(), [
     "Home",
+    "LearnHarness",
     "Devices",
     "History",
   ]);
@@ -212,7 +213,7 @@ test("three destinations, large local typography, honest first launch at three s
   await pageA.setViewportSize({ width: 1180, height: 800 });
   assert.equal(
     await pageA
-      .getByText("Connect a managed LearnHarness profile in Settings.", {
+      .getByText("Open LearnHarness to check managed-profile compatibility.", {
         exact: true,
       })
       .isVisible(),
@@ -491,17 +492,22 @@ test("managed apply requires explicit consent and reports application readback s
   });
   try {
     await managedPage
-      .getByRole("button", { name: "Settings", exact: true })
+      .getByRole("button", { name: "LearnHarness", exact: true })
       .click();
     await managedPage
       .getByRole("heading", { name: "Managed LearnHarness", exact: true })
       .waitFor();
     await managedPage
-      .getByRole("heading", { name: "LearnHarness compatibility" })
-      .waitFor();
-    await managedPage
       .getByText("LearnHarness 0.6.1 verified", { exact: true })
       .waitFor();
+    await managedPage
+      .getByText(/Provider sign-in and other models are not supported\./)
+      .waitFor();
+    await shot(managedPage, "managed-sync-1180");
+    await managedPage.setViewportSize({ width: 420, height: 740 });
+    await noOverflow(managedPage);
+    await shot(managedPage, "managed-sync-420");
+    await managedPage.setViewportSize({ width: 1180, height: 800 });
     const apply = managedPage.getByRole("button", {
       name: "Apply verified revision",
       exact: true,
