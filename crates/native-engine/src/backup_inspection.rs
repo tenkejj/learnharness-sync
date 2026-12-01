@@ -203,6 +203,43 @@ mod tests {
         });
         let original = serde_json::to_vec(&chat)?;
         fs::write(data.join("chat_abc123_1234abcd.json"), &original)?;
+        let graph = source.join("config/LearnHarness/data/graph");
+        fs::create_dir(&graph)?;
+        fs::write(graph.join("format.json"), br#"{"version":1}"#)?;
+        let node = serde_json::json!({
+            "id":"n_import","name":"Synthetic node","statement":"A safe import keeps graph data.",
+            "aliases":[],"createdAt":"2026-11-24T10:00:00.000Z",
+            "provenance":[{"chatId":"chat_abc123_1234abcd","messageId":"msg_abc123_1234abcd"}]
+        });
+        fs::write(
+            graph.join("nodes.jsonl"),
+            [serde_json::to_vec(&node)?, b"\n".to_vec()].concat(),
+        )?;
+        let chain = serde_json::json!({
+            "id":"arg_import","premises":["n_import"],"conclusion":"n_import",
+            "createdAt":"2026-11-24T10:00:00.000Z",
+            "provenance":[{"chatId":"chat_abc123_1234abcd","messageId":""}]
+        });
+        fs::write(
+            graph.join("chains.jsonl"),
+            [serde_json::to_vec(&chain)?, b"\n".to_vec()].concat(),
+        )?;
+        fs::write(
+            graph.join("coverage.jsonl"),
+            [
+                serde_json::to_vec(&serde_json::json!({
+                    "chatId":"chat_abc123_1234abcd",
+                    "fp":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "tokens":1,"foldedAt":"2026-11-24T10:00:00.000Z"
+                }))?,
+                b"\n".to_vec(),
+            ]
+            .concat(),
+        )?;
+        fs::write(
+            graph.join("positions.json"),
+            br#"{"positions":{"n_import":{"x":1.0,"y":2.0}},"updatedAt":"2026-11-24T10:00:00.000Z"}"#,
+        )?;
         fs::write(
             source.join("config/LearnHarness/data/settings.json"),
             b"{\"secret\":\"local\"}",
@@ -220,7 +257,7 @@ mod tests {
         assert!(import_bundle(&source, learnharness_070::FORMAT).is_err());
         let (manifest, records) = import_bundle(&snapshot, learnharness_070::FORMAT)?;
         assert_eq!(manifest.format, learnharness_070::FORMAT);
-        assert_eq!(records.len(), 1);
+        assert_eq!(records.len(), 6);
         assert_eq!(records["chats/chat_abc123_1234abcd.json"], original);
         assert!(!records.contains_key("settings.json"));
         assert_eq!(fs::read(data.join("chat_abc123_1234abcd.json"))?, original);
