@@ -577,6 +577,7 @@ fn qa_real_app_session(operation: &str) -> Result<String, String> {
         "XDG_RUNTIME_DIR",
         "XAUTHORITY",
         "LEARNHARNESS_SYNC_MANAGED_QA_LOG",
+        "LEARNHARNESS_SYNC_MANAGED_QA_ONLINE",
     ] {
         if let Some(value) = std::env::var_os(key) {
             cmd.env(key, value);

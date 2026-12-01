@@ -38,11 +38,16 @@ if (
   phase === "branch" ||
   phase === "path-reference"
 ) {
-  const { startProvider } = await import("/provider.mjs");
-  const provider = await startProvider();
+  const { startProvider, SYNTHETIC_KEY } = await import("/provider.mjs");
+  const authenticatedQa = process.env.LEARNHARNESS_SYNC_MANAGED_QA_ONLINE === "1";
+  const provider = authenticatedQa ? { close() {} } : await startProvider();
   let id;
   if (phase === "transcript" || phase === "configure" || phase === "extend-transcript") {
-    await page.evaluate(async () => {
+    if (authenticatedQa && phase === "extend-transcript") {
+      const current = await request("/api/custom-provider");
+      assert.equal(current.authMode, "apiKey");
+      assert.equal(current.keyPresent, true, "Custom provider key did not persist across restart");
+    } else await page.evaluate(async ({ authenticatedQa, key }) => {
       const route = "/api/custom-provider";
       const previous = await fetch(route);
       const result = await fetch(route, {
@@ -53,11 +58,12 @@ if (
         },
         body: JSON.stringify({
           baseUrl: "http://127.0.0.1:9401/v1",
-          authMode: "keyless",
+          authMode: authenticatedQa ? "apiKey" : "keyless",
+          ...(authenticatedQa ? { key } : {}),
         }),
       });
       if (!result.ok) throw Error("Provider setup " + result.status);
-    });
+    }, { authenticatedQa, key: SYNTHETIC_KEY });
     await request("/api/settings/models", "PUT", {
       strong: { model: { provider: "custom", id: "qa-model" } },
       cheap: { model: { provider: "custom", id: "qa-model" } },

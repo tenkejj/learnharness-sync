@@ -124,7 +124,12 @@ fi
 # XDG paths, credential stores or user runtime directory.
 network_args=(--unshare-net)
 host_network_mounts=()
-if [[ $op == launch ]]; then
+qa_online=false
+if [[ $op == qa-populate || $op == qa-extend ]]; then
+  [[ ${LEARNHARNESS_SYNC_MANAGED_QA_ONLINE:-} != 1 || ${LEARNHARNESS_SYNC_MANAGED_QA_LOG:-} == 1 ]] || fail 'Online QA requires disposable acceptance mode.'
+  [[ ${LEARNHARNESS_SYNC_MANAGED_QA_ONLINE:-} != 1 ]] || qa_online=true
+fi
+if [[ $op == launch || $qa_online == true ]]; then
   network_args=()
   for file in /etc/resolv.conf /etc/hosts /etc/nsswitch.conf; do
     [[ -f $file ]] && host_network_mounts+=(--ro-bind "$file" "$file")
@@ -133,9 +138,13 @@ if [[ $op == launch ]]; then
     [[ -d $directory ]] && host_network_mounts+=(--ro-bind "$directory" "$directory")
   done
 fi
+qa_network_env=()
+if [[ $qa_online == true ]]; then
+  qa_network_env=(--setenv LEARNHARNESS_SYNC_MANAGED_QA_ONLINE 1)
+fi
 unshare --user --map-auto --map-root-user --mount --propagation private \
   bwrap --die-with-parent --new-session --unshare-pid "${network_args[@]}" --unshare-ipc --unshare-uts --clearenv \
   --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib /lib64 --symlink usr/bin /bin \
   --dir /etc --ro-bind /etc/fonts /etc/fonts "${host_network_mounts[@]}" --proc /proc --dev /dev --tmpfs /tmp \
-  --bind "$base/slot" /slot "${mounts[@]}" --setenv PATH /usr/bin --setenv LANG C.UTF-8 "${acceptance_env[@]}" \
+  --bind "$base/slot" /slot "${mounts[@]}" --setenv PATH /usr/bin --setenv LANG C.UTF-8 "${acceptance_env[@]}" "${qa_network_env[@]}" \
   setpriv --reuid=1 --regid=1 --clear-groups bash -c "$worker" worker "$op" "$displaynum" "${LEARNHARNESS_SYNC_MANAGED_QA_LOG:-}" "" "$helper" "$qa_root" "$release" "$expected_sha"

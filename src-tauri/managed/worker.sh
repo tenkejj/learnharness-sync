@@ -161,7 +161,7 @@ run_app() {
   # filesystem, user, process, IPC and UTS namespaces remain private.
   app_network_args=()
   app_network_mounts=()
-  if [[ $op == launch ]]; then
+  if [[ $op == launch || ${LEARNHARNESS_SYNC_MANAGED_QA_ONLINE:-} == 1 && ( $op == qa-populate || $op == qa-extend ) ]]; then
     app_network_args=(--share-net)
     for file in /etc/resolv.conf /etc/hosts /etc/nsswitch.conf; do
       [[ -f $file ]] && app_network_mounts+=(--ro-bind "$file" "$file")
@@ -169,6 +169,10 @@ run_app() {
     for directory in /etc/ssl /etc/pki; do
       [[ -d $directory ]] && app_network_mounts+=(--ro-bind "$directory" "$directory")
     done
+  fi
+  qa_network_env=()
+  if [[ ${LEARNHARNESS_SYNC_MANAGED_QA_ONLINE:-} == 1 ]]; then
+    qa_network_env=(--setenv LEARNHARNESS_SYNC_MANAGED_QA_ONLINE 1)
   fi
   bwrap --die-with-parent --new-session --unshare-all "${app_network_args[@]}" --clearenv \
   --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib /lib64 --symlink usr/bin /bin \
@@ -179,7 +183,7 @@ run_app() {
   --setenv PATH /usr/bin --setenv LANG C.UTF-8 --setenv XAUTHORITY /auth --setenv DISPLAY ":$number" \
   --setenv XDG_RUNTIME_DIR /tmp/runtime --setenv XDG_CONFIG_HOME /profile/config \
   --setenv XDG_DATA_HOME /profile/data --setenv XDG_CACHE_HOME /profile/cache \
-  --setenv XDG_STATE_HOME /profile/state --setenv LEARNHARNESS_SYNC_PROFILE_FORMAT "$profile_format" bash -ec '
+  --setenv XDG_STATE_HOME /profile/state --setenv LEARNHARNESS_SYNC_PROFILE_FORMAT "$profile_format" "${qa_network_env[@]}" bash -ec '
     mkdir -m 700 /tmp/runtime
     echo localhost >/etc/hostname
     echo "learner:x:1:1:Managed:/profile:/bin/sh" >/etc/passwd

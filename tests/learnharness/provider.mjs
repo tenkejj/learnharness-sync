@@ -1,8 +1,14 @@
 // Deterministic keyless OpenAI-compatible model for the disposable desktop.
 // Does not record prompts or use external services.
 import { createServer } from "node:http";
+export const SYNTHETIC_KEY = "learnharness-sync-disposable-provider-key";
 export async function startProvider() {
   const server = createServer(async (req, res) => {
+    if (process.env.LEARNHARNESS_SYNC_MANAGED_QA_ONLINE === "1" &&
+        req.headers.authorization !== `Bearer ${SYNTHETIC_KEY}`) {
+      res.writeHead(401);
+      return res.end();
+    }
     if (req.url === "/v1/models") {
       res.setHeader("content-type", "application/json");
       return res.end(
@@ -92,4 +98,9 @@ export async function startProvider() {
   });
   await new Promise((resolve) => server.listen(9401, "127.0.0.1", resolve));
   return server;
+}
+
+if (process.env.LEARNHARNESS_SYNC_EXTERNAL_PROVIDER === "1") {
+  await startProvider();
+  console.log("READY");
 }
