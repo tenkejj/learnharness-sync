@@ -23,6 +23,6 @@ neither is a passed release test.
   private artifacts and credentials, and their checksums generated.
 - [x] Public AppImage smoke and installer qualification passed on the final
   artifacts.
-- [ ] Git tag, GitHub public prerelease and binary/checksum uploads are verified.
+- [x] Git tag, [GitHub public prerelease](https://github.com/tenkejj/learnharness-sync/releases/tag/v0.2.0-alpha.1) and binary/checksum uploads are verified. GitHub reports a non-draft prerelease, and its asset digests match the local audited files.
 
 [Release readiness](RELEASE_READINESS.md) · [Known limitations](KNOWN_LIMITATIONS.md)
