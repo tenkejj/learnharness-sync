@@ -14,18 +14,19 @@ applicable law.
 LearnHarness identifies the upstream application. The name is used to describe
 compatibility. All third-party marks belong to their respective owners.
 
-Runtime dependencies retain their own licenses: Tauri (MIT/Apache-2.0),
-Quinn (MIT/Apache-2.0), rustls (Apache-2.0/ISC/MIT), ring (ISC/MIT/OpenSSL
-notices within its distribution), rcgen (MIT/Apache-2.0), mdns-sd
-(Apache-2.0/MIT), Tokio (MIT), serde/serde_json/sha2 (their package licenses),
-React/React DOM (MIT), Lucide (ISC). Review the exact locked transitive dependency
-licenses and security advisories before distribution. GTK/WebKit and bundled
-AppImage libraries have their own notices and redistribution obligations.
+Runtime dependencies retain their own licenses. The Linux packages include
+`licenses/third-party/manifest.json` with exact Rust, npm and AppImage native
+package versions, declared licenses and source locations. Their available
+package license files, standard SPDX license texts and MPL crate sources are
+included in `licenses/third-party/LICENSES-and-MPL-sources.tar.gz`. The
+AppImage libraries are dynamically linked. The source tree used to build this
+application is available at the corresponding public release tag. The
+`licenses/third-party/SOURCE_OFFER.txt` explains how anyone can request
+corresponding source for bundled GPL and LGPL components.
 
 Python, CPython, PyInstaller, Syncthing and Iroh are not native runtime or
 installer dependencies. Historical Python reference source remains in this
-repository, outside the production build. Public distribution, signing,
-installer qualification and bundled-library redistribution remain release gates.
+repository, outside the production build. LearnHarness itself is not bundled.
 
 Manrope font: Copyright 2018 The Manrope Project Authors
 (https://github.com/googlefonts/manrope), SIL Open Font License 1.1.

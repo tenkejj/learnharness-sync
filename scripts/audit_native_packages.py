@@ -39,6 +39,12 @@ for artifact in artifacts:
             for p in stage.glob('*.tar.*'): p.unlink()
         else:
             subprocess.run(['bsdtar','-xf',str(artifact),'-C',str(stage)],check=True)
+        notices = stage / 'usr/lib/LearnHarness Sync/licenses/third-party'
+        for name in ('manifest.json', 'LICENSES-and-MPL-sources.tar.gz', 'SOURCE_OFFER.txt'):
+            packaged = notices / name
+            prepared = root / 'packaging/third-party' / name
+            if not packaged.is_file() or packaged.read_bytes() != prepared.read_bytes():
+                raise SystemExit('Missing or mismatched redistribution notice: ' + artifact.name + ' / ' + name)
         files = 0
         reviewed_false_positives = []
         for path in stage.rglob('*'):

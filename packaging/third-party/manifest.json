@@ -1,0 +1,6148 @@
+{
+  "appimage_runtime": [
+    {
+      "license": "MIT with bundled dependency notices",
+      "license_file": "runtime/type2-runtime-LICENSE.txt",
+      "name": "AppImage type2-runtime",
+      "source": "https://github.com/AppImage/type2-runtime/tree/fedfad5",
+      "version": "fedfad5"
+    },
+    {
+      "license": "MIT",
+      "license_file": "runtime/AppImageKit-LICENSE.txt",
+      "name": "AppImageKit AppRun",
+      "source": "https://github.com/AppImage/AppImageKit",
+      "version": "Tauri AppRun-old"
+    }
+  ],
+  "native": [
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/aom/-/tree/3.15.2-1",
+      "license_files": [
+        "native/aom/LICENSE",
+        "native/aom/PATENTS"
+      ],
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "name": "aom",
+      "source_project": "https://aomedia.org/",
+      "version": "3.15.2-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/at-spi2-core/-/tree/2.62.1-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "at-spi2-core",
+      "source_project": "https://gitlab.gnome.org/GNOME/at-spi2-core",
+      "version": "2.62.1-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/avahi/-/tree/0.9rc5-2",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "avahi",
+      "source_project": "https://github.com/avahi/avahi",
+      "version": "1:0.9rc5-2"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/brotli/-/tree/1.2.0-1",
+      "license_files": [
+        "native/brotli/LICENSE"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "name": "brotli",
+      "source_project": "https://github.com/google/brotli",
+      "version": "1.2.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/bzip2/-/tree/1.0.8-6",
+      "license_files": [
+        "native/bzip2/LICENSE"
+      ],
+      "licenses": [
+        "BSD"
+      ],
+      "name": "bzip2",
+      "source_project": "https://sourceware.org/bzip2/",
+      "version": "1.0.8-6"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/cairo/-/tree/1.18.6-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-only OR MPL-1.1"
+      ],
+      "name": "cairo",
+      "source_project": "https://cairographics.org/",
+      "version": "1.18.6-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/curl/-/tree/8.23.0-1",
+      "license_files": [
+        "native/curl/COPYING"
+      ],
+      "licenses": [
+        "curl"
+      ],
+      "name": "curl",
+      "source_project": "https://curl.se/",
+      "version": "8.23.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/dav1d/-/tree/1.5.4-1",
+      "license_files": [
+        "native/dav1d/COPYING"
+      ],
+      "licenses": [
+        "BSD-2-Clause"
+      ],
+      "name": "dav1d",
+      "source_project": "https://code.videolan.org/videolan/dav1d",
+      "version": "1.5.4-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/dbus/-/tree/1.16.2-2",
+      "license_files": [
+        "native/dbus/AFL-2.1.txt",
+        "native/dbus/COPYING"
+      ],
+      "licenses": [
+        "AFL-2.1 OR GPL-2.0-or-later"
+      ],
+      "name": "dbus",
+      "source_project": "https://www.freedesktop.org/wiki/Software/dbus/",
+      "version": "1.16.2-2"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/dconf/-/tree/51.0-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "dconf",
+      "source_project": "https://gitlab.gnome.org/GNOME/dconf",
+      "version": "51.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/duktape/-/tree/2.7.0-7",
+      "license_files": [
+        "native/duktape/LICENSE.txt"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "name": "duktape",
+      "source_project": "https://duktape.org/",
+      "version": "2.7.0-7"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/enchant/-/tree/2.8.21-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "enchant",
+      "source_project": "https://rrthomas.github.io/enchant/",
+      "version": "2.8.21-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/fcitx5-gtk/-/tree/5.1.7-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "fcitx5-gtk",
+      "source_project": "https://github.com/fcitx/fcitx5-gtk",
+      "version": "5.1.7-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/gdk-pixbuf2/-/tree/2.44.8-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.0-or-later"
+      ],
+      "name": "gdk-pixbuf2",
+      "source_project": "https://gitlab.gnome.org/GNOME/gdk-pixbuf",
+      "version": "2.44.8-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/glib-networking/-/tree/2.90.0-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "glib-networking",
+      "source_project": "https://gitlab.gnome.org/GNOME/glib-networking",
+      "version": "1:2.90.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/glib2/-/tree/2.90.1-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "glib2",
+      "source_project": "https://gitlab.gnome.org/GNOME/glib",
+      "version": "2.90.1-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/glycin/-/tree/2.2.3-1",
+      "license_files": [],
+      "licenses": [
+        "MPL-2.0 OR LGPL-2.1-or-later"
+      ],
+      "name": "glycin",
+      "source_project": "https://gnome.pages.gitlab.gnome.org/glycin/",
+      "version": "2.2.3-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/gnutls/-/tree/3.8.13-3",
+      "license_files": [],
+      "licenses": [
+        "GPL-3.0-or-later AND LGPL-2.1-or-later"
+      ],
+      "name": "gnutls",
+      "source_project": "https://www.gnutls.org/",
+      "version": "3.8.13-3"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/graphite/-/tree/1.3.15-1",
+      "license_files": [
+        "native/graphite/COPYING"
+      ],
+      "licenses": [
+        "LGPL-2.1-or-later OR MPL-2.0 OR GPL-2.0-or-later"
+      ],
+      "name": "graphite",
+      "source_project": "https://graphite.sil.org/",
+      "version": "1:1.3.15-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/gst-plugins-base-libs/-/tree/1.28.8-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "gst-plugins-base-libs",
+      "source_project": "https://gstreamer.freedesktop.org/",
+      "version": "1.28.8-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/gstreamer/-/tree/1.28.8-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "gstreamer",
+      "source_project": "https://gstreamer.freedesktop.org/",
+      "version": "1.28.8-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/gtk3/-/tree/3.24.52-2",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "gtk3",
+      "source_project": "https://www.gtk.org/",
+      "version": "1:3.24.52-2"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/gvfs/-/tree/1.62.0-3",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.0-only"
+      ],
+      "name": "gvfs",
+      "source_project": "https://gitlab.gnome.org/GNOME/gvfs",
+      "version": "1.62.0-3"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/harfbuzz-icu/-/tree/14.6.0-1",
+      "license_files": [
+        "native/harfbuzz-icu/COPYING"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "name": "harfbuzz-icu",
+      "source_project": "https://harfbuzz.github.io/",
+      "version": "14.6.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/hidapi/-/tree/0.15.0-1",
+      "license_files": [
+        "native/hidapi/LICENSE-bsd.txt",
+        "native/hidapi/LICENSE-gpl3.txt",
+        "native/hidapi/LICENSE-orig.txt",
+        "native/hidapi/LICENSE.txt"
+      ],
+      "licenses": [
+        "GPL3",
+        "BSD",
+        "custom"
+      ],
+      "name": "hidapi",
+      "source_project": "https://github.com/libusb/hidapi",
+      "version": "0.15.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/highway/-/tree/1.4.0-1",
+      "license_files": [
+        "native/highway/LICENSE"
+      ],
+      "licenses": [
+        "Apache-2.0 OR BSD-3-Clause"
+      ],
+      "name": "highway",
+      "source_project": "https://github.com/google/highway/",
+      "version": "1.4.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/hyphen/-/tree/2.8.9-1",
+      "license_files": [
+        "native/hyphen/LICENSE"
+      ],
+      "licenses": [
+        "GPL-2.0-only OR LGPL-2.1-or-later OR MPL-1.1"
+      ],
+      "name": "hyphen",
+      "source_project": "https://github.com/hunspell/hyphen",
+      "version": "2.8.9-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/icu/-/tree/78.3-1",
+      "license_files": [
+        "native/icu/LICENSE"
+      ],
+      "licenses": [
+        "LicenseRef-Unicode-3.0",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "NAIST-2003"
+      ],
+      "name": "icu",
+      "source_project": "https://icu.unicode.org",
+      "version": "78.3-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/json-glib/-/tree/1.10.8-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "json-glib",
+      "source_project": "https://gnome.pages.gitlab.gnome.org/json-glib/",
+      "version": "1.10.8-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/keyutils/-/tree/1.6.3-4",
+      "license_files": [],
+      "licenses": [
+        "GPL-2.0-or-later",
+        "LGPL-2.1-or-later"
+      ],
+      "name": "keyutils",
+      "source_project": "https://www.kernel.org/",
+      "version": "1.6.3-4"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/krb5/-/tree/1.22.2-1",
+      "license_files": [
+        "native/krb5/LICENSE"
+      ],
+      "licenses": [
+        "custom"
+      ],
+      "name": "krb5",
+      "source_project": "https://web.mit.edu/kerberos/",
+      "version": "1.22.2-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/lcms2/-/tree/2.19.1-1",
+      "license_files": [
+        "native/lcms2/LICENSE"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "name": "lcms2",
+      "source_project": "http://www.littlecms.com/",
+      "version": "2.19.1-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/leancrypto/-/tree/1.9.1-1",
+      "license_files": [
+        "native/leancrypto/LICENSE",
+        "native/leancrypto/LICENSE.bsd",
+        "native/leancrypto/LICENSE.gplv2"
+      ],
+      "licenses": [
+        "GPL-2.0-or-later",
+        "LicenseRef-BSDvariant",
+        "LicenseRef-leancrypto"
+      ],
+      "name": "leancrypto",
+      "source_project": "https://leancrypto.org",
+      "version": "1.9.1-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libatomic/-/tree/16.2.1%2Br23%2Bgd564253eb6c8-1",
+      "license_files": [
+        "native/libatomic/RUNTIME.LIBRARY.EXCEPTION"
+      ],
+      "licenses": [
+        "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "GFDL-1.3-or-later"
+      ],
+      "name": "libatomic",
+      "source_project": "https://gcc.gnu.org",
+      "version": "16.2.1+r23+gd564253eb6c8-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libavif/-/tree/1.4.2-1",
+      "license_files": [
+        "native/libavif/LICENSE"
+      ],
+      "licenses": [
+        "LicenseRef-libavif"
+      ],
+      "name": "libavif",
+      "source_project": "https://github.com/AOMediaCodec/libavif",
+      "version": "1.4.2-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libcanberra/-/tree/0.30%2Br2%2Bgc0620e4-6",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "libcanberra",
+      "source_project": "https://0pointer.net/lennart/projects/libcanberra/",
+      "version": "1:0.30+r2+gc0620e4-6"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libcloudproviders/-/tree/0.4.1-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-3.0-or-later"
+      ],
+      "name": "libcloudproviders",
+      "source_project": "https://gitlab.gnome.org/GNOME/libcloudproviders",
+      "version": "0.4.1-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libcolord/-/tree/1.4.8-2",
+      "license_files": [],
+      "licenses": [
+        "GPL-2.0-or-later"
+      ],
+      "name": "libcolord",
+      "source_project": "https://www.freedesktop.org/software/colord/",
+      "version": "1.4.8-2"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libcups/-/tree/2.4.20-1",
+      "license_files": [
+        "native/libcups/LICENSE",
+        "native/libcups/NOTICE"
+      ],
+      "licenses": [
+        "Apache-2.0 WITH LLVM-exception AND BSD-3-Clause AND Zlib AND BSD-2-Clause"
+      ],
+      "name": "libcups",
+      "source_project": "https://openprinting.github.io/cups/",
+      "version": "2:2.4.20-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libdatrie/-/tree/0.2.14-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "libdatrie",
+      "source_project": "https://linux.thai.net/projects/datrie",
+      "version": "0.2.14-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libelf/-/tree/0.197-1",
+      "license_files": [],
+      "licenses": [
+        "GPL-2.0-or-later OR LGPL-3.0-or-later"
+      ],
+      "name": "libelf",
+      "source_project": "https://sourceware.org/elfutils/",
+      "version": "0.197-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libepoxy/-/tree/1.5.10-3",
+      "license_files": [
+        "native/libepoxy/COPYING"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "name": "libepoxy",
+      "source_project": "https://github.com/anholt/libepoxy",
+      "version": "1.5.10-3"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libevdev/-/tree/1.14.0-1",
+      "license_files": [
+        "native/libevdev/COPYING"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "name": "libevdev",
+      "source_project": "https://www.freedesktop.org/wiki/Software/libevdev/",
+      "version": "1.14.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libffi/-/tree/3.8.0-1",
+      "license_files": [
+        "native/libffi/LICENSE"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "name": "libffi",
+      "source_project": "https://sourceware.org/libffi/",
+      "version": "3.8.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libgcrypt/-/tree/1.12.4-1",
+      "license_files": [
+        "native/libgcrypt/COPYING.LIB",
+        "native/libgcrypt/LICENSES"
+      ],
+      "licenses": [
+        "BSD-3-Clause",
+        "BSD-3-Clause OR GPL-2.0-only",
+        "GPL-2.0-or-later",
+        "LGPL-2.0-or-later",
+        "LGPL-2.1-or-later",
+        "X11",
+        "LicenseRef-scancode-public-domain",
+        "LicenseRef-OCB1"
+      ],
+      "name": "libgcrypt",
+      "source_project": "https://www.gnupg.org",
+      "version": "1.12.4-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libgudev/-/tree/238-4",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "libgudev",
+      "source_project": "https://gitlab.gnome.org/GNOME/libgudev",
+      "version": "238-4"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libidn2/-/tree/2.3.8-1",
+      "license_files": [],
+      "licenses": [
+        "GPL2",
+        "LGPL3"
+      ],
+      "name": "libidn2",
+      "source_project": "https://www.gnu.org/software/libidn/#libidn2",
+      "version": "2.3.8-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libjpeg-turbo/-/tree/3.2.0-2",
+      "license_files": [
+        "native/libjpeg-turbo/LICENSE.md",
+        "native/libjpeg-turbo/README.ijg"
+      ],
+      "licenses": [
+        "BSD-3-Clause",
+        "IJG"
+      ],
+      "name": "libjpeg-turbo",
+      "source_project": "https://libjpeg-turbo.org/",
+      "version": "3.2.0-2"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libjxl/-/tree/0.12.0-1",
+      "license_files": [
+        "native/libjxl/LICENSE",
+        "native/libjxl/PATENTS"
+      ],
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "name": "libjxl",
+      "source_project": "https://jpeg.org/jpegxl/",
+      "version": "0.12.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libmanette/-/tree/0.2.13-2",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "libmanette",
+      "source_project": "https://gnome.pages.gitlab.gnome.org/libmanette/",
+      "version": "0.2.13-2"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libnghttp2/-/tree/1.70.0-1",
+      "license_files": [
+        "native/libnghttp2/COPYING"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "name": "libnghttp2",
+      "source_project": "https://nghttp2.org/",
+      "version": "1.70.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libnghttp3/-/tree/1.18.0-1",
+      "license_files": [
+        "native/libnghttp3/COPYING"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "name": "libnghttp3",
+      "source_project": "https://github.com/ngtcp2/nghttp3",
+      "version": "1.18.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libngtcp2/-/tree/1.25.0-1",
+      "license_files": [
+        "native/libngtcp2/COPYING"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "name": "libngtcp2",
+      "source_project": "https://github.com/ngtcp2/ngtcp2",
+      "version": "1.25.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libogg/-/tree/1.3.6-1",
+      "license_files": [
+        "native/libogg/COPYING"
+      ],
+      "licenses": [
+        "BSD"
+      ],
+      "name": "libogg",
+      "source_project": "https://www.xiph.org/ogg/",
+      "version": "1.3.6-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libp11-kit/-/tree/0.26.5-1",
+      "license_files": [
+        "native/libp11-kit/COPYING"
+      ],
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "name": "libp11-kit",
+      "source_project": "https://p11-glue.freedesktop.org",
+      "version": "0.26.5-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libpng/-/tree/1.6.59-1",
+      "license_files": [
+        "native/libpng/LICENSE"
+      ],
+      "licenses": [
+        "libpng-2.0"
+      ],
+      "name": "libpng",
+      "source_project": "http://www.libpng.org/pub/png/libpng.html",
+      "version": "1.6.59-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libproxy/-/tree/0.5.12-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "libproxy",
+      "source_project": "https://libproxy.github.io/libproxy/",
+      "version": "0.5.12-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libpsl/-/tree/0.21.5-2",
+      "license_files": [
+        "native/libpsl/COPYING"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "name": "libpsl",
+      "source_project": "https://github.com/rockdaboot/libpsl",
+      "version": "0.21.5-2"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/librsvg/-/tree/2.63.3-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "librsvg",
+      "source_project": "https://gitlab.gnome.org/GNOME/librsvg",
+      "version": "2:2.63.3-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libseccomp/-/tree/2.6.0-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-only"
+      ],
+      "name": "libseccomp",
+      "source_project": "https://github.com/seccomp/libseccomp",
+      "version": "2.6.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libsecret/-/tree/0.21.8.2-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "libsecret",
+      "source_project": "https://gnome.pages.gitlab.gnome.org/libsecret/",
+      "version": "0.21.8.2-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libsoup3/-/tree/3.8.0-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.0-or-later"
+      ],
+      "name": "libsoup3",
+      "source_project": "https://libsoup.gnome.org/",
+      "version": "3.8.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libssh2/-/tree/1.11.1-7",
+      "license_files": [
+        "native/libssh2/COPYING"
+      ],
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "name": "libssh2",
+      "source_project": "https://www.libssh2.org/",
+      "version": "1.11.1-7"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libtasn1/-/tree/4.21.0-1",
+      "license_files": [
+        "native/libtasn1/COPYING"
+      ],
+      "licenses": [
+        "GPL-3.0-or-later",
+        "LGPL-2.1-or-later",
+        "GFDL-1.3-or-later"
+      ],
+      "name": "libtasn1",
+      "source_project": "https://www.gnu.org/software/libtasn1/",
+      "version": "4.21.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libthai/-/tree/0.1.30-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "libthai",
+      "source_project": "https://linux.thai.net/projects/libthai",
+      "version": "0.1.30-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libtool/-/tree/2.6.2-5",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.0-or-later WITH Libtool-exception"
+      ],
+      "name": "libtool",
+      "source_project": "https://www.gnu.org/software/libtool",
+      "version": "2.6.2-5"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libunistring/-/tree/1.4.2-1",
+      "license_files": [],
+      "licenses": [
+        "GPL-2.0-or-later",
+        "LGPL-3.0-or-later"
+      ],
+      "name": "libunistring",
+      "source_project": "https://www.gnu.org/software/libunistring/",
+      "version": "1.4.2-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libunwind/-/tree/1.8.3-1",
+      "license_files": [
+        "native/libunwind/COPYING"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "name": "libunwind",
+      "source_project": "https://www.nongnu.org/libunwind/",
+      "version": "1.8.3-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libvorbis/-/tree/1.3.7-4",
+      "license_files": [
+        "native/libvorbis/COPYING"
+      ],
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "name": "libvorbis",
+      "source_project": "https://www.xiph.org/vorbis/",
+      "version": "1.3.7-4"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libwebp/-/tree/1.6.0-2",
+      "license_files": [
+        "native/libwebp/COPYING"
+      ],
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "name": "libwebp",
+      "source_project": "https://developers.google.com/speed/webp/",
+      "version": "1.6.0-2"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libwmf/-/tree/0.2.17-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "libwmf",
+      "source_project": "https://github.com/caolanm/libwmf",
+      "version": "0.2.17-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libxau/-/tree/1.0.12-1",
+      "license_files": [
+        "native/libxau/COPYING"
+      ],
+      "licenses": [
+        "MIT-open-group"
+      ],
+      "name": "libxau",
+      "source_project": "https://xorg.freedesktop.org/",
+      "version": "1.0.12-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libxcb/-/tree/1.17.0-1",
+      "license_files": [
+        "native/libxcb/COPYING"
+      ],
+      "licenses": [
+        "X11"
+      ],
+      "name": "libxcb",
+      "source_project": "https://gitlab.freedesktop.org/xorg/lib/libxcb",
+      "version": "1.17.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libxcomposite/-/tree/0.4.7-1",
+      "license_files": [
+        "native/libxcomposite/COPYING"
+      ],
+      "licenses": [
+        "MIT",
+        "HPND-sell-variant"
+      ],
+      "name": "libxcomposite",
+      "source_project": "https://xorg.freedesktop.org/",
+      "version": "0.4.7-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libxcursor/-/tree/1.2.3-1",
+      "license_files": [
+        "native/libxcursor/COPYING"
+      ],
+      "licenses": [
+        "HPND-sell-variant"
+      ],
+      "name": "libxcursor",
+      "source_project": "https://gitlab.freedesktop.org/xorg/lib/libxcursor",
+      "version": "1.2.3-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libxdamage/-/tree/1.1.7-1",
+      "license_files": [
+        "native/libxdamage/COPYING"
+      ],
+      "licenses": [
+        "HPND-sell-variant"
+      ],
+      "name": "libxdamage",
+      "source_project": "https://xorg.freedesktop.org/",
+      "version": "1.1.7-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libxdmcp/-/tree/1.1.5-2",
+      "license_files": [
+        "native/libxdmcp/COPYING"
+      ],
+      "licenses": [
+        "MIT-open-group"
+      ],
+      "name": "libxdmcp",
+      "source_project": "https://gitlab.freedesktop.org/xorg/lib/libxdmcp",
+      "version": "1.1.5-2"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libxext/-/tree/1.3.7-1",
+      "license_files": [
+        "native/libxext/COPYING"
+      ],
+      "licenses": [
+        "LicenseRef-libxext"
+      ],
+      "name": "libxext",
+      "source_project": "https://gitlab.freedesktop.org/xorg/lib/libxext",
+      "version": "1.3.7-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libxfixes/-/tree/6.0.2-1",
+      "license_files": [
+        "native/libxfixes/COPYING"
+      ],
+      "licenses": [
+        "MIT",
+        "HPND-sell-variant"
+      ],
+      "name": "libxfixes",
+      "source_project": "https://xorg.freedesktop.org/",
+      "version": "6.0.2-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libxi/-/tree/1.8.4-1",
+      "license_files": [
+        "native/libxi/COPYING"
+      ],
+      "licenses": [
+        "MIT-open-group",
+        "SMLNJ",
+        "MIT"
+      ],
+      "name": "libxi",
+      "source_project": "https://xorg.freedesktop.org",
+      "version": "1.8.4-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libxinerama/-/tree/1.1.6-1",
+      "license_files": [
+        "native/libxinerama/COPYING"
+      ],
+      "licenses": [
+        "MIT",
+        "MIT-open-group",
+        "X11"
+      ],
+      "name": "libxinerama",
+      "source_project": "https://xorg.freedesktop.org/",
+      "version": "1.1.6-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libxkbcommon/-/tree/1.13.2-1",
+      "license_files": [
+        "native/libxkbcommon/LICENSE"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "name": "libxkbcommon",
+      "source_project": "https://xkbcommon.org/",
+      "version": "1.13.2-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libxml2/-/tree/2.15.4-1",
+      "license_files": [
+        "native/libxml2/Copyright"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "name": "libxml2",
+      "source_project": "https://gitlab.gnome.org/GNOME/libxml2/-/wikis/home",
+      "version": "2.15.4-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libxrandr/-/tree/1.5.5-1",
+      "license_files": [
+        "native/libxrandr/COPYING"
+      ],
+      "licenses": [
+        "HPND-sell-variant"
+      ],
+      "name": "libxrandr",
+      "source_project": "https://xorg.freedesktop.org/",
+      "version": "1.5.5-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libxrender/-/tree/0.9.13-1",
+      "license_files": [
+        "native/libxrender/COPYING"
+      ],
+      "licenses": [
+        "HPND-sell-variant"
+      ],
+      "name": "libxrender",
+      "source_project": "https://xorg.freedesktop.org/",
+      "version": "0.9.13-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libxslt/-/tree/1.1.45-2",
+      "license_files": [
+        "native/libxslt/Copyright"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "name": "libxslt",
+      "source_project": "https://gitlab.gnome.org/GNOME/libxslt/-/wikis/home",
+      "version": "1.1.45-2"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libyuv/-/tree/r2921%2B644251f25-1",
+      "license_files": [
+        "native/libyuv/LICENSE"
+      ],
+      "licenses": [
+        "custom"
+      ],
+      "name": "libyuv",
+      "source_project": "https://chromium.googlesource.com/libyuv/libyuv/",
+      "version": "r2921+644251f25-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/nettle/-/tree/4.0-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-3.0-or-later OR GPL-2.0-or-later"
+      ],
+      "name": "nettle",
+      "source_project": "https://www.lysator.liu.se/~nisse/nettle",
+      "version": "4.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/openssl/-/tree/3.6.5-1",
+      "license_files": [
+        "native/openssl/LICENSE.txt"
+      ],
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "name": "openssl",
+      "source_project": "https://www.openssl.org",
+      "version": "3.6.5-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/orc/-/tree/0.4.44-1",
+      "license_files": [
+        "native/orc/COPYING"
+      ],
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "name": "orc",
+      "source_project": "https://gstreamer.freedesktop.org/modules/orc.html",
+      "version": "0.4.44-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/pango/-/tree/1.58.2-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.0-or-later"
+      ],
+      "name": "pango",
+      "source_project": "https://www.pango.org/",
+      "version": "1:1.58.2-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/pcre2/-/tree/10.49-1",
+      "license_files": [
+        "native/pcre2/BSD-2-Clause.txt",
+        "native/pcre2/BSD-3-Clause.txt",
+        "native/pcre2/PCRE2-exception.txt"
+      ],
+      "licenses": [
+        "BSD-2-Clause",
+        "BSD-3-Clause WITH PCRE2-exception"
+      ],
+      "name": "pcre2",
+      "source_project": "https://github.com/PCRE2Project/pcre2",
+      "version": "10.49-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/pixman/-/tree/0.46.4-1",
+      "license_files": [
+        "native/pixman/COPYING"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "name": "pixman",
+      "source_project": "https://gitlab.freedesktop.org/pixman/pixman",
+      "version": "0.46.4-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/rav1e/-/tree/0.8.1-3",
+      "license_files": [
+        "native/rav1e/LICENSE",
+        "native/rav1e/PATENTS"
+      ],
+      "licenses": [
+        "BSD-2-Clause"
+      ],
+      "name": "rav1e",
+      "source_project": "https://github.com/xiph/rav1e/",
+      "version": "0.8.1-3"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/sqlite/-/tree/3.54.0-1",
+      "license_files": [
+        "native/sqlite/license.txt"
+      ],
+      "licenses": [
+        "LicenseRef-Sqlite"
+      ],
+      "name": "sqlite",
+      "source_project": "https://www.sqlite.org/",
+      "version": "3.54.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/svt-av1/-/tree/4.2.0-1",
+      "license_files": [
+        "native/svt-av1/LICENSE.md",
+        "native/svt-av1/PATENTS.md"
+      ],
+      "licenses": [
+        "BSD-3-Clause",
+        "LicenseRef-AOMPL-1.0"
+      ],
+      "name": "svt-av1",
+      "source_project": "https://gitlab.com/AOMediaCodec/SVT-AV1",
+      "version": "4.2.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/systemd-libs/-/tree/262.1-1",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-or-later",
+        "CC0-1.0",
+        "GPL-2.0-or-later WITH Linux-syscall-note"
+      ],
+      "name": "systemd-libs",
+      "source_project": "https://www.github.com/systemd/systemd",
+      "version": "262.1-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/tdb/-/tree/1.4.15-2",
+      "license_files": [],
+      "licenses": [
+        "GPL-3.0-or-later"
+      ],
+      "name": "tdb",
+      "source_project": "https://tdb.samba.org/",
+      "version": "1.4.15-2"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/tinysparql/-/tree/3.12.0-1",
+      "license_files": [],
+      "licenses": [
+        "GPL-2.0-or-later"
+      ],
+      "name": "tinysparql",
+      "source_project": "https://tinysparql.org/",
+      "version": "3.12.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/tpm2-tss/-/tree/4.2.0-2",
+      "license_files": [
+        "native/tpm2-tss/LICENSE"
+      ],
+      "licenses": [
+        "BSD-2-Clause"
+      ],
+      "name": "tpm2-tss",
+      "source_project": "https://github.com/tpm2-software/tpm2-tss",
+      "version": "4.2.0-2"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/util-linux-libs/-/tree/2.42.4-1",
+      "license_files": [
+        "native/util-linux-libs/COPYING.BSD-2-Clause",
+        "native/util-linux-libs/COPYING.BSD-3-Clause",
+        "native/util-linux-libs/COPYING.BSD-4-Clause-UC",
+        "native/util-linux-libs/COPYING.ISC",
+        "native/util-linux-libs/util-linux-BSD-2-Clause.txt"
+      ],
+      "licenses": [
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "BSD-4-Clause-UC",
+        "GPL-2.0-only",
+        "GPL-2.0-or-later",
+        "GPL-3.0-or-later",
+        "ISC",
+        "LGPL-2.1-or-later",
+        "LicenseRef-PublicDomain"
+      ],
+      "name": "util-linux-libs",
+      "source_project": "https://github.com/util-linux/util-linux",
+      "version": "2.42.4-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/wayland/-/tree/1.26.0-1",
+      "license_files": [
+        "native/wayland/COPYING"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "name": "wayland",
+      "source_project": "https://wayland.freedesktop.org/",
+      "version": "1.26.0-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/webkit2gtk-4.1/-/tree/2.54.1-1",
+      "license_files": [
+        "native/webkit2gtk-4.1/LICENSE"
+      ],
+      "licenses": [
+        "AFL-2.0 OR GPL-2.0-or-later",
+        "Apache-2.0",
+        "Apache-2.0 WITH LLVM-exception",
+        "BSD-2-Clause",
+        "BSD-2-Clause-Views",
+        "BSD-3-Clause",
+        "BSD-Source-Code",
+        "BSL-1.0",
+        "bzip2-1.0.6",
+        "GPL-2.0-only",
+        "GPL-3.0-only WITH Autoconf-exception-3.0",
+        "GPL-3.0-or-later WITH Bison-exception-2.2",
+        "ICU",
+        "ISC",
+        "LGPL-2.1-only",
+        "LGPL-2.1-or-later",
+        "MIT",
+        "MPL-1.1",
+        "MPL-2.0",
+        "NCSA",
+        "NCSA OR MIT",
+        "OFL-1.1",
+        "SunPro",
+        "Unicode-TOU"
+      ],
+      "name": "webkit2gtk-4.1",
+      "source_project": "https://webkitgtk.org",
+      "version": "2.54.1-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/xz/-/tree/5.8.4-1",
+      "license_files": [
+        "native/xz/COPYING",
+        "native/xz/COPYING.0BSD",
+        "native/xz/COPYING.GPLv2"
+      ],
+      "licenses": [
+        "GPL-2.0-or-later AND 0BSD AND LicenseRef-Public-Domain AND LGPL-2.1-or-later"
+      ],
+      "name": "xz",
+      "source_project": "https://tukaani.org/xz/",
+      "version": "5.8.4-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/zstd/-/tree/1.5.7-3",
+      "license_files": [
+        "native/zstd/LICENSE"
+      ],
+      "licenses": [
+        "BSD-3-Clause",
+        "GPL-2.0-only"
+      ],
+      "name": "zstd",
+      "source_project": "https://facebook.github.io/zstd/",
+      "version": "1.5.7-3"
+    }
+  ],
+  "npm": [
+    {
+      "license": "MIT",
+      "license_files": [
+        "npm/csstype-3.2.3/LICENSE"
+      ],
+      "name": "csstype",
+      "source": "https://www.npmjs.com/package/csstype/v/3.2.3",
+      "version": "3.2.3"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "npm/esbuild-0.27.0/LICENSE.md"
+      ],
+      "name": "esbuild",
+      "source": "https://www.npmjs.com/package/esbuild/v/0.27.0",
+      "version": "0.27.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "npm/fdir-6.5.0/LICENSE"
+      ],
+      "name": "fdir",
+      "source": "https://www.npmjs.com/package/fdir/v/6.5.0",
+      "version": "6.5.0"
+    },
+    {
+      "license": "ISC",
+      "license_files": [
+        "npm/lucide-react-0.577.0/LICENSE"
+      ],
+      "name": "lucide-react",
+      "source": "https://www.npmjs.com/package/lucide-react/v/0.577.0",
+      "version": "0.577.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "npm/nanoid-3.3.20/LICENSE"
+      ],
+      "name": "nanoid",
+      "source": "https://www.npmjs.com/package/nanoid/v/3.3.20",
+      "version": "3.3.20"
+    },
+    {
+      "license": "ISC",
+      "license_files": [
+        "npm/picocolors-1.1.1/LICENSE"
+      ],
+      "name": "picocolors",
+      "source": "https://www.npmjs.com/package/picocolors/v/1.1.1",
+      "version": "1.1.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "npm/picomatch-4.0.7/LICENSE"
+      ],
+      "name": "picomatch",
+      "source": "https://www.npmjs.com/package/picomatch/v/4.0.7",
+      "version": "4.0.7"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_files": [
+        "npm/playwright-1.65.1/LICENSE",
+        "npm/playwright-1.65.1/NOTICE"
+      ],
+      "name": "playwright",
+      "source": "https://www.npmjs.com/package/playwright/v/1.65.1",
+      "version": "1.65.1"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_files": [
+        "npm/playwright-core-1.65.1/LICENSE",
+        "npm/playwright-core-1.65.1/NOTICE"
+      ],
+      "name": "playwright-core",
+      "source": "https://www.npmjs.com/package/playwright-core/v/1.65.1",
+      "version": "1.65.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "npm/postcss-8.5.32/LICENSE"
+      ],
+      "name": "postcss",
+      "source": "https://www.npmjs.com/package/postcss/v/8.5.32",
+      "version": "8.5.32"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "npm/prettier-3.9.5/LICENSE"
+      ],
+      "name": "prettier",
+      "source": "https://www.npmjs.com/package/prettier/v/3.9.5",
+      "version": "3.9.5"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "npm/react-19.2.4/LICENSE"
+      ],
+      "name": "react",
+      "source": "https://www.npmjs.com/package/react/v/19.2.4",
+      "version": "19.2.4"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "npm/react-dom-19.2.4/LICENSE"
+      ],
+      "name": "react-dom",
+      "source": "https://www.npmjs.com/package/react-dom/v/19.2.4",
+      "version": "19.2.4"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "npm/rollup-4.59.0/LICENSE.md"
+      ],
+      "name": "rollup",
+      "source": "https://www.npmjs.com/package/rollup/v/4.59.0",
+      "version": "4.59.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "npm/scheduler-0.27.0/LICENSE"
+      ],
+      "name": "scheduler",
+      "source": "https://www.npmjs.com/package/scheduler/v/0.27.0",
+      "version": "0.27.0"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "npm/source-map-js-1.2.2/LICENSE"
+      ],
+      "name": "source-map-js",
+      "source": "https://www.npmjs.com/package/source-map-js/v/1.2.2",
+      "version": "1.2.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "npm/tinyglobby-0.2.17/LICENSE"
+      ],
+      "name": "tinyglobby",
+      "source": "https://www.npmjs.com/package/tinyglobby/v/0.2.17",
+      "version": "0.2.17"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_files": [
+        "npm/typescript-5.9.3/LICENSE.txt"
+      ],
+      "name": "typescript",
+      "source": "https://www.npmjs.com/package/typescript/v/5.9.3",
+      "version": "5.9.3"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "npm/vite-7.3.8/LICENSE.md"
+      ],
+      "name": "vite",
+      "source": "https://www.npmjs.com/package/vite/v/7.3.8",
+      "version": "7.3.8"
+    },
+    {
+      "license": "MIT",
+      "license_files": [],
+      "name": "@esbuild/linux-x64",
+      "source": "https://www.npmjs.com/package/@esbuild/linux-x64/v/0.27.0",
+      "version": "0.27.0"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_files": [
+        "npm/@playwright_test-1.65.1/LICENSE",
+        "npm/@playwright_test-1.65.1/NOTICE"
+      ],
+      "name": "@playwright/test",
+      "source": "https://www.npmjs.com/package/@playwright/test/v/1.65.1",
+      "version": "1.65.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [],
+      "name": "@rollup/rollup-linux-x64-gnu",
+      "source": "https://www.npmjs.com/package/@rollup/rollup-linux-x64-gnu/v/4.59.0",
+      "version": "4.59.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "npm/@tauri-apps_cli-2.12.5/LICENSE-APACHE-2.0",
+        "npm/@tauri-apps_cli-2.12.5/LICENSE-MIT"
+      ],
+      "name": "@tauri-apps/cli",
+      "source": "https://www.npmjs.com/package/@tauri-apps/cli/v/2.12.5",
+      "version": "2.12.5"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "@tauri-apps/cli-linux-x64-gnu",
+      "source": "https://www.npmjs.com/package/@tauri-apps/cli-linux-x64-gnu/v/2.12.5",
+      "version": "2.12.5"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "npm/@types_estree-1.0.8/LICENSE"
+      ],
+      "name": "@types/estree",
+      "source": "https://www.npmjs.com/package/@types/estree/v/1.0.8",
+      "version": "1.0.8"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "npm/@types_react-19.2.14/LICENSE"
+      ],
+      "name": "@types/react",
+      "source": "https://www.npmjs.com/package/@types/react/v/19.2.14",
+      "version": "19.2.14"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "npm/@types_react-dom-19.2.3/LICENSE"
+      ],
+      "name": "@types/react-dom",
+      "source": "https://www.npmjs.com/package/@types/react-dom/v/19.2.3",
+      "version": "19.2.3"
+    }
+  ],
+  "rust": [
+    {
+      "license": "0BSD OR MIT OR Apache-2.0",
+      "license_files": [
+        "rust/adler2-2.0.1/LICENSE-0BSD",
+        "rust/adler2-2.0.1/LICENSE-APACHE",
+        "rust/adler2-2.0.1/LICENSE-MIT"
+      ],
+      "name": "adler2",
+      "source": "https://crates.io/api/v1/crates/adler2/2.0.1/download",
+      "version": "2.0.1"
+    },
+    {
+      "license": "Unlicense OR MIT",
+      "license_files": [
+        "rust/aho-corasick-1.1.5/COPYING",
+        "rust/aho-corasick-1.1.5/LICENSE-MIT"
+      ],
+      "name": "aho-corasick",
+      "source": "https://crates.io/api/v1/crates/aho-corasick/1.1.5/download",
+      "version": "1.1.5"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "rust/alloc-no-stdlib-3.0.0/LICENSE"
+      ],
+      "name": "alloc-no-stdlib",
+      "source": "https://crates.io/api/v1/crates/alloc-no-stdlib/3.0.0/download",
+      "version": "3.0.0"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "license_files": [],
+      "name": "alloc-stdlib",
+      "source": "https://crates.io/api/v1/crates/alloc-stdlib/0.3.0/download",
+      "version": "0.3.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/android_system_properties-0.1.6/LICENSE-APACHE",
+        "rust/android_system_properties-0.1.6/LICENSE-MIT"
+      ],
+      "name": "android_system_properties",
+      "source": "https://crates.io/api/v1/crates/android_system_properties/0.1.6/download",
+      "version": "0.1.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/anyhow-1.0.104/LICENSE-APACHE",
+        "rust/anyhow-1.0.104/LICENSE-MIT"
+      ],
+      "name": "anyhow",
+      "source": "https://crates.io/api/v1/crates/anyhow/1.0.104/download",
+      "version": "1.0.104"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/asn1-rs-0.7.2/LICENSE-APACHE",
+        "rust/asn1-rs-0.7.2/LICENSE-MIT"
+      ],
+      "name": "asn1-rs",
+      "source": "https://crates.io/api/v1/crates/asn1-rs/0.7.2/download",
+      "version": "0.7.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/asn1-rs-derive-0.6.0/LICENSE-APACHE",
+        "rust/asn1-rs-derive-0.6.0/LICENSE-MIT"
+      ],
+      "name": "asn1-rs-derive",
+      "source": "https://crates.io/api/v1/crates/asn1-rs-derive/0.6.0/download",
+      "version": "0.6.0"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_files": [],
+      "name": "asn1-rs-impl",
+      "source": "https://crates.io/api/v1/crates/asn1-rs-impl/0.2.0/download",
+      "version": "0.2.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/atk-0.18.2/LICENSE"
+      ],
+      "name": "atk",
+      "source": "https://crates.io/api/v1/crates/atk/0.18.2/download",
+      "version": "0.18.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/atk-sys-0.18.2/LICENSE"
+      ],
+      "name": "atk-sys",
+      "source": "https://crates.io/api/v1/crates/atk-sys/0.18.2/download",
+      "version": "0.18.2"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/atomic-waker-1.1.2/LICENSE-APACHE",
+        "rust/atomic-waker-1.1.2/LICENSE-MIT",
+        "rust/atomic-waker-1.1.2/LICENSE-THIRD-PARTY"
+      ],
+      "name": "atomic-waker",
+      "source": "https://crates.io/api/v1/crates/atomic-waker/1.1.2/download",
+      "version": "1.1.2"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/autocfg-1.5.1/LICENSE-APACHE",
+        "rust/autocfg-1.5.1/LICENSE-MIT"
+      ],
+      "name": "autocfg",
+      "source": "https://crates.io/api/v1/crates/autocfg/1.5.1/download",
+      "version": "1.5.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/base64-0.21.7/LICENSE-APACHE",
+        "rust/base64-0.21.7/LICENSE-MIT"
+      ],
+      "name": "base64",
+      "source": "https://crates.io/api/v1/crates/base64/0.21.7/download",
+      "version": "0.21.7"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/base64-0.22.1/LICENSE-APACHE",
+        "rust/base64-0.22.1/LICENSE-MIT"
+      ],
+      "name": "base64",
+      "source": "https://crates.io/api/v1/crates/base64/0.22.1/download",
+      "version": "0.22.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/base64-0.23.1/LICENSE-APACHE",
+        "rust/base64-0.23.1/LICENSE-MIT"
+      ],
+      "name": "base64",
+      "source": "https://crates.io/api/v1/crates/base64/0.23.1/download",
+      "version": "0.23.1"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/bit-set-0.11.1/LICENSE-APACHE",
+        "rust/bit-set-0.11.1/LICENSE-MIT"
+      ],
+      "name": "bit-set",
+      "source": "https://crates.io/api/v1/crates/bit-set/0.11.1/download",
+      "version": "0.11.1"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/bit-set-0.8.0/LICENSE-APACHE",
+        "rust/bit-set-0.8.0/LICENSE-MIT"
+      ],
+      "name": "bit-set",
+      "source": "https://crates.io/api/v1/crates/bit-set/0.8.0/download",
+      "version": "0.8.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/bit-vec-0.10.2/LICENSE-APACHE",
+        "rust/bit-vec-0.10.2/LICENSE-MIT"
+      ],
+      "name": "bit-vec",
+      "source": "https://crates.io/api/v1/crates/bit-vec/0.10.2/download",
+      "version": "0.10.2"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/bit-vec-0.8.0/LICENSE-APACHE",
+        "rust/bit-vec-0.8.0/LICENSE-MIT"
+      ],
+      "name": "bit-vec",
+      "source": "https://crates.io/api/v1/crates/bit-vec/0.8.0/download",
+      "version": "0.8.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/bit-vec-0.9.1/LICENSE-APACHE",
+        "rust/bit-vec-0.9.1/LICENSE-MIT"
+      ],
+      "name": "bit-vec",
+      "source": "https://crates.io/api/v1/crates/bit-vec/0.9.1/download",
+      "version": "0.9.1"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_files": [
+        "rust/bitflags-1.3.2/LICENSE-APACHE",
+        "rust/bitflags-1.3.2/LICENSE-MIT"
+      ],
+      "name": "bitflags",
+      "source": "https://crates.io/api/v1/crates/bitflags/1.3.2/download",
+      "version": "1.3.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/bitflags-2.13.2/LICENSE-APACHE",
+        "rust/bitflags-2.13.2/LICENSE-MIT"
+      ],
+      "name": "bitflags",
+      "source": "https://crates.io/api/v1/crates/bitflags/2.13.2/download",
+      "version": "2.13.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/block-buffer-0.10.4/LICENSE-APACHE",
+        "rust/block-buffer-0.10.4/LICENSE-MIT"
+      ],
+      "name": "block-buffer",
+      "source": "https://crates.io/api/v1/crates/block-buffer/0.10.4/download",
+      "version": "0.10.4"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/block-buffer-0.12.1/LICENSE-APACHE",
+        "rust/block-buffer-0.12.1/LICENSE-MIT"
+      ],
+      "name": "block-buffer",
+      "source": "https://crates.io/api/v1/crates/block-buffer/0.12.1/download",
+      "version": "0.12.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [],
+      "name": "block2",
+      "source": "https://crates.io/api/v1/crates/block2/0.6.2/download",
+      "version": "0.6.2"
+    },
+    {
+      "license": "BSD-3-Clause AND MIT",
+      "license_files": [
+        "rust/brotli-9.1.3/LICENSE.BSD-3-Clause",
+        "rust/brotli-9.1.3/LICENSE.MIT"
+      ],
+      "name": "brotli",
+      "source": "https://crates.io/api/v1/crates/brotli/9.1.3/download",
+      "version": "9.1.3"
+    },
+    {
+      "license": "BSD-3-Clause/MIT",
+      "license_files": [
+        "rust/brotli-decompressor-6.3.2/LICENSE"
+      ],
+      "name": "brotli-decompressor",
+      "source": "https://crates.io/api/v1/crates/brotli-decompressor/6.3.2/download",
+      "version": "6.3.2"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_files": [
+        "rust/bs58-0.5.1/LICENSE-APACHE",
+        "rust/bs58-0.5.1/LICENSE-MIT"
+      ],
+      "name": "bs58",
+      "source": "https://crates.io/api/v1/crates/bs58/0.5.1/download",
+      "version": "0.5.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/bumpalo-3.20.4/LICENSE-APACHE",
+        "rust/bumpalo-3.20.4/LICENSE-MIT"
+      ],
+      "name": "bumpalo",
+      "source": "https://crates.io/api/v1/crates/bumpalo/3.20.4/download",
+      "version": "3.20.4"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/bytemuck-1.25.2/LICENSE-APACHE",
+        "rust/bytemuck-1.25.2/LICENSE-MIT",
+        "rust/bytemuck-1.25.2/LICENSE-ZLIB"
+      ],
+      "name": "bytemuck",
+      "source": "https://crates.io/api/v1/crates/bytemuck/1.25.2/download",
+      "version": "1.25.2"
+    },
+    {
+      "license": "Unlicense OR MIT",
+      "license_files": [
+        "rust/byteorder-1.5.0/COPYING",
+        "rust/byteorder-1.5.0/LICENSE-MIT"
+      ],
+      "name": "byteorder",
+      "source": "https://crates.io/api/v1/crates/byteorder/1.5.0/download",
+      "version": "1.5.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/bytes-1.12.1/LICENSE"
+      ],
+      "name": "bytes",
+      "source": "https://crates.io/api/v1/crates/bytes/1.12.1/download",
+      "version": "1.12.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/cairo-rs-0.18.5/LICENSE"
+      ],
+      "name": "cairo-rs",
+      "source": "https://crates.io/api/v1/crates/cairo-rs/0.18.5/download",
+      "version": "0.18.5"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/cairo-sys-rs-0.18.2/LICENSE"
+      ],
+      "name": "cairo-sys-rs",
+      "source": "https://crates.io/api/v1/crates/cairo-sys-rs/0.18.2/download",
+      "version": "0.18.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/camino-1.2.6/LICENSE-APACHE",
+        "rust/camino-1.2.6/LICENSE-MIT"
+      ],
+      "name": "camino",
+      "source": "https://crates.io/api/v1/crates/camino/1.2.6/download",
+      "version": "1.2.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/cargo-platform-0.1.9/LICENSE-APACHE",
+        "rust/cargo-platform-0.1.9/LICENSE-MIT"
+      ],
+      "name": "cargo-platform",
+      "source": "https://crates.io/api/v1/crates/cargo-platform/0.1.9/download",
+      "version": "0.1.9"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/cargo_metadata-0.19.2/LICENSE-MIT"
+      ],
+      "name": "cargo_metadata",
+      "source": "https://crates.io/api/v1/crates/cargo_metadata/0.19.2/download",
+      "version": "0.19.2"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/cargo_toml-1.0.1/LICENSE"
+      ],
+      "name": "cargo_toml",
+      "source": "https://crates.io/api/v1/crates/cargo_toml/1.0.1/download",
+      "version": "1.0.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/cc-1.11.2/LICENSE-APACHE",
+        "rust/cc-1.11.2/LICENSE-MIT"
+      ],
+      "name": "cc",
+      "source": "https://crates.io/api/v1/crates/cc/1.11.2/download",
+      "version": "1.11.2"
+    },
+    {
+      "license": "Apache-2.0/MIT",
+      "license_files": [],
+      "name": "cesu8",
+      "source": "https://crates.io/api/v1/crates/cesu8/1.1.0/download",
+      "version": "1.1.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/cfb-0.14.0/LICENSE"
+      ],
+      "name": "cfb",
+      "source": "https://crates.io/api/v1/crates/cfb/0.14.0/download",
+      "version": "0.14.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/cfg-expr-0.15.8/LICENSE-APACHE",
+        "rust/cfg-expr-0.15.8/LICENSE-MIT"
+      ],
+      "name": "cfg-expr",
+      "source": "https://crates.io/api/v1/crates/cfg-expr/0.15.8/download",
+      "version": "0.15.8"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/cfg-if-1.0.5/LICENSE-APACHE",
+        "rust/cfg-if-1.0.5/LICENSE-MIT"
+      ],
+      "name": "cfg-if",
+      "source": "https://crates.io/api/v1/crates/cfg-if/1.0.5/download",
+      "version": "1.0.5"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/cfg_aliases-0.2.2/LICENSE",
+        "rust/cfg_aliases-0.2.2/NOTICES.md"
+      ],
+      "name": "cfg_aliases",
+      "source": "https://crates.io/api/v1/crates/cfg_aliases/0.2.2/download",
+      "version": "0.2.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/chacha20-0.10.2/LICENSE-APACHE",
+        "rust/chacha20-0.10.2/LICENSE-MIT"
+      ],
+      "name": "chacha20",
+      "source": "https://crates.io/api/v1/crates/chacha20/0.10.2/download",
+      "version": "0.10.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/chrono-0.4.45/LICENSE.txt"
+      ],
+      "name": "chrono",
+      "source": "https://crates.io/api/v1/crates/chrono/0.4.45/download",
+      "version": "0.4.45"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/combine-4.6.9/LICENSE"
+      ],
+      "name": "combine",
+      "source": "https://crates.io/api/v1/crates/combine/4.6.9/download",
+      "version": "4.6.9"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/const-oid-0.10.3/LICENSE-APACHE",
+        "rust/const-oid-0.10.3/LICENSE-MIT"
+      ],
+      "name": "const-oid",
+      "source": "https://crates.io/api/v1/crates/const-oid/0.10.3/download",
+      "version": "0.10.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/cookie-0.18.3/LICENSE-APACHE",
+        "rust/cookie-0.18.3/LICENSE-MIT"
+      ],
+      "name": "cookie",
+      "source": "https://crates.io/api/v1/crates/cookie/0.18.3/download",
+      "version": "0.18.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/core-foundation-0.10.1/LICENSE-APACHE",
+        "rust/core-foundation-0.10.1/LICENSE-MIT"
+      ],
+      "name": "core-foundation",
+      "source": "https://crates.io/api/v1/crates/core-foundation/0.10.1/download",
+      "version": "0.10.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/core-foundation-sys-0.8.7/LICENSE-APACHE",
+        "rust/core-foundation-sys-0.8.7/LICENSE-MIT"
+      ],
+      "name": "core-foundation-sys",
+      "source": "https://crates.io/api/v1/crates/core-foundation-sys/0.8.7/download",
+      "version": "0.8.7"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/core-graphics-0.25.0/LICENSE-APACHE",
+        "rust/core-graphics-0.25.0/LICENSE-MIT"
+      ],
+      "name": "core-graphics",
+      "source": "https://crates.io/api/v1/crates/core-graphics/0.25.0/download",
+      "version": "0.25.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/core-graphics-types-0.2.0/LICENSE-APACHE",
+        "rust/core-graphics-types-0.2.0/LICENSE-MIT"
+      ],
+      "name": "core-graphics-types",
+      "source": "https://crates.io/api/v1/crates/core-graphics-types/0.2.0/download",
+      "version": "0.2.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/cpufeatures-0.2.17/LICENSE-APACHE",
+        "rust/cpufeatures-0.2.17/LICENSE-MIT"
+      ],
+      "name": "cpufeatures",
+      "source": "https://crates.io/api/v1/crates/cpufeatures/0.2.17/download",
+      "version": "0.2.17"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/cpufeatures-0.3.1/LICENSE-APACHE",
+        "rust/cpufeatures-0.3.1/LICENSE-MIT"
+      ],
+      "name": "cpufeatures",
+      "source": "https://crates.io/api/v1/crates/cpufeatures/0.3.1/download",
+      "version": "0.3.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/crc32fast-1.5.5/LICENSE-APACHE",
+        "rust/crc32fast-1.5.5/LICENSE-MIT"
+      ],
+      "name": "crc32fast",
+      "source": "https://crates.io/api/v1/crates/crc32fast/1.5.5/download",
+      "version": "1.5.5"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/crossbeam-channel-0.5.17/LICENSE-APACHE",
+        "rust/crossbeam-channel-0.5.17/LICENSE-MIT",
+        "rust/crossbeam-channel-0.5.17/LICENSE-THIRD-PARTY"
+      ],
+      "name": "crossbeam-channel",
+      "source": "https://crates.io/api/v1/crates/crossbeam-channel/0.5.17/download",
+      "version": "0.5.17"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/crossbeam-utils-0.8.23/LICENSE-APACHE",
+        "rust/crossbeam-utils-0.8.23/LICENSE-MIT"
+      ],
+      "name": "crossbeam-utils",
+      "source": "https://crates.io/api/v1/crates/crossbeam-utils/0.8.23/download",
+      "version": "0.8.23"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/crypto-common-0.1.7/LICENSE-APACHE",
+        "rust/crypto-common-0.1.7/LICENSE-MIT"
+      ],
+      "name": "crypto-common",
+      "source": "https://crates.io/api/v1/crates/crypto-common/0.1.7/download",
+      "version": "0.1.7"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/crypto-common-0.2.2/LICENSE-APACHE",
+        "rust/crypto-common-0.2.2/LICENSE-MIT"
+      ],
+      "name": "crypto-common",
+      "source": "https://crates.io/api/v1/crates/crypto-common/0.2.2/download",
+      "version": "0.2.2"
+    },
+    {
+      "license": "MPL-2.0",
+      "license_files": [
+        "rust/cssparser-0.37.0/LICENSE"
+      ],
+      "name": "cssparser",
+      "source": "https://crates.io/api/v1/crates/cssparser/0.37.0/download",
+      "version": "0.37.0"
+    },
+    {
+      "license": "MPL-2.0",
+      "license_files": [
+        "rust/cssparser-0.38.0/LICENSE"
+      ],
+      "name": "cssparser",
+      "source": "https://crates.io/api/v1/crates/cssparser/0.38.0/download",
+      "version": "0.38.0"
+    },
+    {
+      "license": "MPL-2.0",
+      "license_files": [
+        "rust/cssparser-macros-0.7.1/LICENSE"
+      ],
+      "name": "cssparser-macros",
+      "source": "https://crates.io/api/v1/crates/cssparser-macros/0.7.1/download",
+      "version": "0.7.1"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/ctor-1.0.14/LICENSE-APACHE",
+        "rust/ctor-1.0.14/LICENSE-MIT"
+      ],
+      "name": "ctor",
+      "source": "https://crates.io/api/v1/crates/ctor/1.0.14/download",
+      "version": "1.0.14"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/darling-0.24.1/LICENSE"
+      ],
+      "name": "darling",
+      "source": "https://crates.io/api/v1/crates/darling/0.24.1/download",
+      "version": "0.24.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/darling_core-0.24.1/LICENSE"
+      ],
+      "name": "darling_core",
+      "source": "https://crates.io/api/v1/crates/darling_core/0.24.1/download",
+      "version": "0.24.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/darling_macro-0.24.1/LICENSE"
+      ],
+      "name": "darling_macro",
+      "source": "https://crates.io/api/v1/crates/darling_macro/0.24.1/download",
+      "version": "0.24.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/data-encoding-2.11.1/LICENSE"
+      ],
+      "name": "data-encoding",
+      "source": "https://crates.io/api/v1/crates/data-encoding/2.11.1/download",
+      "version": "2.11.1"
+    },
+    {
+      "license": "Apache-2.0/MIT",
+      "license_files": [
+        "rust/dbus-0.9.12/LICENSE-APACHE",
+        "rust/dbus-0.9.12/LICENSE-MIT"
+      ],
+      "name": "dbus",
+      "source": "https://crates.io/api/v1/crates/dbus/0.9.12/download",
+      "version": "0.9.12"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/der-parser-10.0.0/LICENSE-APACHE",
+        "rust/der-parser-10.0.0/LICENSE-MIT"
+      ],
+      "name": "der-parser",
+      "source": "https://crates.io/api/v1/crates/der-parser/10.0.0/download",
+      "version": "10.0.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/deranged-0.5.9/LICENSE-Apache",
+        "rust/deranged-0.5.9/LICENSE-MIT"
+      ],
+      "name": "deranged",
+      "source": "https://crates.io/api/v1/crates/deranged/0.5.9/download",
+      "version": "0.5.9"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/derive_more-2.1.1/LICENSE"
+      ],
+      "name": "derive_more",
+      "source": "https://crates.io/api/v1/crates/derive_more/2.1.1/download",
+      "version": "2.1.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/derive_more-impl-2.1.1/LICENSE"
+      ],
+      "name": "derive_more-impl",
+      "source": "https://crates.io/api/v1/crates/derive_more-impl/2.1.1/download",
+      "version": "2.1.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/digest-0.10.7/LICENSE-APACHE",
+        "rust/digest-0.10.7/LICENSE-MIT"
+      ],
+      "name": "digest",
+      "source": "https://crates.io/api/v1/crates/digest/0.10.7/download",
+      "version": "0.10.7"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/digest-0.11.3/LICENSE-APACHE",
+        "rust/digest-0.11.3/LICENSE-MIT"
+      ],
+      "name": "digest",
+      "source": "https://crates.io/api/v1/crates/digest/0.11.3/download",
+      "version": "0.11.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/dirs-7.0.0/LICENSE-APACHE",
+        "rust/dirs-7.0.0/LICENSE-MIT"
+      ],
+      "name": "dirs",
+      "source": "https://crates.io/api/v1/crates/dirs/7.0.0/download",
+      "version": "7.0.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/dirs-sys-0.5.0/LICENSE-APACHE",
+        "rust/dirs-sys-0.5.0/LICENSE-MIT"
+      ],
+      "name": "dirs-sys",
+      "source": "https://crates.io/api/v1/crates/dirs-sys/0.5.0/download",
+      "version": "0.5.0"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "dispatch2",
+      "source": "https://crates.io/api/v1/crates/dispatch2/0.3.1/download",
+      "version": "0.3.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/displaydoc-0.2.7/LICENSE-APACHE",
+        "rust/displaydoc-0.2.7/LICENSE-MIT"
+      ],
+      "name": "displaydoc",
+      "source": "https://crates.io/api/v1/crates/displaydoc/0.2.7/download",
+      "version": "0.2.7"
+    },
+    {
+      "license": "MIT",
+      "license_files": [],
+      "name": "dlopen2",
+      "source": "https://crates.io/api/v1/crates/dlopen2/0.8.2/download",
+      "version": "0.8.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [],
+      "name": "dlopen2_derive",
+      "source": "https://crates.io/api/v1/crates/dlopen2_derive/0.4.3/download",
+      "version": "0.4.3"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/dom_query-0.28.0/LICENSE"
+      ],
+      "name": "dom_query",
+      "source": "https://crates.io/api/v1/crates/dom_query/0.28.0/download",
+      "version": "0.28.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/dom_query-0.29.0/LICENSE"
+      ],
+      "name": "dom_query",
+      "source": "https://crates.io/api/v1/crates/dom_query/0.29.0/download",
+      "version": "0.29.0"
+    },
+    {
+      "license": "Apache-2.0 AND MIT",
+      "license_files": [
+        "rust/dpi-0.1.2/LICENSE",
+        "rust/dpi-0.1.2/LICENSE-LIBM-MIT"
+      ],
+      "name": "dpi",
+      "source": "https://crates.io/api/v1/crates/dpi/0.1.2/download",
+      "version": "0.1.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/dtoa-1.0.11/LICENSE-APACHE",
+        "rust/dtoa-1.0.11/LICENSE-MIT"
+      ],
+      "name": "dtoa",
+      "source": "https://crates.io/api/v1/crates/dtoa/1.0.11/download",
+      "version": "1.0.11"
+    },
+    {
+      "license": "MPL-2.0",
+      "license_files": [
+        "rust/dtoa-short-0.3.5/LICENSE"
+      ],
+      "name": "dtoa-short",
+      "source": "https://crates.io/api/v1/crates/dtoa-short/0.3.5/download",
+      "version": "0.3.5"
+    },
+    {
+      "license": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+      "license_files": [
+        "rust/dunce-1.0.5/LICENSE"
+      ],
+      "name": "dunce",
+      "source": "https://crates.io/api/v1/crates/dunce/1.0.5/download",
+      "version": "1.0.5"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/dyn-clone-1.0.20/LICENSE-APACHE",
+        "rust/dyn-clone-1.0.20/LICENSE-MIT"
+      ],
+      "name": "dyn-clone",
+      "source": "https://crates.io/api/v1/crates/dyn-clone/1.0.20/download",
+      "version": "1.0.20"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/embed-resource-3.0.12/LICENSE"
+      ],
+      "name": "embed-resource",
+      "source": "https://crates.io/api/v1/crates/embed-resource/3.0.12/download",
+      "version": "3.0.12"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/embed_plist-1.2.2/LICENSE-APACHE",
+        "rust/embed_plist-1.2.2/LICENSE-MIT"
+      ],
+      "name": "embed_plist",
+      "source": "https://crates.io/api/v1/crates/embed_plist/1.2.2/download",
+      "version": "1.2.2"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/equivalent-1.0.3/LICENSE-APACHE",
+        "rust/equivalent-1.0.3/LICENSE-MIT"
+      ],
+      "name": "equivalent",
+      "source": "https://crates.io/api/v1/crates/equivalent/1.0.3/download",
+      "version": "1.0.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/erased-serde-0.4.11/LICENSE-APACHE",
+        "rust/erased-serde-0.4.11/LICENSE-MIT"
+      ],
+      "name": "erased-serde",
+      "source": "https://crates.io/api/v1/crates/erased-serde/0.4.11/download",
+      "version": "0.4.11"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/errno-0.3.15/LICENSE-APACHE",
+        "rust/errno-0.3.15/LICENSE-MIT"
+      ],
+      "name": "errno",
+      "source": "https://crates.io/api/v1/crates/errno/0.3.15/download",
+      "version": "0.3.15"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/fastrand-2.5.0/LICENSE-APACHE",
+        "rust/fastrand-2.5.0/LICENSE-MIT"
+      ],
+      "name": "fastrand",
+      "source": "https://crates.io/api/v1/crates/fastrand/2.5.0/download",
+      "version": "2.5.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/fdeflate-0.3.7/LICENSE-APACHE",
+        "rust/fdeflate-0.3.7/LICENSE-MIT"
+      ],
+      "name": "fdeflate",
+      "source": "https://crates.io/api/v1/crates/fdeflate/0.3.7/download",
+      "version": "0.3.7"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/field-offset-0.3.6/LICENSE-APACHE",
+        "rust/field-offset-0.3.6/LICENSE-MIT"
+      ],
+      "name": "field-offset",
+      "source": "https://crates.io/api/v1/crates/field-offset/0.3.6/download",
+      "version": "0.3.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/find-msvc-tools-0.1.15/LICENSE-APACHE",
+        "rust/find-msvc-tools-0.1.15/LICENSE-MIT"
+      ],
+      "name": "find-msvc-tools",
+      "source": "https://crates.io/api/v1/crates/find-msvc-tools/0.1.15/download",
+      "version": "0.1.15"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/flate2-1.1.11/LICENSE-APACHE",
+        "rust/flate2-1.1.11/LICENSE-MIT"
+      ],
+      "name": "flate2",
+      "source": "https://crates.io/api/v1/crates/flate2/1.1.11/download",
+      "version": "1.1.11"
+    },
+    {
+      "license": "Apache-2.0/MIT",
+      "license_files": [
+        "rust/flume-0.12.0/LICENSE-APACHE",
+        "rust/flume-0.12.0/LICENSE-MIT"
+      ],
+      "name": "flume",
+      "source": "https://crates.io/api/v1/crates/flume/0.12.0/download",
+      "version": "0.12.0"
+    },
+    {
+      "license": "Apache-2.0 / MIT",
+      "license_files": [
+        "rust/fnv-1.0.7/LICENSE-APACHE",
+        "rust/fnv-1.0.7/LICENSE-MIT"
+      ],
+      "name": "fnv",
+      "source": "https://crates.io/api/v1/crates/fnv/1.0.7/download",
+      "version": "1.0.7"
+    },
+    {
+      "license": "Zlib",
+      "license_files": [
+        "rust/foldhash-0.2.0/LICENSE"
+      ],
+      "name": "foldhash",
+      "source": "https://crates.io/api/v1/crates/foldhash/0.2.0/download",
+      "version": "0.2.0"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_files": [
+        "rust/foreign-types-0.5.0/LICENSE-APACHE",
+        "rust/foreign-types-0.5.0/LICENSE-MIT"
+      ],
+      "name": "foreign-types",
+      "source": "https://crates.io/api/v1/crates/foreign-types/0.5.0/download",
+      "version": "0.5.0"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_files": [
+        "rust/foreign-types-macros-0.2.4/LICENSE-APACHE",
+        "rust/foreign-types-macros-0.2.4/LICENSE-MIT"
+      ],
+      "name": "foreign-types-macros",
+      "source": "https://crates.io/api/v1/crates/foreign-types-macros/0.2.4/download",
+      "version": "0.2.4"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_files": [
+        "rust/foreign-types-shared-0.3.1/LICENSE-APACHE",
+        "rust/foreign-types-shared-0.3.1/LICENSE-MIT"
+      ],
+      "name": "foreign-types-shared",
+      "source": "https://crates.io/api/v1/crates/foreign-types-shared/0.3.1/download",
+      "version": "0.3.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/form_urlencoded-1.2.3/LICENSE-APACHE",
+        "rust/form_urlencoded-1.2.3/LICENSE-MIT"
+      ],
+      "name": "form_urlencoded",
+      "source": "https://crates.io/api/v1/crates/form_urlencoded/1.2.3/download",
+      "version": "1.2.3"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_files": [
+        "rust/fs2-0.4.3/LICENSE-APACHE",
+        "rust/fs2-0.4.3/LICENSE-MIT"
+      ],
+      "name": "fs2",
+      "source": "https://crates.io/api/v1/crates/fs2/0.4.3/download",
+      "version": "0.4.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/futures-channel-0.3.34/LICENSE-APACHE",
+        "rust/futures-channel-0.3.34/LICENSE-MIT"
+      ],
+      "name": "futures-channel",
+      "source": "https://crates.io/api/v1/crates/futures-channel/0.3.34/download",
+      "version": "0.3.34"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/futures-core-0.3.34/LICENSE-APACHE",
+        "rust/futures-core-0.3.34/LICENSE-MIT"
+      ],
+      "name": "futures-core",
+      "source": "https://crates.io/api/v1/crates/futures-core/0.3.34/download",
+      "version": "0.3.34"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/futures-executor-0.3.34/LICENSE-APACHE",
+        "rust/futures-executor-0.3.34/LICENSE-MIT"
+      ],
+      "name": "futures-executor",
+      "source": "https://crates.io/api/v1/crates/futures-executor/0.3.34/download",
+      "version": "0.3.34"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/futures-io-0.3.34/LICENSE-APACHE",
+        "rust/futures-io-0.3.34/LICENSE-MIT"
+      ],
+      "name": "futures-io",
+      "source": "https://crates.io/api/v1/crates/futures-io/0.3.34/download",
+      "version": "0.3.34"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/futures-macro-0.3.34/LICENSE-APACHE",
+        "rust/futures-macro-0.3.34/LICENSE-MIT"
+      ],
+      "name": "futures-macro",
+      "source": "https://crates.io/api/v1/crates/futures-macro/0.3.34/download",
+      "version": "0.3.34"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/futures-sink-0.3.34/LICENSE-APACHE",
+        "rust/futures-sink-0.3.34/LICENSE-MIT"
+      ],
+      "name": "futures-sink",
+      "source": "https://crates.io/api/v1/crates/futures-sink/0.3.34/download",
+      "version": "0.3.34"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/futures-task-0.3.34/LICENSE-APACHE",
+        "rust/futures-task-0.3.34/LICENSE-MIT"
+      ],
+      "name": "futures-task",
+      "source": "https://crates.io/api/v1/crates/futures-task/0.3.34/download",
+      "version": "0.3.34"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/futures-util-0.3.34/LICENSE-APACHE",
+        "rust/futures-util-0.3.34/LICENSE-MIT"
+      ],
+      "name": "futures-util",
+      "source": "https://crates.io/api/v1/crates/futures-util/0.3.34/download",
+      "version": "0.3.34"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/gdk-0.18.2/LICENSE"
+      ],
+      "name": "gdk",
+      "source": "https://crates.io/api/v1/crates/gdk/0.18.2/download",
+      "version": "0.18.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/gdk-pixbuf-0.18.5/LICENSE"
+      ],
+      "name": "gdk-pixbuf",
+      "source": "https://crates.io/api/v1/crates/gdk-pixbuf/0.18.5/download",
+      "version": "0.18.5"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/gdk-pixbuf-sys-0.18.0/LICENSE"
+      ],
+      "name": "gdk-pixbuf-sys",
+      "source": "https://crates.io/api/v1/crates/gdk-pixbuf-sys/0.18.0/download",
+      "version": "0.18.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/gdk-sys-0.18.2/LICENSE"
+      ],
+      "name": "gdk-sys",
+      "source": "https://crates.io/api/v1/crates/gdk-sys/0.18.2/download",
+      "version": "0.18.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/gdkwayland-sys-0.18.2/LICENSE"
+      ],
+      "name": "gdkwayland-sys",
+      "source": "https://crates.io/api/v1/crates/gdkwayland-sys/0.18.2/download",
+      "version": "0.18.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/gdkx11-0.18.2/LICENSE"
+      ],
+      "name": "gdkx11",
+      "source": "https://crates.io/api/v1/crates/gdkx11/0.18.2/download",
+      "version": "0.18.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/gdkx11-sys-0.18.2/LICENSE"
+      ],
+      "name": "gdkx11-sys",
+      "source": "https://crates.io/api/v1/crates/gdkx11-sys/0.18.2/download",
+      "version": "0.18.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/generic-array-0.14.7/LICENSE"
+      ],
+      "name": "generic-array",
+      "source": "https://crates.io/api/v1/crates/generic-array/0.14.7/download",
+      "version": "0.14.7"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/getrandom-0.2.17/LICENSE-APACHE",
+        "rust/getrandom-0.2.17/LICENSE-MIT"
+      ],
+      "name": "getrandom",
+      "source": "https://crates.io/api/v1/crates/getrandom/0.2.17/download",
+      "version": "0.2.17"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/getrandom-0.3.4/LICENSE-APACHE",
+        "rust/getrandom-0.3.4/LICENSE-MIT"
+      ],
+      "name": "getrandom",
+      "source": "https://crates.io/api/v1/crates/getrandom/0.3.4/download",
+      "version": "0.3.4"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/getrandom-0.4.3/LICENSE-APACHE",
+        "rust/getrandom-0.4.3/LICENSE-MIT"
+      ],
+      "name": "getrandom",
+      "source": "https://crates.io/api/v1/crates/getrandom/0.4.3/download",
+      "version": "0.4.3"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/gio-0.18.4/LICENSE"
+      ],
+      "name": "gio",
+      "source": "https://crates.io/api/v1/crates/gio/0.18.4/download",
+      "version": "0.18.4"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/gio-sys-0.18.1/LICENSE"
+      ],
+      "name": "gio-sys",
+      "source": "https://crates.io/api/v1/crates/gio-sys/0.18.1/download",
+      "version": "0.18.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/glib-0.18.5/LICENSE"
+      ],
+      "name": "glib",
+      "source": "https://crates.io/api/v1/crates/glib/0.18.5/download",
+      "version": "0.18.5"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/glib-macros-0.18.5/LICENSE"
+      ],
+      "name": "glib-macros",
+      "source": "https://crates.io/api/v1/crates/glib-macros/0.18.5/download",
+      "version": "0.18.5"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/glib-sys-0.18.1/LICENSE"
+      ],
+      "name": "glib-sys",
+      "source": "https://crates.io/api/v1/crates/glib-sys/0.18.1/download",
+      "version": "0.18.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/glob-0.3.4/LICENSE-APACHE",
+        "rust/glob-0.3.4/LICENSE-MIT"
+      ],
+      "name": "glob",
+      "source": "https://crates.io/api/v1/crates/glob/0.3.4/download",
+      "version": "0.3.4"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/gobject-sys-0.18.0/LICENSE"
+      ],
+      "name": "gobject-sys",
+      "source": "https://crates.io/api/v1/crates/gobject-sys/0.18.0/download",
+      "version": "0.18.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/gtk-0.18.2/LICENSE"
+      ],
+      "name": "gtk",
+      "source": "https://crates.io/api/v1/crates/gtk/0.18.2/download",
+      "version": "0.18.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/gtk-sys-0.18.2/LICENSE"
+      ],
+      "name": "gtk-sys",
+      "source": "https://crates.io/api/v1/crates/gtk-sys/0.18.2/download",
+      "version": "0.18.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/gtk3-macros-0.18.2/LICENSE"
+      ],
+      "name": "gtk3-macros",
+      "source": "https://crates.io/api/v1/crates/gtk3-macros/0.18.2/download",
+      "version": "0.18.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/hashbrown-0.12.3/LICENSE-APACHE",
+        "rust/hashbrown-0.12.3/LICENSE-MIT"
+      ],
+      "name": "hashbrown",
+      "source": "https://crates.io/api/v1/crates/hashbrown/0.12.3/download",
+      "version": "0.12.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/hashbrown-0.17.1/LICENSE-APACHE",
+        "rust/hashbrown-0.17.1/LICENSE-MIT"
+      ],
+      "name": "hashbrown",
+      "source": "https://crates.io/api/v1/crates/hashbrown/0.17.1/download",
+      "version": "0.17.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/heck-0.4.1/LICENSE-APACHE",
+        "rust/heck-0.4.1/LICENSE-MIT"
+      ],
+      "name": "heck",
+      "source": "https://crates.io/api/v1/crates/heck/0.4.1/download",
+      "version": "0.4.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/heck-0.5.0/LICENSE-APACHE",
+        "rust/heck-0.5.0/LICENSE-MIT"
+      ],
+      "name": "heck",
+      "source": "https://crates.io/api/v1/crates/heck/0.5.0/download",
+      "version": "0.5.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/hex-0.4.3/LICENSE-APACHE",
+        "rust/hex-0.4.3/LICENSE-MIT"
+      ],
+      "name": "hex",
+      "source": "https://crates.io/api/v1/crates/hex/0.4.3/download",
+      "version": "0.4.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/html5ever-0.39.0/LICENSE-APACHE",
+        "rust/html5ever-0.39.0/LICENSE-MIT"
+      ],
+      "name": "html5ever",
+      "source": "https://crates.io/api/v1/crates/html5ever/0.39.0/download",
+      "version": "0.39.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/html5ever-0.40.1/LICENSE-APACHE",
+        "rust/html5ever-0.40.1/LICENSE-MIT"
+      ],
+      "name": "html5ever",
+      "source": "https://crates.io/api/v1/crates/html5ever/0.40.1/download",
+      "version": "0.40.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/http-1.5.0/LICENSE-APACHE",
+        "rust/http-1.5.0/LICENSE-MIT"
+      ],
+      "name": "http",
+      "source": "https://crates.io/api/v1/crates/http/1.5.0/download",
+      "version": "1.5.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/http-body-1.1.0/LICENSE"
+      ],
+      "name": "http-body",
+      "source": "https://crates.io/api/v1/crates/http-body/1.1.0/download",
+      "version": "1.1.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/http-body-util-0.1.5/LICENSE"
+      ],
+      "name": "http-body-util",
+      "source": "https://crates.io/api/v1/crates/http-body-util/0.1.5/download",
+      "version": "0.1.5"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/httparse-1.10.1/LICENSE-APACHE",
+        "rust/httparse-1.10.1/LICENSE-MIT"
+      ],
+      "name": "httparse",
+      "source": "https://crates.io/api/v1/crates/httparse/1.10.1/download",
+      "version": "1.10.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/hybrid-array-0.4.15/LICENSE-APACHE",
+        "rust/hybrid-array-0.4.15/LICENSE-MIT"
+      ],
+      "name": "hybrid-array",
+      "source": "https://crates.io/api/v1/crates/hybrid-array/0.4.15/download",
+      "version": "0.4.15"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/hyper-1.12.0/LICENSE"
+      ],
+      "name": "hyper",
+      "source": "https://crates.io/api/v1/crates/hyper/1.12.0/download",
+      "version": "1.12.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/hyper-util-0.1.21/LICENSE"
+      ],
+      "name": "hyper-util",
+      "source": "https://crates.io/api/v1/crates/hyper-util/0.1.21/download",
+      "version": "0.1.21"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/iana-time-zone-0.1.65/LICENSE-APACHE",
+        "rust/iana-time-zone-0.1.65/LICENSE-MIT"
+      ],
+      "name": "iana-time-zone",
+      "source": "https://crates.io/api/v1/crates/iana-time-zone/0.1.65/download",
+      "version": "0.1.65"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/iana-time-zone-haiku-0.1.2/LICENSE-APACHE",
+        "rust/iana-time-zone-haiku-0.1.2/LICENSE-MIT"
+      ],
+      "name": "iana-time-zone-haiku",
+      "source": "https://crates.io/api/v1/crates/iana-time-zone-haiku/0.1.2/download",
+      "version": "0.1.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/ico-0.6.0/LICENSE"
+      ],
+      "name": "ico",
+      "source": "https://crates.io/api/v1/crates/ico/0.6.0/download",
+      "version": "0.6.0"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/icu_collections-2.4.0/LICENSE"
+      ],
+      "name": "icu_collections",
+      "source": "https://crates.io/api/v1/crates/icu_collections/2.4.0/download",
+      "version": "2.4.0"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/icu_locale_core-2.4.0/LICENSE"
+      ],
+      "name": "icu_locale_core",
+      "source": "https://crates.io/api/v1/crates/icu_locale_core/2.4.0/download",
+      "version": "2.4.0"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/icu_normalizer-2.4.0/LICENSE"
+      ],
+      "name": "icu_normalizer",
+      "source": "https://crates.io/api/v1/crates/icu_normalizer/2.4.0/download",
+      "version": "2.4.0"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/icu_normalizer_data-2.4.0/LICENSE"
+      ],
+      "name": "icu_normalizer_data",
+      "source": "https://crates.io/api/v1/crates/icu_normalizer_data/2.4.0/download",
+      "version": "2.4.0"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/icu_properties-2.4.0/LICENSE"
+      ],
+      "name": "icu_properties",
+      "source": "https://crates.io/api/v1/crates/icu_properties/2.4.0/download",
+      "version": "2.4.0"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/icu_properties_data-2.4.0/LICENSE"
+      ],
+      "name": "icu_properties_data",
+      "source": "https://crates.io/api/v1/crates/icu_properties_data/2.4.0/download",
+      "version": "2.4.0"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/icu_provider-2.4.0/LICENSE"
+      ],
+      "name": "icu_provider",
+      "source": "https://crates.io/api/v1/crates/icu_provider/2.4.0/download",
+      "version": "2.4.0"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_files": [
+        "rust/ident_case-1.0.1/LICENSE"
+      ],
+      "name": "ident_case",
+      "source": "https://crates.io/api/v1/crates/ident_case/1.0.1/download",
+      "version": "1.0.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/idna-1.1.0/LICENSE-APACHE",
+        "rust/idna-1.1.0/LICENSE-MIT"
+      ],
+      "name": "idna",
+      "source": "https://crates.io/api/v1/crates/idna/1.1.0/download",
+      "version": "1.1.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/idna_adapter-1.2.2/LICENSE-APACHE",
+        "rust/idna_adapter-1.2.2/LICENSE-MIT"
+      ],
+      "name": "idna_adapter",
+      "source": "https://crates.io/api/v1/crates/idna_adapter/1.2.2/download",
+      "version": "1.2.2"
+    },
+    {
+      "license": "MIT OR BSD-3-Clause",
+      "license_files": [
+        "rust/if-addrs-0.15.0/LICENSE-BSD",
+        "rust/if-addrs-0.15.0/LICENSE-MIT"
+      ],
+      "name": "if-addrs",
+      "source": "https://crates.io/api/v1/crates/if-addrs/0.15.0/download",
+      "version": "0.15.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/indexmap-1.9.3/LICENSE-APACHE",
+        "rust/indexmap-1.9.3/LICENSE-MIT"
+      ],
+      "name": "indexmap",
+      "source": "https://crates.io/api/v1/crates/indexmap/1.9.3/download",
+      "version": "1.9.3"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/indexmap-2.14.2/LICENSE-APACHE",
+        "rust/indexmap-2.14.2/LICENSE-MIT"
+      ],
+      "name": "indexmap",
+      "source": "https://crates.io/api/v1/crates/indexmap/2.14.2/download",
+      "version": "2.14.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/infer-0.22.0/LICENSE"
+      ],
+      "name": "infer",
+      "source": "https://crates.io/api/v1/crates/infer/0.22.0/download",
+      "version": "0.22.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/ipnet-2.12.2/LICENSE-APACHE",
+        "rust/ipnet-2.12.2/LICENSE-MIT"
+      ],
+      "name": "ipnet",
+      "source": "https://crates.io/api/v1/crates/ipnet/2.12.2/download",
+      "version": "2.12.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/itoa-1.0.19/LICENSE-APACHE",
+        "rust/itoa-1.0.19/LICENSE-MIT"
+      ],
+      "name": "itoa",
+      "source": "https://crates.io/api/v1/crates/itoa/1.0.19/download",
+      "version": "1.0.19"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/javascriptcore-rs-1.1.2/LICENSE"
+      ],
+      "name": "javascriptcore-rs",
+      "source": "https://crates.io/api/v1/crates/javascriptcore-rs/1.1.2/download",
+      "version": "1.1.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/javascriptcore-rs-sys-1.1.1/LICENSE"
+      ],
+      "name": "javascriptcore-rs-sys",
+      "source": "https://crates.io/api/v1/crates/javascriptcore-rs-sys/1.1.1/download",
+      "version": "1.1.1"
+    },
+    {
+      "license": "Unlicense OR MIT",
+      "license_files": [
+        "rust/jiff-0.2.46/COPYING",
+        "rust/jiff-0.2.46/LICENSE-MIT"
+      ],
+      "name": "jiff",
+      "source": "https://crates.io/api/v1/crates/jiff/0.2.46/download",
+      "version": "0.2.46"
+    },
+    {
+      "license": "Unlicense OR MIT",
+      "license_files": [
+        "rust/jiff-core-0.1.8/COPYING",
+        "rust/jiff-core-0.1.8/LICENSE-MIT"
+      ],
+      "name": "jiff-core",
+      "source": "https://crates.io/api/v1/crates/jiff-core/0.1.8/download",
+      "version": "0.1.8"
+    },
+    {
+      "license": "Unlicense OR MIT",
+      "license_files": [
+        "rust/jiff-static-0.2.46/COPYING",
+        "rust/jiff-static-0.2.46/LICENSE-MIT"
+      ],
+      "name": "jiff-static",
+      "source": "https://crates.io/api/v1/crates/jiff-static/0.2.46/download",
+      "version": "0.2.46"
+    },
+    {
+      "license": "Unlicense OR MIT",
+      "license_files": [
+        "rust/jiff-tzdb-0.1.10/COPYING",
+        "rust/jiff-tzdb-0.1.10/LICENSE-MIT"
+      ],
+      "name": "jiff-tzdb",
+      "source": "https://crates.io/api/v1/crates/jiff-tzdb/0.1.10/download",
+      "version": "0.1.10"
+    },
+    {
+      "license": "Unlicense OR MIT",
+      "license_files": [
+        "rust/jiff-tzdb-platform-0.1.3/COPYING",
+        "rust/jiff-tzdb-platform-0.1.3/LICENSE-MIT"
+      ],
+      "name": "jiff-tzdb-platform",
+      "source": "https://crates.io/api/v1/crates/jiff-tzdb-platform/0.1.3/download",
+      "version": "0.1.3"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_files": [
+        "rust/jni-0.21.1/LICENSE-APACHE",
+        "rust/jni-0.21.1/LICENSE-MIT"
+      ],
+      "name": "jni",
+      "source": "https://crates.io/api/v1/crates/jni/0.21.1/download",
+      "version": "0.21.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/jni-sys-0.3.1/LICENSE-APACHE",
+        "rust/jni-sys-0.3.1/LICENSE-MIT"
+      ],
+      "name": "jni-sys",
+      "source": "https://crates.io/api/v1/crates/jni-sys/0.3.1/download",
+      "version": "0.3.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/jni-sys-0.4.1/LICENSE-APACHE",
+        "rust/jni-sys-0.4.1/LICENSE-MIT"
+      ],
+      "name": "jni-sys",
+      "source": "https://crates.io/api/v1/crates/jni-sys/0.4.1/download",
+      "version": "0.4.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [],
+      "name": "jni-sys-macros",
+      "source": "https://crates.io/api/v1/crates/jni-sys-macros/0.4.1/download",
+      "version": "0.4.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/js-sys-0.3.107/LICENSE-APACHE",
+        "rust/js-sys-0.3.107/LICENSE-MIT"
+      ],
+      "name": "js-sys",
+      "source": "https://crates.io/api/v1/crates/js-sys/0.3.107/download",
+      "version": "0.3.107"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_files": [
+        "rust/json-patch-4.2.0/LICENSE-APACHE",
+        "rust/json-patch-4.2.0/LICENSE-MIT"
+      ],
+      "name": "json-patch",
+      "source": "https://crates.io/api/v1/crates/json-patch/4.2.0/download",
+      "version": "4.2.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/jsonptr-0.7.1/LICENSE-APACHE",
+        "rust/jsonptr-0.7.1/LICENSE-MIT"
+      ],
+      "name": "jsonptr",
+      "source": "https://crates.io/api/v1/crates/jsonptr/0.7.1/download",
+      "version": "0.7.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/keyboard-types-0.8.3/LICENSE-APACHE",
+        "rust/keyboard-types-0.8.3/LICENSE-MIT"
+      ],
+      "name": "keyboard-types",
+      "source": "https://crates.io/api/v1/crates/keyboard-types/0.8.3/download",
+      "version": "0.8.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/lazy_static-1.5.1/LICENSE-APACHE",
+        "rust/lazy_static-1.5.1/LICENSE-MIT"
+      ],
+      "name": "lazy_static",
+      "source": "https://crates.io/api/v1/crates/lazy_static/1.5.1/download",
+      "version": "1.5.1"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/libappindicator-0.9.0/LICENSE-APACHE",
+        "rust/libappindicator-0.9.0/LICENSE-MIT"
+      ],
+      "name": "libappindicator",
+      "source": "https://crates.io/api/v1/crates/libappindicator/0.9.0/download",
+      "version": "0.9.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "libappindicator-sys",
+      "source": "https://crates.io/api/v1/crates/libappindicator-sys/0.9.0/download",
+      "version": "0.9.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/libc-0.2.191/LICENSE-APACHE",
+        "rust/libc-0.2.191/LICENSE-MIT"
+      ],
+      "name": "libc",
+      "source": "https://crates.io/api/v1/crates/libc/0.2.191/download",
+      "version": "0.2.191"
+    },
+    {
+      "license": "Apache-2.0/MIT",
+      "license_files": [
+        "rust/libdbus-sys-0.2.7/LICENSE-APACHE",
+        "rust/libdbus-sys-0.2.7/LICENSE-MIT"
+      ],
+      "name": "libdbus-sys",
+      "source": "https://crates.io/api/v1/crates/libdbus-sys/0.2.7/download",
+      "version": "0.2.7"
+    },
+    {
+      "license": "ISC",
+      "license_files": [
+        "rust/libloading-0.7.4/LICENSE"
+      ],
+      "name": "libloading",
+      "source": "https://crates.io/api/v1/crates/libloading/0.7.4/download",
+      "version": "0.7.4"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/libredox-0.1.25/LICENSE"
+      ],
+      "name": "libredox",
+      "source": "https://crates.io/api/v1/crates/libredox/0.1.25/download",
+      "version": "0.1.25"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/link-section-0.19.4/LICENSE-APACHE",
+        "rust/link-section-0.19.4/LICENSE-MIT"
+      ],
+      "name": "link-section",
+      "source": "https://crates.io/api/v1/crates/link-section/0.19.4/download",
+      "version": "0.19.4"
+    },
+    {
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/linux-raw-sys-0.12.1/LICENSE-APACHE",
+        "rust/linux-raw-sys-0.12.1/LICENSE-Apache-2.0_WITH_LLVM-exception",
+        "rust/linux-raw-sys-0.12.1/LICENSE-MIT"
+      ],
+      "name": "linux-raw-sys",
+      "source": "https://crates.io/api/v1/crates/linux-raw-sys/0.12.1/download",
+      "version": "0.12.1"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/litemap-0.8.3/LICENSE"
+      ],
+      "name": "litemap",
+      "source": "https://crates.io/api/v1/crates/litemap/0.8.3/download",
+      "version": "0.8.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/lock_api-0.4.14/LICENSE-APACHE",
+        "rust/lock_api-0.4.14/LICENSE-MIT"
+      ],
+      "name": "lock_api",
+      "source": "https://crates.io/api/v1/crates/lock_api/0.4.14/download",
+      "version": "0.4.14"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/log-0.4.35/LICENSE-APACHE",
+        "rust/log-0.4.35/LICENSE-MIT"
+      ],
+      "name": "log",
+      "source": "https://crates.io/api/v1/crates/log/0.4.35/download",
+      "version": "0.4.35"
+    },
+    {
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "license_files": [
+        "rust/lru-slab-0.1.3/LICENSE-APACHE",
+        "rust/lru-slab-0.1.3/LICENSE-MIT",
+        "rust/lru-slab-0.1.3/LICENSE-ZLIB"
+      ],
+      "name": "lru-slab",
+      "source": "https://crates.io/api/v1/crates/lru-slab/0.1.3/download",
+      "version": "0.1.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/markup5ever-0.39.0/LICENSE-APACHE",
+        "rust/markup5ever-0.39.0/LICENSE-MIT"
+      ],
+      "name": "markup5ever",
+      "source": "https://crates.io/api/v1/crates/markup5ever/0.39.0/download",
+      "version": "0.39.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/markup5ever-0.40.0/LICENSE-APACHE",
+        "rust/markup5ever-0.40.0/LICENSE-MIT"
+      ],
+      "name": "markup5ever",
+      "source": "https://crates.io/api/v1/crates/markup5ever/0.40.0/download",
+      "version": "0.40.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/mdns-sd-0.22.0/LICENSE-APACHE",
+        "rust/mdns-sd-0.22.0/LICENSE-MIT"
+      ],
+      "name": "mdns-sd",
+      "source": "https://crates.io/api/v1/crates/mdns-sd/0.22.0/download",
+      "version": "0.22.0"
+    },
+    {
+      "license": "Unlicense OR MIT",
+      "license_files": [
+        "rust/memchr-2.8.3/COPYING",
+        "rust/memchr-2.8.3/LICENSE-MIT"
+      ],
+      "name": "memchr",
+      "source": "https://crates.io/api/v1/crates/memchr/2.8.3/download",
+      "version": "2.8.3"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/memoffset-0.9.1/LICENSE"
+      ],
+      "name": "memoffset",
+      "source": "https://crates.io/api/v1/crates/memoffset/0.9.1/download",
+      "version": "0.9.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/mime-0.3.18/LICENSE-APACHE",
+        "rust/mime-0.3.18/LICENSE-MIT"
+      ],
+      "name": "mime",
+      "source": "https://crates.io/api/v1/crates/mime/0.3.18/download",
+      "version": "0.3.18"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_files": [
+        "rust/minimal-lexical-0.2.1/LICENSE-APACHE",
+        "rust/minimal-lexical-0.2.1/LICENSE-MIT",
+        "rust/minimal-lexical-0.2.1/LICENSE.md"
+      ],
+      "name": "minimal-lexical",
+      "source": "https://crates.io/api/v1/crates/minimal-lexical/0.2.1/download",
+      "version": "0.2.1"
+    },
+    {
+      "license": "MIT OR Zlib OR Apache-2.0",
+      "license_files": [
+        "rust/miniz_oxide-0.8.9/LICENSE",
+        "rust/miniz_oxide-0.8.9/LICENSE-APACHE.md",
+        "rust/miniz_oxide-0.8.9/LICENSE-MIT.md",
+        "rust/miniz_oxide-0.8.9/LICENSE-ZLIB.md"
+      ],
+      "name": "miniz_oxide",
+      "source": "https://crates.io/api/v1/crates/miniz_oxide/0.8.9/download",
+      "version": "0.8.9"
+    },
+    {
+      "license": "MIT OR Zlib OR Apache-2.0",
+      "license_files": [
+        "rust/miniz_oxide-0.9.1/LICENSE",
+        "rust/miniz_oxide-0.9.1/LICENSE-APACHE.md",
+        "rust/miniz_oxide-0.9.1/LICENSE-MIT.md",
+        "rust/miniz_oxide-0.9.1/LICENSE-ZLIB.md"
+      ],
+      "name": "miniz_oxide",
+      "source": "https://crates.io/api/v1/crates/miniz_oxide/0.9.1/download",
+      "version": "0.9.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/mio-1.2.5/LICENSE"
+      ],
+      "name": "mio",
+      "source": "https://crates.io/api/v1/crates/mio/1.2.5/download",
+      "version": "1.2.5"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/muda-0.20.0/LICENSE-APACHE",
+        "rust/muda-0.20.0/LICENSE-MIT",
+        "rust/muda-0.20.0/LICENSE.spdx"
+      ],
+      "name": "muda",
+      "source": "https://crates.io/api/v1/crates/muda/0.20.0/download",
+      "version": "0.20.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [],
+      "name": "ndk",
+      "source": "https://crates.io/api/v1/crates/ndk/0.9.0/download",
+      "version": "0.9.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [],
+      "name": "ndk-context",
+      "source": "https://crates.io/api/v1/crates/ndk-context/0.1.1/download",
+      "version": "0.1.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [],
+      "name": "ndk-sys",
+      "source": "https://crates.io/api/v1/crates/ndk-sys/0.6.0+11769913/download",
+      "version": "0.6.0+11769913"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/new_debug_unreachable-1.0.6/LICENSE-MIT"
+      ],
+      "name": "new_debug_unreachable",
+      "source": "https://crates.io/api/v1/crates/new_debug_unreachable/1.0.6/download",
+      "version": "1.0.6"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/nom-7.1.3/LICENSE"
+      ],
+      "name": "nom",
+      "source": "https://crates.io/api/v1/crates/nom/7.1.3/download",
+      "version": "7.1.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/num-bigint-0.4.8/LICENSE-APACHE",
+        "rust/num-bigint-0.4.8/LICENSE-MIT"
+      ],
+      "name": "num-bigint",
+      "source": "https://crates.io/api/v1/crates/num-bigint/0.4.8/download",
+      "version": "0.4.8"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/num-conv-0.2.2/LICENSE-Apache",
+        "rust/num-conv-0.2.2/LICENSE-MIT"
+      ],
+      "name": "num-conv",
+      "source": "https://crates.io/api/v1/crates/num-conv/0.2.2/download",
+      "version": "0.2.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/num-integer-0.1.47/LICENSE-APACHE",
+        "rust/num-integer-0.1.47/LICENSE-MIT"
+      ],
+      "name": "num-integer",
+      "source": "https://crates.io/api/v1/crates/num-integer/0.1.47/download",
+      "version": "0.1.47"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/num-traits-0.2.19/LICENSE-APACHE",
+        "rust/num-traits-0.2.19/LICENSE-MIT"
+      ],
+      "name": "num-traits",
+      "source": "https://crates.io/api/v1/crates/num-traits/0.2.19/download",
+      "version": "0.2.19"
+    },
+    {
+      "license": "BSD-3-Clause OR MIT OR Apache-2.0",
+      "license_files": [
+        "rust/num_enum-0.7.6/LICENSE-APACHE",
+        "rust/num_enum-0.7.6/LICENSE-BSD",
+        "rust/num_enum-0.7.6/LICENSE-MIT"
+      ],
+      "name": "num_enum",
+      "source": "https://crates.io/api/v1/crates/num_enum/0.7.6/download",
+      "version": "0.7.6"
+    },
+    {
+      "license": "BSD-3-Clause OR MIT OR Apache-2.0",
+      "license_files": [
+        "rust/num_enum_derive-0.7.6/LICENSE-APACHE",
+        "rust/num_enum_derive-0.7.6/LICENSE-BSD",
+        "rust/num_enum_derive-0.7.6/LICENSE-MIT"
+      ],
+      "name": "num_enum_derive",
+      "source": "https://crates.io/api/v1/crates/num_enum_derive/0.7.6/download",
+      "version": "0.7.6"
+    },
+    {
+      "license": "MIT",
+      "license_files": [],
+      "name": "objc2",
+      "source": "https://crates.io/api/v1/crates/objc2/0.6.5/download",
+      "version": "0.6.5"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "objc2-app-kit",
+      "source": "https://crates.io/api/v1/crates/objc2-app-kit/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "objc2-cloud-kit",
+      "source": "https://crates.io/api/v1/crates/objc2-cloud-kit/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "objc2-core-data",
+      "source": "https://crates.io/api/v1/crates/objc2-core-data/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "objc2-core-foundation",
+      "source": "https://crates.io/api/v1/crates/objc2-core-foundation/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "objc2-core-graphics",
+      "source": "https://crates.io/api/v1/crates/objc2-core-graphics/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "objc2-core-image",
+      "source": "https://crates.io/api/v1/crates/objc2-core-image/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "objc2-core-location",
+      "source": "https://crates.io/api/v1/crates/objc2-core-location/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "objc2-core-text",
+      "source": "https://crates.io/api/v1/crates/objc2-core-text/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [],
+      "name": "objc2-encode",
+      "source": "https://crates.io/api/v1/crates/objc2-encode/4.1.0/download",
+      "version": "4.1.0"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "objc2-exception-helper",
+      "source": "https://crates.io/api/v1/crates/objc2-exception-helper/0.1.1/download",
+      "version": "0.1.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [],
+      "name": "objc2-foundation",
+      "source": "https://crates.io/api/v1/crates/objc2-foundation/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "objc2-io-surface",
+      "source": "https://crates.io/api/v1/crates/objc2-io-surface/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "objc2-quartz-core",
+      "source": "https://crates.io/api/v1/crates/objc2-quartz-core/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "objc2-ui-kit",
+      "source": "https://crates.io/api/v1/crates/objc2-ui-kit/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "objc2-user-notifications",
+      "source": "https://crates.io/api/v1/crates/objc2-user-notifications/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "objc2-web-kit",
+      "source": "https://crates.io/api/v1/crates/objc2-web-kit/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/oid-registry-0.8.1/LICENSE-APACHE",
+        "rust/oid-registry-0.8.1/LICENSE-MIT"
+      ],
+      "name": "oid-registry",
+      "source": "https://crates.io/api/v1/crates/oid-registry/0.8.1/download",
+      "version": "0.8.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/once_cell-1.21.4/LICENSE-APACHE",
+        "rust/once_cell-1.21.4/LICENSE-MIT"
+      ],
+      "name": "once_cell",
+      "source": "https://crates.io/api/v1/crates/once_cell/1.21.4/download",
+      "version": "1.21.4"
+    },
+    {
+      "license": "MPL-2.0",
+      "license_files": [
+        "rust/option-ext-0.2.0/LICENSE.txt"
+      ],
+      "name": "option-ext",
+      "source": "https://crates.io/api/v1/crates/option-ext/0.2.0/download",
+      "version": "0.2.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/pango-0.18.3/LICENSE"
+      ],
+      "name": "pango",
+      "source": "https://crates.io/api/v1/crates/pango/0.18.3/download",
+      "version": "0.18.3"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/pango-sys-0.18.0/LICENSE"
+      ],
+      "name": "pango-sys",
+      "source": "https://crates.io/api/v1/crates/pango-sys/0.18.0/download",
+      "version": "0.18.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/parking_lot-0.12.5/LICENSE-APACHE",
+        "rust/parking_lot-0.12.5/LICENSE-MIT"
+      ],
+      "name": "parking_lot",
+      "source": "https://crates.io/api/v1/crates/parking_lot/0.12.5/download",
+      "version": "0.12.5"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/parking_lot_core-0.9.12/LICENSE-APACHE",
+        "rust/parking_lot_core-0.9.12/LICENSE-MIT"
+      ],
+      "name": "parking_lot_core",
+      "source": "https://crates.io/api/v1/crates/parking_lot_core/0.9.12/download",
+      "version": "0.9.12"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/percent-encoding-2.3.2/LICENSE-APACHE",
+        "rust/percent-encoding-2.3.2/LICENSE-MIT"
+      ],
+      "name": "percent-encoding",
+      "source": "https://crates.io/api/v1/crates/percent-encoding/2.3.2/download",
+      "version": "2.3.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/phf-0.13.1/LICENSE"
+      ],
+      "name": "phf",
+      "source": "https://crates.io/api/v1/crates/phf/0.13.1/download",
+      "version": "0.13.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/phf-0.14.0/LICENSE"
+      ],
+      "name": "phf",
+      "source": "https://crates.io/api/v1/crates/phf/0.14.0/download",
+      "version": "0.14.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/phf_codegen-0.13.1/LICENSE"
+      ],
+      "name": "phf_codegen",
+      "source": "https://crates.io/api/v1/crates/phf_codegen/0.13.1/download",
+      "version": "0.13.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/phf_codegen-0.14.0/LICENSE"
+      ],
+      "name": "phf_codegen",
+      "source": "https://crates.io/api/v1/crates/phf_codegen/0.14.0/download",
+      "version": "0.14.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/phf_generator-0.13.1/LICENSE"
+      ],
+      "name": "phf_generator",
+      "source": "https://crates.io/api/v1/crates/phf_generator/0.13.1/download",
+      "version": "0.13.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/phf_generator-0.14.0/LICENSE"
+      ],
+      "name": "phf_generator",
+      "source": "https://crates.io/api/v1/crates/phf_generator/0.14.0/download",
+      "version": "0.14.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/phf_macros-0.13.1/LICENSE"
+      ],
+      "name": "phf_macros",
+      "source": "https://crates.io/api/v1/crates/phf_macros/0.13.1/download",
+      "version": "0.13.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/phf_macros-0.14.0/LICENSE"
+      ],
+      "name": "phf_macros",
+      "source": "https://crates.io/api/v1/crates/phf_macros/0.14.0/download",
+      "version": "0.14.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/phf_shared-0.13.1/LICENSE"
+      ],
+      "name": "phf_shared",
+      "source": "https://crates.io/api/v1/crates/phf_shared/0.13.1/download",
+      "version": "0.13.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/phf_shared-0.14.0/LICENSE"
+      ],
+      "name": "phf_shared",
+      "source": "https://crates.io/api/v1/crates/phf_shared/0.14.0/download",
+      "version": "0.14.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/pin-project-lite-0.2.17/LICENSE-APACHE",
+        "rust/pin-project-lite-0.2.17/LICENSE-MIT"
+      ],
+      "name": "pin-project-lite",
+      "source": "https://crates.io/api/v1/crates/pin-project-lite/0.2.17/download",
+      "version": "0.2.17"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/pkg-config-0.3.34/LICENSE-APACHE",
+        "rust/pkg-config-0.3.34/LICENSE-MIT"
+      ],
+      "name": "pkg-config",
+      "source": "https://crates.io/api/v1/crates/pkg-config/0.3.34/download",
+      "version": "0.3.34"
+    },
+    {
+      "license": "MIT",
+      "license_files": [],
+      "name": "plist",
+      "source": "https://crates.io/api/v1/crates/plist/1.10.4/download",
+      "version": "1.10.4"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/png-0.18.1/LICENSE-APACHE",
+        "rust/png-0.18.1/LICENSE-MIT"
+      ],
+      "name": "png",
+      "source": "https://crates.io/api/v1/crates/png/0.18.1/download",
+      "version": "0.18.1"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/portable-atomic-1.15.0/LICENSE-APACHE",
+        "rust/portable-atomic-1.15.0/LICENSE-MIT"
+      ],
+      "name": "portable-atomic",
+      "source": "https://crates.io/api/v1/crates/portable-atomic/1.15.0/download",
+      "version": "1.15.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/portable-atomic-util-0.2.8/LICENSE-APACHE",
+        "rust/portable-atomic-util-0.2.8/LICENSE-MIT"
+      ],
+      "name": "portable-atomic-util",
+      "source": "https://crates.io/api/v1/crates/portable-atomic-util/0.2.8/download",
+      "version": "0.2.8"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/potential_utf-0.1.6/LICENSE"
+      ],
+      "name": "potential_utf",
+      "source": "https://crates.io/api/v1/crates/potential_utf/0.1.6/download",
+      "version": "0.1.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/powerfmt-0.2.1/LICENSE-Apache",
+        "rust/powerfmt-0.2.1/LICENSE-MIT"
+      ],
+      "name": "powerfmt",
+      "source": "https://crates.io/api/v1/crates/powerfmt/0.2.1/download",
+      "version": "0.2.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/precomputed-hash-0.1.1/LICENSE"
+      ],
+      "name": "precomputed-hash",
+      "source": "https://crates.io/api/v1/crates/precomputed-hash/0.1.1/download",
+      "version": "0.1.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/proc-macro-crate-1.3.1/LICENSE-APACHE",
+        "rust/proc-macro-crate-1.3.1/LICENSE-MIT"
+      ],
+      "name": "proc-macro-crate",
+      "source": "https://crates.io/api/v1/crates/proc-macro-crate/1.3.1/download",
+      "version": "1.3.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/proc-macro-crate-2.0.2/LICENSE-APACHE",
+        "rust/proc-macro-crate-2.0.2/LICENSE-MIT"
+      ],
+      "name": "proc-macro-crate",
+      "source": "https://crates.io/api/v1/crates/proc-macro-crate/2.0.2/download",
+      "version": "2.0.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/proc-macro-crate-3.5.0/LICENSE-APACHE",
+        "rust/proc-macro-crate-3.5.0/LICENSE-MIT"
+      ],
+      "name": "proc-macro-crate",
+      "source": "https://crates.io/api/v1/crates/proc-macro-crate/3.5.0/download",
+      "version": "3.5.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/proc-macro-error-1.0.4/LICENSE-APACHE",
+        "rust/proc-macro-error-1.0.4/LICENSE-MIT"
+      ],
+      "name": "proc-macro-error",
+      "source": "https://crates.io/api/v1/crates/proc-macro-error/1.0.4/download",
+      "version": "1.0.4"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/proc-macro-error-attr-1.0.4/LICENSE-APACHE",
+        "rust/proc-macro-error-attr-1.0.4/LICENSE-MIT"
+      ],
+      "name": "proc-macro-error-attr",
+      "source": "https://crates.io/api/v1/crates/proc-macro-error-attr/1.0.4/download",
+      "version": "1.0.4"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/proc-macro2-1.0.107/LICENSE-APACHE",
+        "rust/proc-macro2-1.0.107/LICENSE-MIT"
+      ],
+      "name": "proc-macro2",
+      "source": "https://crates.io/api/v1/crates/proc-macro2/1.0.107/download",
+      "version": "1.0.107"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/quick-xml-0.42.0/LICENSE-MIT.md"
+      ],
+      "name": "quick-xml",
+      "source": "https://crates.io/api/v1/crates/quick-xml/0.42.0/download",
+      "version": "0.42.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/quinn-0.11.12/LICENSE-APACHE",
+        "rust/quinn-0.11.12/LICENSE-MIT"
+      ],
+      "name": "quinn",
+      "source": "https://crates.io/api/v1/crates/quinn/0.11.12/download",
+      "version": "0.11.12"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/quinn-proto-0.11.19/LICENSE-APACHE",
+        "rust/quinn-proto-0.11.19/LICENSE-MIT"
+      ],
+      "name": "quinn-proto",
+      "source": "https://crates.io/api/v1/crates/quinn-proto/0.11.19/download",
+      "version": "0.11.19"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/quinn-udp-0.5.16/LICENSE-APACHE",
+        "rust/quinn-udp-0.5.16/LICENSE-MIT"
+      ],
+      "name": "quinn-udp",
+      "source": "https://crates.io/api/v1/crates/quinn-udp/0.5.16/download",
+      "version": "0.5.16"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/quote-1.0.47/LICENSE-APACHE",
+        "rust/quote-1.0.47/LICENSE-MIT"
+      ],
+      "name": "quote",
+      "source": "https://crates.io/api/v1/crates/quote/1.0.47/download",
+      "version": "1.0.47"
+    },
+    {
+      "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+      "license_files": [],
+      "name": "r-efi",
+      "source": "https://crates.io/api/v1/crates/r-efi/5.3.0/download",
+      "version": "5.3.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+      "license_files": [],
+      "name": "r-efi",
+      "source": "https://crates.io/api/v1/crates/r-efi/6.0.0/download",
+      "version": "6.0.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/rand-0.10.4/LICENSE-APACHE",
+        "rust/rand-0.10.4/LICENSE-MIT"
+      ],
+      "name": "rand",
+      "source": "https://crates.io/api/v1/crates/rand/0.10.4/download",
+      "version": "0.10.4"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/rand_core-0.10.1/LICENSE-APACHE",
+        "rust/rand_core-0.10.1/LICENSE-MIT"
+      ],
+      "name": "rand_core",
+      "source": "https://crates.io/api/v1/crates/rand_core/0.10.1/download",
+      "version": "0.10.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/rand_pcg-0.10.2/LICENSE-APACHE",
+        "rust/rand_pcg-0.10.2/LICENSE-MIT"
+      ],
+      "name": "rand_pcg",
+      "source": "https://crates.io/api/v1/crates/rand_pcg/0.10.2/download",
+      "version": "0.10.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "license_files": [
+        "rust/raw-window-handle-0.6.2/LICENSE-APACHE.md",
+        "rust/raw-window-handle-0.6.2/LICENSE-MIT.md",
+        "rust/raw-window-handle-0.6.2/LICENSE-ZLIB.md"
+      ],
+      "name": "raw-window-handle",
+      "source": "https://crates.io/api/v1/crates/raw-window-handle/0.6.2/download",
+      "version": "0.6.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/rcgen-0.14.10/LICENSE"
+      ],
+      "name": "rcgen",
+      "source": "https://crates.io/api/v1/crates/rcgen/0.14.10/download",
+      "version": "0.14.10"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/redox_syscall-0.5.18/LICENSE"
+      ],
+      "name": "redox_syscall",
+      "source": "https://crates.io/api/v1/crates/redox_syscall/0.5.18/download",
+      "version": "0.5.18"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/redox_users-0.5.3/LICENSE"
+      ],
+      "name": "redox_users",
+      "source": "https://crates.io/api/v1/crates/redox_users/0.5.3/download",
+      "version": "0.5.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/ref-cast-1.0.27/LICENSE-APACHE",
+        "rust/ref-cast-1.0.27/LICENSE-MIT"
+      ],
+      "name": "ref-cast",
+      "source": "https://crates.io/api/v1/crates/ref-cast/1.0.27/download",
+      "version": "1.0.27"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/ref-cast-impl-1.0.27/LICENSE-APACHE",
+        "rust/ref-cast-impl-1.0.27/LICENSE-MIT"
+      ],
+      "name": "ref-cast-impl",
+      "source": "https://crates.io/api/v1/crates/ref-cast-impl/1.0.27/download",
+      "version": "1.0.27"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/regex-1.13.1/LICENSE-APACHE",
+        "rust/regex-1.13.1/LICENSE-MIT"
+      ],
+      "name": "regex",
+      "source": "https://crates.io/api/v1/crates/regex/1.13.1/download",
+      "version": "1.13.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/regex-automata-0.4.18/LICENSE-APACHE",
+        "rust/regex-automata-0.4.18/LICENSE-MIT"
+      ],
+      "name": "regex-automata",
+      "source": "https://crates.io/api/v1/crates/regex-automata/0.4.18/download",
+      "version": "0.4.18"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/regex-syntax-0.8.11/LICENSE-APACHE",
+        "rust/regex-syntax-0.8.11/LICENSE-MIT"
+      ],
+      "name": "regex-syntax",
+      "source": "https://crates.io/api/v1/crates/regex-syntax/0.8.11/download",
+      "version": "0.8.11"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/reqwest-0.13.5/LICENSE-APACHE",
+        "rust/reqwest-0.13.5/LICENSE-MIT"
+      ],
+      "name": "reqwest",
+      "source": "https://crates.io/api/v1/crates/reqwest/0.13.5/download",
+      "version": "0.13.5"
+    },
+    {
+      "license": "Apache-2.0 AND ISC",
+      "license_files": [
+        "rust/ring-0.17.14/LICENSE",
+        "rust/ring-0.17.14/LICENSE-BoringSSL",
+        "rust/ring-0.17.14/LICENSE-other-bits"
+      ],
+      "name": "ring",
+      "source": "https://crates.io/api/v1/crates/ring/0.17.14/download",
+      "version": "0.17.14"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/rustc-hash-2.1.3/LICENSE-APACHE",
+        "rust/rustc-hash-2.1.3/LICENSE-MIT"
+      ],
+      "name": "rustc-hash",
+      "source": "https://crates.io/api/v1/crates/rustc-hash/2.1.3/download",
+      "version": "2.1.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/rustc_version-0.4.1/LICENSE-APACHE",
+        "rust/rustc_version-0.4.1/LICENSE-MIT"
+      ],
+      "name": "rustc_version",
+      "source": "https://crates.io/api/v1/crates/rustc_version/0.4.1/download",
+      "version": "0.4.1"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_files": [
+        "rust/rusticata-macros-4.1.0/LICENSE-APACHE",
+        "rust/rusticata-macros-4.1.0/LICENSE-MIT"
+      ],
+      "name": "rusticata-macros",
+      "source": "https://crates.io/api/v1/crates/rusticata-macros/4.1.0/download",
+      "version": "4.1.0"
+    },
+    {
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/rustix-1.1.6/LICENSE-APACHE",
+        "rust/rustix-1.1.6/LICENSE-Apache-2.0_WITH_LLVM-exception",
+        "rust/rustix-1.1.6/LICENSE-MIT"
+      ],
+      "name": "rustix",
+      "source": "https://crates.io/api/v1/crates/rustix/1.1.6/download",
+      "version": "1.1.6"
+    },
+    {
+      "license": "Apache-2.0 OR ISC OR MIT",
+      "license_files": [
+        "rust/rustls-0.23.46/LICENSE-APACHE",
+        "rust/rustls-0.23.46/LICENSE-ISC",
+        "rust/rustls-0.23.46/LICENSE-MIT"
+      ],
+      "name": "rustls",
+      "source": "https://crates.io/api/v1/crates/rustls/0.23.46/download",
+      "version": "0.23.46"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/rustls-pki-types-1.16.0/LICENSE-APACHE",
+        "rust/rustls-pki-types-1.16.0/LICENSE-MIT"
+      ],
+      "name": "rustls-pki-types",
+      "source": "https://crates.io/api/v1/crates/rustls-pki-types/1.16.0/download",
+      "version": "1.16.0"
+    },
+    {
+      "license": "ISC",
+      "license_files": [
+        "rust/rustls-webpki-0.103.17/LICENSE"
+      ],
+      "name": "rustls-webpki",
+      "source": "https://crates.io/api/v1/crates/rustls-webpki/0.103.17/download",
+      "version": "0.103.17"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/rustversion-1.0.23/LICENSE-APACHE",
+        "rust/rustversion-1.0.23/LICENSE-MIT"
+      ],
+      "name": "rustversion",
+      "source": "https://crates.io/api/v1/crates/rustversion/1.0.23/download",
+      "version": "1.0.23"
+    },
+    {
+      "license": "Unlicense/MIT",
+      "license_files": [
+        "rust/same-file-1.0.6/COPYING",
+        "rust/same-file-1.0.6/LICENSE-MIT"
+      ],
+      "name": "same-file",
+      "source": "https://crates.io/api/v1/crates/same-file/1.0.6/download",
+      "version": "1.0.6"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/schemars-0.8.22/LICENSE"
+      ],
+      "name": "schemars",
+      "source": "https://crates.io/api/v1/crates/schemars/0.8.22/download",
+      "version": "0.8.22"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/schemars-0.9.0/LICENSE"
+      ],
+      "name": "schemars",
+      "source": "https://crates.io/api/v1/crates/schemars/0.9.0/download",
+      "version": "0.9.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/schemars-1.2.3/LICENSE"
+      ],
+      "name": "schemars",
+      "source": "https://crates.io/api/v1/crates/schemars/1.2.3/download",
+      "version": "1.2.3"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/schemars_derive-0.8.22/LICENSE"
+      ],
+      "name": "schemars_derive",
+      "source": "https://crates.io/api/v1/crates/schemars_derive/0.8.22/download",
+      "version": "0.8.22"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/scopeguard-1.2.0/LICENSE-APACHE",
+        "rust/scopeguard-1.2.0/LICENSE-MIT"
+      ],
+      "name": "scopeguard",
+      "source": "https://crates.io/api/v1/crates/scopeguard/1.2.0/download",
+      "version": "1.2.0"
+    },
+    {
+      "license": "MPL-2.0",
+      "license_files": [],
+      "name": "selectors",
+      "source": "https://crates.io/api/v1/crates/selectors/0.38.0/download",
+      "version": "0.38.0"
+    },
+    {
+      "license": "MPL-2.0",
+      "license_files": [],
+      "name": "selectors",
+      "source": "https://crates.io/api/v1/crates/selectors/0.41.0/download",
+      "version": "0.41.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/semver-1.0.28/LICENSE-APACHE",
+        "rust/semver-1.0.28/LICENSE-MIT"
+      ],
+      "name": "semver",
+      "source": "https://crates.io/api/v1/crates/semver/1.0.28/download",
+      "version": "1.0.28"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/serde-1.0.229/LICENSE-APACHE",
+        "rust/serde-1.0.229/LICENSE-MIT"
+      ],
+      "name": "serde",
+      "source": "https://crates.io/api/v1/crates/serde/1.0.229/download",
+      "version": "1.0.229"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/serde-untagged-0.1.9/LICENSE-APACHE",
+        "rust/serde-untagged-0.1.9/LICENSE-MIT"
+      ],
+      "name": "serde-untagged",
+      "source": "https://crates.io/api/v1/crates/serde-untagged/0.1.9/download",
+      "version": "0.1.9"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/serde_core-1.0.229/LICENSE-APACHE",
+        "rust/serde_core-1.0.229/LICENSE-MIT"
+      ],
+      "name": "serde_core",
+      "source": "https://crates.io/api/v1/crates/serde_core/1.0.229/download",
+      "version": "1.0.229"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/serde_derive-1.0.229/LICENSE-APACHE",
+        "rust/serde_derive-1.0.229/LICENSE-MIT"
+      ],
+      "name": "serde_derive",
+      "source": "https://crates.io/api/v1/crates/serde_derive/1.0.229/download",
+      "version": "1.0.229"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/serde_derive_internals-0.29.1/LICENSE-APACHE",
+        "rust/serde_derive_internals-0.29.1/LICENSE-MIT"
+      ],
+      "name": "serde_derive_internals",
+      "source": "https://crates.io/api/v1/crates/serde_derive_internals/0.29.1/download",
+      "version": "0.29.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/serde_json-1.0.154/LICENSE-APACHE",
+        "rust/serde_json-1.0.154/LICENSE-MIT"
+      ],
+      "name": "serde_json",
+      "source": "https://crates.io/api/v1/crates/serde_json/1.0.154/download",
+      "version": "1.0.154"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/serde_repr-0.1.21/LICENSE-APACHE",
+        "rust/serde_repr-0.1.21/LICENSE-MIT"
+      ],
+      "name": "serde_repr",
+      "source": "https://crates.io/api/v1/crates/serde_repr/0.1.21/download",
+      "version": "0.1.21"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/serde_spanned-0.6.9/LICENSE-APACHE",
+        "rust/serde_spanned-0.6.9/LICENSE-MIT"
+      ],
+      "name": "serde_spanned",
+      "source": "https://crates.io/api/v1/crates/serde_spanned/0.6.9/download",
+      "version": "0.6.9"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/serde_spanned-1.1.3/LICENSE-APACHE",
+        "rust/serde_spanned-1.1.3/LICENSE-MIT"
+      ],
+      "name": "serde_spanned",
+      "source": "https://crates.io/api/v1/crates/serde_spanned/1.1.3/download",
+      "version": "1.1.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/serde_with-3.24.0/LICENSE-APACHE",
+        "rust/serde_with-3.24.0/LICENSE-MIT"
+      ],
+      "name": "serde_with",
+      "source": "https://crates.io/api/v1/crates/serde_with/3.24.0/download",
+      "version": "3.24.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/serde_with_macros-3.24.0/LICENSE-APACHE",
+        "rust/serde_with_macros-3.24.0/LICENSE-MIT"
+      ],
+      "name": "serde_with_macros",
+      "source": "https://crates.io/api/v1/crates/serde_with_macros/3.24.0/download",
+      "version": "3.24.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/serialize-to-javascript-0.1.2/LICENSE-APACHE",
+        "rust/serialize-to-javascript-0.1.2/LICENSE-MIT"
+      ],
+      "name": "serialize-to-javascript",
+      "source": "https://crates.io/api/v1/crates/serialize-to-javascript/0.1.2/download",
+      "version": "0.1.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/serialize-to-javascript-impl-0.1.2/LICENSE-APACHE",
+        "rust/serialize-to-javascript-impl-0.1.2/LICENSE-MIT"
+      ],
+      "name": "serialize-to-javascript-impl",
+      "source": "https://crates.io/api/v1/crates/serialize-to-javascript-impl/0.1.2/download",
+      "version": "0.1.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/servo_arc-0.4.3/LICENSE-APACHE",
+        "rust/servo_arc-0.4.3/LICENSE-MIT"
+      ],
+      "name": "servo_arc",
+      "source": "https://crates.io/api/v1/crates/servo_arc/0.4.3/download",
+      "version": "0.4.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/servo_arc-0.5.0/LICENSE-APACHE",
+        "rust/servo_arc-0.5.0/LICENSE-MIT"
+      ],
+      "name": "servo_arc",
+      "source": "https://crates.io/api/v1/crates/servo_arc/0.5.0/download",
+      "version": "0.5.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/sha2-0.10.9/LICENSE-APACHE",
+        "rust/sha2-0.10.9/LICENSE-MIT"
+      ],
+      "name": "sha2",
+      "source": "https://crates.io/api/v1/crates/sha2/0.10.9/download",
+      "version": "0.10.9"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/sha2-0.11.1/LICENSE-APACHE",
+        "rust/sha2-0.11.1/LICENSE-MIT"
+      ],
+      "name": "sha2",
+      "source": "https://crates.io/api/v1/crates/sha2/0.11.1/download",
+      "version": "0.11.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/shlex-2.0.1/LICENSE-APACHE",
+        "rust/shlex-2.0.1/LICENSE-MIT"
+      ],
+      "name": "shlex",
+      "source": "https://crates.io/api/v1/crates/shlex/2.0.1/download",
+      "version": "2.0.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/signal-hook-registry-1.4.8/LICENSE-APACHE",
+        "rust/signal-hook-registry-1.4.8/LICENSE-MIT"
+      ],
+      "name": "signal-hook-registry",
+      "source": "https://crates.io/api/v1/crates/signal-hook-registry/1.4.8/download",
+      "version": "1.4.8"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/simd-adler32-0.3.10/LICENSE.md"
+      ],
+      "name": "simd-adler32",
+      "source": "https://crates.io/api/v1/crates/simd-adler32/0.3.10/download",
+      "version": "0.3.10"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/siphasher-1.0.4/COPYING",
+        "rust/siphasher-1.0.4/LICENSE-APACHE",
+        "rust/siphasher-1.0.4/LICENSE-MIT"
+      ],
+      "name": "siphasher",
+      "source": "https://crates.io/api/v1/crates/siphasher/1.0.4/download",
+      "version": "1.0.4"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/slab-0.4.12/LICENSE"
+      ],
+      "name": "slab",
+      "source": "https://crates.io/api/v1/crates/slab/0.4.12/download",
+      "version": "0.4.12"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/smallvec-1.16.5/LICENSE-APACHE",
+        "rust/smallvec-1.16.5/LICENSE-MIT"
+      ],
+      "name": "smallvec",
+      "source": "https://crates.io/api/v1/crates/smallvec/1.16.5/download",
+      "version": "1.16.5"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/socket-pktinfo-0.4.2/LICENSE"
+      ],
+      "name": "socket-pktinfo",
+      "source": "https://crates.io/api/v1/crates/socket-pktinfo/0.4.2/download",
+      "version": "0.4.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/socket2-0.6.5/LICENSE-APACHE",
+        "rust/socket2-0.6.5/LICENSE-MIT"
+      ],
+      "name": "socket2",
+      "source": "https://crates.io/api/v1/crates/socket2/0.6.5/download",
+      "version": "0.6.5"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/softbuffer-0.4.8/LICENSE-APACHE",
+        "rust/softbuffer-0.4.8/LICENSE-MIT"
+      ],
+      "name": "softbuffer",
+      "source": "https://crates.io/api/v1/crates/softbuffer/0.4.8/download",
+      "version": "0.4.8"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/soup3-0.5.0/LICENSE"
+      ],
+      "name": "soup3",
+      "source": "https://crates.io/api/v1/crates/soup3/0.5.0/download",
+      "version": "0.5.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/soup3-sys-0.5.0/LICENSE"
+      ],
+      "name": "soup3-sys",
+      "source": "https://crates.io/api/v1/crates/soup3-sys/0.5.0/download",
+      "version": "0.5.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/spin-0.9.9/LICENSE"
+      ],
+      "name": "spin",
+      "source": "https://crates.io/api/v1/crates/spin/0.9.9/download",
+      "version": "0.9.9"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/stable_deref_trait-1.2.1/LICENSE-APACHE",
+        "rust/stable_deref_trait-1.2.1/LICENSE-MIT"
+      ],
+      "name": "stable_deref_trait",
+      "source": "https://crates.io/api/v1/crates/stable_deref_trait/1.2.1/download",
+      "version": "1.2.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "license_files": [
+        "rust/static_vcruntime-3.0.0/LICENSE",
+        "rust/static_vcruntime-3.0.0/LICENSE-APACHE",
+        "rust/static_vcruntime-3.0.0/LICENSE-MIT",
+        "rust/static_vcruntime-3.0.0/LICENSE-ZLIB"
+      ],
+      "name": "static_vcruntime",
+      "source": "https://crates.io/api/v1/crates/static_vcruntime/3.0.0/download",
+      "version": "3.0.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/string_cache-0.11.0/LICENSE-APACHE",
+        "rust/string_cache-0.11.0/LICENSE-MIT"
+      ],
+      "name": "string_cache",
+      "source": "https://crates.io/api/v1/crates/string_cache/0.11.0/download",
+      "version": "0.11.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/string_cache-0.9.0/LICENSE-APACHE",
+        "rust/string_cache-0.9.0/LICENSE-MIT"
+      ],
+      "name": "string_cache",
+      "source": "https://crates.io/api/v1/crates/string_cache/0.9.0/download",
+      "version": "0.9.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/string_cache_codegen-0.11.2/LICENSE-APACHE",
+        "rust/string_cache_codegen-0.11.2/LICENSE-MIT"
+      ],
+      "name": "string_cache_codegen",
+      "source": "https://crates.io/api/v1/crates/string_cache_codegen/0.11.2/download",
+      "version": "0.11.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/string_cache_codegen-0.6.1/LICENSE-APACHE",
+        "rust/string_cache_codegen-0.6.1/LICENSE-MIT"
+      ],
+      "name": "string_cache_codegen",
+      "source": "https://crates.io/api/v1/crates/string_cache_codegen/0.6.1/download",
+      "version": "0.6.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/strsim-0.11.1/LICENSE"
+      ],
+      "name": "strsim",
+      "source": "https://crates.io/api/v1/crates/strsim/0.11.1/download",
+      "version": "0.11.1"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "rust/subtle-2.6.1/LICENSE"
+      ],
+      "name": "subtle",
+      "source": "https://crates.io/api/v1/crates/subtle/2.6.1/download",
+      "version": "2.6.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/swift-rs-1.0.9/LICENSE-APACHE",
+        "rust/swift-rs-1.0.9/LICENSE-MIT"
+      ],
+      "name": "swift-rs",
+      "source": "https://crates.io/api/v1/crates/swift-rs/1.0.9/download",
+      "version": "1.0.9"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/syn-1.0.109/LICENSE-APACHE",
+        "rust/syn-1.0.109/LICENSE-MIT"
+      ],
+      "name": "syn",
+      "source": "https://crates.io/api/v1/crates/syn/1.0.109/download",
+      "version": "1.0.109"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/syn-2.0.119/LICENSE-APACHE",
+        "rust/syn-2.0.119/LICENSE-MIT"
+      ],
+      "name": "syn",
+      "source": "https://crates.io/api/v1/crates/syn/2.0.119/download",
+      "version": "2.0.119"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/syn-3.0.10/LICENSE-APACHE",
+        "rust/syn-3.0.10/LICENSE-MIT"
+      ],
+      "name": "syn",
+      "source": "https://crates.io/api/v1/crates/syn/3.0.10/download",
+      "version": "3.0.10"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_files": [
+        "rust/sync_wrapper-1.0.2/LICENSE"
+      ],
+      "name": "sync_wrapper",
+      "source": "https://crates.io/api/v1/crates/sync_wrapper/1.0.2/download",
+      "version": "1.0.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/synstructure-0.13.2/LICENSE"
+      ],
+      "name": "synstructure",
+      "source": "https://crates.io/api/v1/crates/synstructure/0.13.2/download",
+      "version": "0.13.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/synstructure-0.14.0/LICENSE"
+      ],
+      "name": "synstructure",
+      "source": "https://crates.io/api/v1/crates/synstructure/0.14.0/download",
+      "version": "0.14.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/system-deps-6.2.2/LICENSE-APACHE",
+        "rust/system-deps-6.2.2/LICENSE-MIT"
+      ],
+      "name": "system-deps",
+      "source": "https://crates.io/api/v1/crates/system-deps/6.2.2/download",
+      "version": "6.2.2"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_files": [
+        "rust/tao-0.37.2/LICENSE",
+        "rust/tao-0.37.2/LICENSE.spdx"
+      ],
+      "name": "tao",
+      "source": "https://crates.io/api/v1/crates/tao/0.37.2/download",
+      "version": "0.37.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/tao-macros-0.1.4/LICENSE-APACHE",
+        "rust/tao-macros-0.1.4/LICENSE-MIT",
+        "rust/tao-macros-0.1.4/LICENSE.spdx"
+      ],
+      "name": "tao-macros",
+      "source": "https://crates.io/api/v1/crates/tao-macros/0.1.4/download",
+      "version": "0.1.4"
+    },
+    {
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "license_files": [
+        "rust/target-lexicon-0.12.16/LICENSE"
+      ],
+      "name": "target-lexicon",
+      "source": "https://crates.io/api/v1/crates/target-lexicon/0.12.16/download",
+      "version": "0.12.16"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/tauri-2.12.6/LICENSE-APACHE-2.0",
+        "rust/tauri-2.12.6/LICENSE-MIT"
+      ],
+      "name": "tauri",
+      "source": "https://crates.io/api/v1/crates/tauri/2.12.6/download",
+      "version": "2.12.6"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/tauri-build-2.7.5/LICENSE-APACHE-2.0",
+        "rust/tauri-build-2.7.5/LICENSE-MIT"
+      ],
+      "name": "tauri-build",
+      "source": "https://crates.io/api/v1/crates/tauri-build/2.7.5/download",
+      "version": "2.7.5"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/tauri-codegen-2.7.5/LICENSE-APACHE-2.0",
+        "rust/tauri-codegen-2.7.5/LICENSE-MIT"
+      ],
+      "name": "tauri-codegen",
+      "source": "https://crates.io/api/v1/crates/tauri-codegen/2.7.5/download",
+      "version": "2.7.5"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/tauri-macros-2.7.5/LICENSE-APACHE-2.0",
+        "rust/tauri-macros-2.7.5/LICENSE-MIT"
+      ],
+      "name": "tauri-macros",
+      "source": "https://crates.io/api/v1/crates/tauri-macros/2.7.5/download",
+      "version": "2.7.5"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/tauri-runtime-2.12.3/LICENSE-APACHE-2.0",
+        "rust/tauri-runtime-2.12.3/LICENSE-MIT"
+      ],
+      "name": "tauri-runtime",
+      "source": "https://crates.io/api/v1/crates/tauri-runtime/2.12.3/download",
+      "version": "2.12.3"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/tauri-runtime-wry-2.12.4/LICENSE-APACHE-2.0",
+        "rust/tauri-runtime-wry-2.12.4/LICENSE-MIT"
+      ],
+      "name": "tauri-runtime-wry",
+      "source": "https://crates.io/api/v1/crates/tauri-runtime-wry/2.12.4/download",
+      "version": "2.12.4"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/tauri-utils-2.10.3/LICENSE-APACHE-2.0",
+        "rust/tauri-utils-2.10.3/LICENSE-MIT"
+      ],
+      "name": "tauri-utils",
+      "source": "https://crates.io/api/v1/crates/tauri-utils/2.10.3/download",
+      "version": "2.10.3"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/tauri-winres-0.3.7/LICENSE"
+      ],
+      "name": "tauri-winres",
+      "source": "https://crates.io/api/v1/crates/tauri-winres/0.3.7/download",
+      "version": "0.3.7"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/tempfile-3.27.0/LICENSE-APACHE",
+        "rust/tempfile-3.27.0/LICENSE-MIT"
+      ],
+      "name": "tempfile",
+      "source": "https://crates.io/api/v1/crates/tempfile/3.27.0/download",
+      "version": "3.27.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/tendril-0.5.1/LICENSE-APACHE",
+        "rust/tendril-0.5.1/LICENSE-MIT"
+      ],
+      "name": "tendril",
+      "source": "https://crates.io/api/v1/crates/tendril/0.5.1/download",
+      "version": "0.5.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/thiserror-1.0.69/LICENSE-APACHE",
+        "rust/thiserror-1.0.69/LICENSE-MIT"
+      ],
+      "name": "thiserror",
+      "source": "https://crates.io/api/v1/crates/thiserror/1.0.69/download",
+      "version": "1.0.69"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/thiserror-2.0.21/LICENSE-APACHE",
+        "rust/thiserror-2.0.21/LICENSE-MIT"
+      ],
+      "name": "thiserror",
+      "source": "https://crates.io/api/v1/crates/thiserror/2.0.21/download",
+      "version": "2.0.21"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/thiserror-impl-1.0.69/LICENSE-APACHE",
+        "rust/thiserror-impl-1.0.69/LICENSE-MIT"
+      ],
+      "name": "thiserror-impl",
+      "source": "https://crates.io/api/v1/crates/thiserror-impl/1.0.69/download",
+      "version": "1.0.69"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/thiserror-impl-2.0.21/LICENSE-APACHE",
+        "rust/thiserror-impl-2.0.21/LICENSE-MIT"
+      ],
+      "name": "thiserror-impl",
+      "source": "https://crates.io/api/v1/crates/thiserror-impl/2.0.21/download",
+      "version": "2.0.21"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/time-0.3.55/LICENSE-Apache",
+        "rust/time-0.3.55/LICENSE-MIT"
+      ],
+      "name": "time",
+      "source": "https://crates.io/api/v1/crates/time/0.3.55/download",
+      "version": "0.3.55"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/time-core-0.1.9/LICENSE-Apache",
+        "rust/time-core-0.1.9/LICENSE-MIT"
+      ],
+      "name": "time-core",
+      "source": "https://crates.io/api/v1/crates/time-core/0.1.9/download",
+      "version": "0.1.9"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/time-macros-0.2.32/LICENSE-Apache",
+        "rust/time-macros-0.2.32/LICENSE-MIT"
+      ],
+      "name": "time-macros",
+      "source": "https://crates.io/api/v1/crates/time-macros/0.2.32/download",
+      "version": "0.2.32"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/tinystr-0.8.5/LICENSE"
+      ],
+      "name": "tinystr",
+      "source": "https://crates.io/api/v1/crates/tinystr/0.8.5/download",
+      "version": "0.8.5"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/tinyvec-1.13.3/LICENSE-APACHE.md",
+        "rust/tinyvec-1.13.3/LICENSE-MIT.md",
+        "rust/tinyvec-1.13.3/LICENSE-ZLIB.md"
+      ],
+      "name": "tinyvec",
+      "source": "https://crates.io/api/v1/crates/tinyvec/1.13.3/download",
+      "version": "1.13.3"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/tokio-1.54.1/LICENSE"
+      ],
+      "name": "tokio",
+      "source": "https://crates.io/api/v1/crates/tokio/1.54.1/download",
+      "version": "1.54.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/tokio-macros-2.7.2/LICENSE"
+      ],
+      "name": "tokio-macros",
+      "source": "https://crates.io/api/v1/crates/tokio-macros/2.7.2/download",
+      "version": "2.7.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/tokio-util-0.7.20/LICENSE"
+      ],
+      "name": "tokio-util",
+      "source": "https://crates.io/api/v1/crates/tokio-util/0.7.20/download",
+      "version": "0.7.20"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/toml-0.8.2/LICENSE-APACHE",
+        "rust/toml-0.8.2/LICENSE-MIT"
+      ],
+      "name": "toml",
+      "source": "https://crates.io/api/v1/crates/toml/0.8.2/download",
+      "version": "0.8.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/toml-1.2.1+spec-1.1.0/LICENSE-APACHE",
+        "rust/toml-1.2.1+spec-1.1.0/LICENSE-MIT"
+      ],
+      "name": "toml",
+      "source": "https://crates.io/api/v1/crates/toml/1.2.1+spec-1.1.0/download",
+      "version": "1.2.1+spec-1.1.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/toml_datetime-0.6.3/LICENSE-APACHE",
+        "rust/toml_datetime-0.6.3/LICENSE-MIT"
+      ],
+      "name": "toml_datetime",
+      "source": "https://crates.io/api/v1/crates/toml_datetime/0.6.3/download",
+      "version": "0.6.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/toml_datetime-1.1.3+spec-1.1.0/LICENSE-APACHE",
+        "rust/toml_datetime-1.1.3+spec-1.1.0/LICENSE-MIT"
+      ],
+      "name": "toml_datetime",
+      "source": "https://crates.io/api/v1/crates/toml_datetime/1.1.3+spec-1.1.0/download",
+      "version": "1.1.3+spec-1.1.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/toml_edit-0.19.15/LICENSE-APACHE",
+        "rust/toml_edit-0.19.15/LICENSE-MIT"
+      ],
+      "name": "toml_edit",
+      "source": "https://crates.io/api/v1/crates/toml_edit/0.19.15/download",
+      "version": "0.19.15"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/toml_edit-0.20.2/LICENSE-APACHE",
+        "rust/toml_edit-0.20.2/LICENSE-MIT"
+      ],
+      "name": "toml_edit",
+      "source": "https://crates.io/api/v1/crates/toml_edit/0.20.2/download",
+      "version": "0.20.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/toml_edit-0.25.19+spec-1.1.0/LICENSE-APACHE",
+        "rust/toml_edit-0.25.19+spec-1.1.0/LICENSE-MIT"
+      ],
+      "name": "toml_edit",
+      "source": "https://crates.io/api/v1/crates/toml_edit/0.25.19+spec-1.1.0/download",
+      "version": "0.25.19+spec-1.1.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/toml_parser-1.1.5+spec-1.1.0/LICENSE-APACHE",
+        "rust/toml_parser-1.1.5+spec-1.1.0/LICENSE-MIT"
+      ],
+      "name": "toml_parser",
+      "source": "https://crates.io/api/v1/crates/toml_parser/1.1.5+spec-1.1.0/download",
+      "version": "1.1.5+spec-1.1.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/toml_writer-1.2.0+spec-1.1.0/LICENSE-APACHE",
+        "rust/toml_writer-1.2.0+spec-1.1.0/LICENSE-MIT"
+      ],
+      "name": "toml_writer",
+      "source": "https://crates.io/api/v1/crates/toml_writer/1.2.0+spec-1.1.0/download",
+      "version": "1.2.0+spec-1.1.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/tower-0.5.3/LICENSE"
+      ],
+      "name": "tower",
+      "source": "https://crates.io/api/v1/crates/tower/0.5.3/download",
+      "version": "0.5.3"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/tower-http-0.6.11/LICENSE"
+      ],
+      "name": "tower-http",
+      "source": "https://crates.io/api/v1/crates/tower-http/0.6.11/download",
+      "version": "0.6.11"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/tower-layer-0.3.3/LICENSE"
+      ],
+      "name": "tower-layer",
+      "source": "https://crates.io/api/v1/crates/tower-layer/0.3.3/download",
+      "version": "0.3.3"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/tower-service-0.3.3/LICENSE"
+      ],
+      "name": "tower-service",
+      "source": "https://crates.io/api/v1/crates/tower-service/0.3.3/download",
+      "version": "0.3.3"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/tracing-0.1.44/LICENSE"
+      ],
+      "name": "tracing",
+      "source": "https://crates.io/api/v1/crates/tracing/0.1.44/download",
+      "version": "0.1.44"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/tracing-core-0.1.36/LICENSE"
+      ],
+      "name": "tracing-core",
+      "source": "https://crates.io/api/v1/crates/tracing-core/0.1.36/download",
+      "version": "0.1.36"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/tray-icon-0.25.1/LICENSE-APACHE",
+        "rust/tray-icon-0.25.1/LICENSE-MIT",
+        "rust/tray-icon-0.25.1/LICENSE.spdx"
+      ],
+      "name": "tray-icon",
+      "source": "https://crates.io/api/v1/crates/tray-icon/0.25.1/download",
+      "version": "0.25.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/try-lock-0.2.5/LICENSE"
+      ],
+      "name": "try-lock",
+      "source": "https://crates.io/api/v1/crates/try-lock/0.2.5/download",
+      "version": "0.2.5"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/typeid-1.0.3/LICENSE-APACHE",
+        "rust/typeid-1.0.3/LICENSE-MIT"
+      ],
+      "name": "typeid",
+      "source": "https://crates.io/api/v1/crates/typeid/1.0.3/download",
+      "version": "1.0.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/typenum-1.20.1/LICENSE",
+        "rust/typenum-1.20.1/LICENSE-APACHE",
+        "rust/typenum-1.20.1/LICENSE-MIT"
+      ],
+      "name": "typenum",
+      "source": "https://crates.io/api/v1/crates/typenum/1.20.1/download",
+      "version": "1.20.1"
+    },
+    {
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "license_files": [
+        "rust/unicode-ident-1.0.27/LICENSE-APACHE",
+        "rust/unicode-ident-1.0.27/LICENSE-MIT",
+        "rust/unicode-ident-1.0.27/LICENSE-UNICODE"
+      ],
+      "name": "unicode-ident",
+      "source": "https://crates.io/api/v1/crates/unicode-ident/1.0.27/download",
+      "version": "1.0.27"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/unicode-segmentation-1.13.3/LICENSE-APACHE",
+        "rust/unicode-segmentation-1.13.3/LICENSE-MIT"
+      ],
+      "name": "unicode-segmentation",
+      "source": "https://crates.io/api/v1/crates/unicode-segmentation/1.13.3/download",
+      "version": "1.13.3"
+    },
+    {
+      "license": "ISC",
+      "license_files": [
+        "rust/untrusted-0.9.0/LICENSE.txt"
+      ],
+      "name": "untrusted",
+      "source": "https://crates.io/api/v1/crates/untrusted/0.9.0/download",
+      "version": "0.9.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/url-2.5.9/LICENSE-APACHE",
+        "rust/url-2.5.9/LICENSE-MIT"
+      ],
+      "name": "url",
+      "source": "https://crates.io/api/v1/crates/url/2.5.9/download",
+      "version": "2.5.9"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/urlpattern-0.6.0/LICENSE"
+      ],
+      "name": "urlpattern",
+      "source": "https://crates.io/api/v1/crates/urlpattern/0.6.0/download",
+      "version": "0.6.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/utf8_iter-1.1.0/LICENSE-APACHE",
+        "rust/utf8_iter-1.1.0/LICENSE-MIT"
+      ],
+      "name": "utf8_iter",
+      "source": "https://crates.io/api/v1/crates/utf8_iter/1.1.0/download",
+      "version": "1.1.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/utf_types-1.0.0/LICENSE-APACHE",
+        "rust/utf_types-1.0.0/LICENSE-MIT"
+      ],
+      "name": "utf_types",
+      "source": "https://crates.io/api/v1/crates/utf_types/1.0.0/download",
+      "version": "1.0.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/uuid-1.29.2/LICENSE-APACHE",
+        "rust/uuid-1.29.2/LICENSE-MIT"
+      ],
+      "name": "uuid",
+      "source": "https://crates.io/api/v1/crates/uuid/1.29.2/download",
+      "version": "1.29.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/version-compare-0.2.1/LICENSE"
+      ],
+      "name": "version-compare",
+      "source": "https://crates.io/api/v1/crates/version-compare/0.2.1/download",
+      "version": "0.2.1"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_files": [
+        "rust/version_check-0.9.5/LICENSE-APACHE",
+        "rust/version_check-0.9.5/LICENSE-MIT"
+      ],
+      "name": "version_check",
+      "source": "https://crates.io/api/v1/crates/version_check/0.9.5/download",
+      "version": "0.9.5"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/vswhom-0.1.0/LICENSE"
+      ],
+      "name": "vswhom",
+      "source": "https://crates.io/api/v1/crates/vswhom/0.1.0/download",
+      "version": "0.1.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/vswhom-sys-0.1.3/LICENSE"
+      ],
+      "name": "vswhom-sys",
+      "source": "https://crates.io/api/v1/crates/vswhom-sys/0.1.3/download",
+      "version": "0.1.3"
+    },
+    {
+      "license": "Unlicense/MIT",
+      "license_files": [
+        "rust/walkdir-2.5.0/COPYING",
+        "rust/walkdir-2.5.0/LICENSE-MIT"
+      ],
+      "name": "walkdir",
+      "source": "https://crates.io/api/v1/crates/walkdir/2.5.0/download",
+      "version": "2.5.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/want-0.3.2/LICENSE"
+      ],
+      "name": "want",
+      "source": "https://crates.io/api/v1/crates/want/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/wasi-0.11.1+wasi-snapshot-preview1/LICENSE-APACHE",
+        "rust/wasi-0.11.1+wasi-snapshot-preview1/LICENSE-Apache-2.0_WITH_LLVM-exception",
+        "rust/wasi-0.11.1+wasi-snapshot-preview1/LICENSE-MIT"
+      ],
+      "name": "wasi",
+      "source": "https://crates.io/api/v1/crates/wasi/0.11.1+wasi-snapshot-preview1/download",
+      "version": "0.11.1+wasi-snapshot-preview1"
+    },
+    {
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/wasip2-1.0.4+wasi-0.2.12/LICENSE-APACHE",
+        "rust/wasip2-1.0.4+wasi-0.2.12/LICENSE-Apache-2.0_WITH_LLVM-exception",
+        "rust/wasip2-1.0.4+wasi-0.2.12/LICENSE-MIT"
+      ],
+      "name": "wasip2",
+      "source": "https://crates.io/api/v1/crates/wasip2/1.0.4+wasi-0.2.12/download",
+      "version": "1.0.4+wasi-0.2.12"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/wasm-bindgen-0.2.130/LICENSE-APACHE",
+        "rust/wasm-bindgen-0.2.130/LICENSE-MIT"
+      ],
+      "name": "wasm-bindgen",
+      "source": "https://crates.io/api/v1/crates/wasm-bindgen/0.2.130/download",
+      "version": "0.2.130"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/wasm-bindgen-futures-0.4.80/LICENSE-APACHE",
+        "rust/wasm-bindgen-futures-0.4.80/LICENSE-MIT"
+      ],
+      "name": "wasm-bindgen-futures",
+      "source": "https://crates.io/api/v1/crates/wasm-bindgen-futures/0.4.80/download",
+      "version": "0.4.80"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/wasm-bindgen-macro-0.2.130/LICENSE-APACHE",
+        "rust/wasm-bindgen-macro-0.2.130/LICENSE-MIT"
+      ],
+      "name": "wasm-bindgen-macro",
+      "source": "https://crates.io/api/v1/crates/wasm-bindgen-macro/0.2.130/download",
+      "version": "0.2.130"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/wasm-bindgen-macro-support-0.2.130/LICENSE-APACHE",
+        "rust/wasm-bindgen-macro-support-0.2.130/LICENSE-MIT"
+      ],
+      "name": "wasm-bindgen-macro-support",
+      "source": "https://crates.io/api/v1/crates/wasm-bindgen-macro-support/0.2.130/download",
+      "version": "0.2.130"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/wasm-bindgen-shared-0.2.130/LICENSE-APACHE",
+        "rust/wasm-bindgen-shared-0.2.130/LICENSE-MIT"
+      ],
+      "name": "wasm-bindgen-shared",
+      "source": "https://crates.io/api/v1/crates/wasm-bindgen-shared/0.2.130/download",
+      "version": "0.2.130"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/wasm-streams-0.5.0/LICENSE-APACHE",
+        "rust/wasm-streams-0.5.0/LICENSE-MIT"
+      ],
+      "name": "wasm-streams",
+      "source": "https://crates.io/api/v1/crates/wasm-streams/0.5.0/download",
+      "version": "0.5.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/web-sys-0.3.107/LICENSE-APACHE",
+        "rust/web-sys-0.3.107/LICENSE-MIT"
+      ],
+      "name": "web-sys",
+      "source": "https://crates.io/api/v1/crates/web-sys/0.3.107/download",
+      "version": "0.3.107"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/web-time-1.1.0/LICENSE-APACHE",
+        "rust/web-time-1.1.0/LICENSE-MIT"
+      ],
+      "name": "web-time",
+      "source": "https://crates.io/api/v1/crates/web-time/1.1.0/download",
+      "version": "1.1.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/web_atoms-0.2.6/LICENSE-APACHE",
+        "rust/web_atoms-0.2.6/LICENSE-MIT"
+      ],
+      "name": "web_atoms",
+      "source": "https://crates.io/api/v1/crates/web_atoms/0.2.6/download",
+      "version": "0.2.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/web_atoms-0.3.0/LICENSE-APACHE",
+        "rust/web_atoms-0.3.0/LICENSE-MIT"
+      ],
+      "name": "web_atoms",
+      "source": "https://crates.io/api/v1/crates/web_atoms/0.3.0/download",
+      "version": "0.3.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/webkit2gtk-2.0.2/LICENSE"
+      ],
+      "name": "webkit2gtk",
+      "source": "https://crates.io/api/v1/crates/webkit2gtk/2.0.2/download",
+      "version": "2.0.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/webkit2gtk-sys-2.0.2/LICENSE"
+      ],
+      "name": "webkit2gtk-sys",
+      "source": "https://crates.io/api/v1/crates/webkit2gtk-sys/2.0.2/download",
+      "version": "2.0.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [],
+      "name": "webview2-com",
+      "source": "https://crates.io/api/v1/crates/webview2-com/0.39.1/download",
+      "version": "0.39.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [],
+      "name": "webview2-com-macros",
+      "source": "https://crates.io/api/v1/crates/webview2-com-macros/0.8.1/download",
+      "version": "0.8.1"
+    },
+    {
+      "license": "MIT",
+      "license_files": [],
+      "name": "webview2-com-sys",
+      "source": "https://crates.io/api/v1/crates/webview2-com-sys/0.39.1/download",
+      "version": "0.39.1"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_files": [
+        "rust/winapi-0.3.9/LICENSE-APACHE",
+        "rust/winapi-0.3.9/LICENSE-MIT"
+      ],
+      "name": "winapi",
+      "source": "https://crates.io/api/v1/crates/winapi/0.3.9/download",
+      "version": "0.3.9"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_files": [],
+      "name": "winapi-i686-pc-windows-gnu",
+      "source": "https://crates.io/api/v1/crates/winapi-i686-pc-windows-gnu/0.4.0/download",
+      "version": "0.4.0"
+    },
+    {
+      "license": "Unlicense OR MIT",
+      "license_files": [
+        "rust/winapi-util-0.1.11/COPYING",
+        "rust/winapi-util-0.1.11/LICENSE-MIT"
+      ],
+      "name": "winapi-util",
+      "source": "https://crates.io/api/v1/crates/winapi-util/0.1.11/download",
+      "version": "0.1.11"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_files": [],
+      "name": "winapi-x86_64-pc-windows-gnu",
+      "source": "https://crates.io/api/v1/crates/winapi-x86_64-pc-windows-gnu/0.4.0/download",
+      "version": "0.4.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/window-vibrancy-0.8.1/LICENSE-APACHE",
+        "rust/window-vibrancy-0.8.1/LICENSE-MIT",
+        "rust/window-vibrancy-0.8.1/LICENSE.spdx"
+      ],
+      "name": "window-vibrancy",
+      "source": "https://crates.io/api/v1/crates/window-vibrancy/0.8.1/download",
+      "version": "0.8.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-0.62.2/license-apache-2.0",
+        "rust/windows-0.62.2/license-mit"
+      ],
+      "name": "windows",
+      "source": "https://crates.io/api/v1/crates/windows/0.62.2/download",
+      "version": "0.62.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-collections-0.3.2/license-apache-2.0",
+        "rust/windows-collections-0.3.2/license-mit"
+      ],
+      "name": "windows-collections",
+      "source": "https://crates.io/api/v1/crates/windows-collections/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-core-0.62.2/license-apache-2.0",
+        "rust/windows-core-0.62.2/license-mit"
+      ],
+      "name": "windows-core",
+      "source": "https://crates.io/api/v1/crates/windows-core/0.62.2/download",
+      "version": "0.62.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-future-0.3.2/license-apache-2.0",
+        "rust/windows-future-0.3.2/license-mit"
+      ],
+      "name": "windows-future",
+      "source": "https://crates.io/api/v1/crates/windows-future/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-implement-0.60.2/license-apache-2.0",
+        "rust/windows-implement-0.60.2/license-mit"
+      ],
+      "name": "windows-implement",
+      "source": "https://crates.io/api/v1/crates/windows-implement/0.60.2/download",
+      "version": "0.60.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-interface-0.59.3/license-apache-2.0",
+        "rust/windows-interface-0.59.3/license-mit"
+      ],
+      "name": "windows-interface",
+      "source": "https://crates.io/api/v1/crates/windows-interface/0.59.3/download",
+      "version": "0.59.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-link-0.2.1/license-apache-2.0",
+        "rust/windows-link-0.2.1/license-mit"
+      ],
+      "name": "windows-link",
+      "source": "https://crates.io/api/v1/crates/windows-link/0.2.1/download",
+      "version": "0.2.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-numerics-0.3.1/license-apache-2.0",
+        "rust/windows-numerics-0.3.1/license-mit"
+      ],
+      "name": "windows-numerics",
+      "source": "https://crates.io/api/v1/crates/windows-numerics/0.3.1/download",
+      "version": "0.3.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-result-0.4.1/license-apache-2.0",
+        "rust/windows-result-0.4.1/license-mit"
+      ],
+      "name": "windows-result",
+      "source": "https://crates.io/api/v1/crates/windows-result/0.4.1/download",
+      "version": "0.4.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-strings-0.5.1/license-apache-2.0",
+        "rust/windows-strings-0.5.1/license-mit"
+      ],
+      "name": "windows-strings",
+      "source": "https://crates.io/api/v1/crates/windows-strings/0.5.1/download",
+      "version": "0.5.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-sys-0.45.0/license-apache-2.0",
+        "rust/windows-sys-0.45.0/license-mit"
+      ],
+      "name": "windows-sys",
+      "source": "https://crates.io/api/v1/crates/windows-sys/0.45.0/download",
+      "version": "0.45.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-sys-0.52.0/license-apache-2.0",
+        "rust/windows-sys-0.52.0/license-mit"
+      ],
+      "name": "windows-sys",
+      "source": "https://crates.io/api/v1/crates/windows-sys/0.52.0/download",
+      "version": "0.52.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-sys-0.61.2/license-apache-2.0",
+        "rust/windows-sys-0.61.2/license-mit"
+      ],
+      "name": "windows-sys",
+      "source": "https://crates.io/api/v1/crates/windows-sys/0.61.2/download",
+      "version": "0.61.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-targets-0.42.2/license-apache-2.0",
+        "rust/windows-targets-0.42.2/license-mit"
+      ],
+      "name": "windows-targets",
+      "source": "https://crates.io/api/v1/crates/windows-targets/0.42.2/download",
+      "version": "0.42.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-targets-0.52.6/license-apache-2.0",
+        "rust/windows-targets-0.52.6/license-mit"
+      ],
+      "name": "windows-targets",
+      "source": "https://crates.io/api/v1/crates/windows-targets/0.52.6/download",
+      "version": "0.52.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-threading-0.2.1/license-apache-2.0",
+        "rust/windows-threading-0.2.1/license-mit"
+      ],
+      "name": "windows-threading",
+      "source": "https://crates.io/api/v1/crates/windows-threading/0.2.1/download",
+      "version": "0.2.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-version-0.1.7/license-apache-2.0",
+        "rust/windows-version-0.1.7/license-mit"
+      ],
+      "name": "windows-version",
+      "source": "https://crates.io/api/v1/crates/windows-version/0.1.7/download",
+      "version": "0.1.7"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_aarch64_gnullvm-0.42.2/license-apache-2.0",
+        "rust/windows_aarch64_gnullvm-0.42.2/license-mit"
+      ],
+      "name": "windows_aarch64_gnullvm",
+      "source": "https://crates.io/api/v1/crates/windows_aarch64_gnullvm/0.42.2/download",
+      "version": "0.42.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_aarch64_gnullvm-0.52.6/license-apache-2.0",
+        "rust/windows_aarch64_gnullvm-0.52.6/license-mit"
+      ],
+      "name": "windows_aarch64_gnullvm",
+      "source": "https://crates.io/api/v1/crates/windows_aarch64_gnullvm/0.52.6/download",
+      "version": "0.52.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_aarch64_msvc-0.42.2/license-apache-2.0",
+        "rust/windows_aarch64_msvc-0.42.2/license-mit"
+      ],
+      "name": "windows_aarch64_msvc",
+      "source": "https://crates.io/api/v1/crates/windows_aarch64_msvc/0.42.2/download",
+      "version": "0.42.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_aarch64_msvc-0.52.6/license-apache-2.0",
+        "rust/windows_aarch64_msvc-0.52.6/license-mit"
+      ],
+      "name": "windows_aarch64_msvc",
+      "source": "https://crates.io/api/v1/crates/windows_aarch64_msvc/0.52.6/download",
+      "version": "0.52.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_i686_gnu-0.42.2/license-apache-2.0",
+        "rust/windows_i686_gnu-0.42.2/license-mit"
+      ],
+      "name": "windows_i686_gnu",
+      "source": "https://crates.io/api/v1/crates/windows_i686_gnu/0.42.2/download",
+      "version": "0.42.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_i686_gnu-0.52.6/license-apache-2.0",
+        "rust/windows_i686_gnu-0.52.6/license-mit"
+      ],
+      "name": "windows_i686_gnu",
+      "source": "https://crates.io/api/v1/crates/windows_i686_gnu/0.52.6/download",
+      "version": "0.52.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_i686_gnullvm-0.52.6/license-apache-2.0",
+        "rust/windows_i686_gnullvm-0.52.6/license-mit"
+      ],
+      "name": "windows_i686_gnullvm",
+      "source": "https://crates.io/api/v1/crates/windows_i686_gnullvm/0.52.6/download",
+      "version": "0.52.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_i686_msvc-0.42.2/license-apache-2.0",
+        "rust/windows_i686_msvc-0.42.2/license-mit"
+      ],
+      "name": "windows_i686_msvc",
+      "source": "https://crates.io/api/v1/crates/windows_i686_msvc/0.42.2/download",
+      "version": "0.42.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_i686_msvc-0.52.6/license-apache-2.0",
+        "rust/windows_i686_msvc-0.52.6/license-mit"
+      ],
+      "name": "windows_i686_msvc",
+      "source": "https://crates.io/api/v1/crates/windows_i686_msvc/0.52.6/download",
+      "version": "0.52.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_x86_64_gnu-0.42.2/license-apache-2.0",
+        "rust/windows_x86_64_gnu-0.42.2/license-mit"
+      ],
+      "name": "windows_x86_64_gnu",
+      "source": "https://crates.io/api/v1/crates/windows_x86_64_gnu/0.42.2/download",
+      "version": "0.42.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_x86_64_gnu-0.52.6/license-apache-2.0",
+        "rust/windows_x86_64_gnu-0.52.6/license-mit"
+      ],
+      "name": "windows_x86_64_gnu",
+      "source": "https://crates.io/api/v1/crates/windows_x86_64_gnu/0.52.6/download",
+      "version": "0.52.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_x86_64_gnullvm-0.42.2/license-apache-2.0",
+        "rust/windows_x86_64_gnullvm-0.42.2/license-mit"
+      ],
+      "name": "windows_x86_64_gnullvm",
+      "source": "https://crates.io/api/v1/crates/windows_x86_64_gnullvm/0.42.2/download",
+      "version": "0.42.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_x86_64_gnullvm-0.52.6/license-apache-2.0",
+        "rust/windows_x86_64_gnullvm-0.52.6/license-mit"
+      ],
+      "name": "windows_x86_64_gnullvm",
+      "source": "https://crates.io/api/v1/crates/windows_x86_64_gnullvm/0.52.6/download",
+      "version": "0.52.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_x86_64_msvc-0.42.2/license-apache-2.0",
+        "rust/windows_x86_64_msvc-0.42.2/license-mit"
+      ],
+      "name": "windows_x86_64_msvc",
+      "source": "https://crates.io/api/v1/crates/windows_x86_64_msvc/0.42.2/download",
+      "version": "0.42.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_x86_64_msvc-0.52.6/license-apache-2.0",
+        "rust/windows_x86_64_msvc-0.52.6/license-mit"
+      ],
+      "name": "windows_x86_64_msvc",
+      "source": "https://crates.io/api/v1/crates/windows_x86_64_msvc/0.52.6/download",
+      "version": "0.52.6"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/winnow-0.5.40/LICENSE-MIT"
+      ],
+      "name": "winnow",
+      "source": "https://crates.io/api/v1/crates/winnow/0.5.40/download",
+      "version": "0.5.40"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/winnow-1.0.5/LICENSE-MIT"
+      ],
+      "name": "winnow",
+      "source": "https://crates.io/api/v1/crates/winnow/1.0.5/download",
+      "version": "1.0.5"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/winreg-0.56.0/LICENSE"
+      ],
+      "name": "winreg",
+      "source": "https://crates.io/api/v1/crates/winreg/0.56.0/download",
+      "version": "0.56.0"
+    },
+    {
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/wit-bindgen-0.57.1/LICENSE-APACHE",
+        "rust/wit-bindgen-0.57.1/LICENSE-Apache-2.0_WITH_LLVM-exception",
+        "rust/wit-bindgen-0.57.1/LICENSE-MIT"
+      ],
+      "name": "wit-bindgen",
+      "source": "https://crates.io/api/v1/crates/wit-bindgen/0.57.1/download",
+      "version": "0.57.1"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/writeable-0.6.4/LICENSE"
+      ],
+      "name": "writeable",
+      "source": "https://crates.io/api/v1/crates/writeable/0.6.4/download",
+      "version": "0.6.4"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/wry-0.57.2/LICENSE-APACHE",
+        "rust/wry-0.57.2/LICENSE-MIT",
+        "rust/wry-0.57.2/LICENSE.spdx"
+      ],
+      "name": "wry",
+      "source": "https://crates.io/api/v1/crates/wry/0.57.2/download",
+      "version": "0.57.2"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/x11-2.21.0/LICENSE-MIT"
+      ],
+      "name": "x11",
+      "source": "https://crates.io/api/v1/crates/x11/2.21.0/download",
+      "version": "2.21.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/x11-dl-2.21.0/LICENSE-MIT"
+      ],
+      "name": "x11-dl",
+      "source": "https://crates.io/api/v1/crates/x11-dl/2.21.0/download",
+      "version": "2.21.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/x509-parser-0.18.1/LICENSE-APACHE",
+        "rust/x509-parser-0.18.1/LICENSE-MIT"
+      ],
+      "name": "x509-parser",
+      "source": "https://crates.io/api/v1/crates/x509-parser/0.18.1/download",
+      "version": "0.18.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/yasna-0.6.0/LICENSE-APACHE",
+        "rust/yasna-0.6.0/LICENSE-MIT"
+      ],
+      "name": "yasna",
+      "source": "https://crates.io/api/v1/crates/yasna/0.6.0/download",
+      "version": "0.6.0"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/yoke-0.8.4/LICENSE"
+      ],
+      "name": "yoke",
+      "source": "https://crates.io/api/v1/crates/yoke/0.8.4/download",
+      "version": "0.8.4"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/yoke-derive-0.8.4/LICENSE"
+      ],
+      "name": "yoke-derive",
+      "source": "https://crates.io/api/v1/crates/yoke-derive/0.8.4/download",
+      "version": "0.8.4"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/zerofrom-0.1.8/LICENSE"
+      ],
+      "name": "zerofrom",
+      "source": "https://crates.io/api/v1/crates/zerofrom/0.1.8/download",
+      "version": "0.1.8"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/zerofrom-derive-0.1.8/LICENSE"
+      ],
+      "name": "zerofrom-derive",
+      "source": "https://crates.io/api/v1/crates/zerofrom-derive/0.1.8/download",
+      "version": "0.1.8"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/zeroize-1.9.2/LICENSE-APACHE",
+        "rust/zeroize-1.9.2/LICENSE-MIT"
+      ],
+      "name": "zeroize",
+      "source": "https://crates.io/api/v1/crates/zeroize/1.9.2/download",
+      "version": "1.9.2"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/zerotrie-0.2.5/LICENSE"
+      ],
+      "name": "zerotrie",
+      "source": "https://crates.io/api/v1/crates/zerotrie/0.2.5/download",
+      "version": "0.2.5"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/zerovec-0.11.9/LICENSE"
+      ],
+      "name": "zerovec",
+      "source": "https://crates.io/api/v1/crates/zerovec/0.11.9/download",
+      "version": "0.11.9"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_files": [
+        "rust/zerovec-derive-0.11.7/LICENSE"
+      ],
+      "name": "zerovec-derive",
+      "source": "https://crates.io/api/v1/crates/zerovec-derive/0.11.7/download",
+      "version": "0.11.7"
+    },
+    {
+      "license": "Zlib",
+      "license_files": [
+        "rust/zlib-rs-0.6.8/LICENSE"
+      ],
+      "name": "zlib-rs",
+      "source": "https://crates.io/api/v1/crates/zlib-rs/0.6.8/download",
+      "version": "0.6.8"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/zmij-1.0.23/LICENSE-MIT"
+      ],
+      "name": "zmij",
+      "source": "https://crates.io/api/v1/crates/zmij/1.0.23/download",
+      "version": "1.0.23"
+    }
+  ],
+  "scope": "locked Rust packages, installed npm packages, matched AppImage ELF packages"
+}

@@ -27,11 +27,12 @@
     "active": true,
     "category": "Utility",
     "shortDescription": "Unofficial, local-first synchronization companion for LearnHarness",
-    "longDescription": "Independent, unofficial LearnHarness companion. Linux desktop for explicitly consented managed-profile synchronization on the tested LearnHarness 0.6.1 release, with encrypted LAN pairing, durable backups and application readback.",
+    "longDescription": "Independent, unofficial LearnHarness companion. Linux desktop for explicitly consented managed-profile synchronization on supported LearnHarness 0.6.1 and 0.7.0 builds, with encrypted LAN pairing, durable backups and application readback.",
     "targets": ["appimage", "deb", "rpm"],
     "resources": {
       "../LICENSE": "licenses/LearnHarness-Sync-MIT.txt",
       "../NOTICE": "licenses/NOTICE.txt",
+      "../packaging/third-party": "licenses/third-party",
       "../public/fonts/OFL-Manrope.txt": "licenses/Manrope-OFL.txt"
     },
     "icon": [

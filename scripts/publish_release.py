@@ -9,6 +9,11 @@ from check_release import VERSION
 
 AUTHORIZATION = 'I AUTHORIZE LEARNHARNESS SYNC v0.2.0-alpha.1 PUBLIC RELEASE'
 EXTENSIONS = {'.appimage': 'linux', '.deb': 'linux', '.rpm': 'linux', '.exe': 'windows', '.dmg': 'macos'}
+LINUX_ASSETS = {
+    f'LearnHarness-Sync_{VERSION}_amd64.AppImage',
+    f'LearnHarness-Sync_{VERSION}_amd64.deb',
+    f'LearnHarness-Sync-{VERSION}-1.x86_64.rpm',
+}
 
 
 def collect_assets(root, readiness):
@@ -34,8 +39,9 @@ def collect_assets(root, readiness):
             raise ValueError('Duplicate release asset filenames')
         names.add(file.name)
         files.append(file)
-    if not any(EXTENSIONS[file.suffix.lower()] == 'linux' for file in files):
-        raise ValueError('No verified Linux installer; cannot publish a source-only beta')
+    linux_names = {file.name for file in files if EXTENSIONS[file.suffix.lower()] == 'linux'}
+    if linux_names != LINUX_ASSETS:
+        raise ValueError('Release needs exactly the three verified Linux installers for this version')
     return files
 
 

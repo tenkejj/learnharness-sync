@@ -7,20 +7,23 @@ from unittest import mock
 
 SCRIPTS=Path(__file__).resolve().parent.parent/'scripts'
 sys.path.insert(0,str(SCRIPTS))
-from check_release import failures,REQUIRED,VERSION
-from publish_release import collect_assets,verify_public_appimages
+from check_release import failures,REQUIRED,OUTSTANDING,VERSION
+from publish_release import collect_assets,verify_public_appimages,LINUX_ASSETS
 
 class ReleasePolicyTests(unittest.TestCase):
     def test_missing_gate_schema_cannot_pass(self):
         for value in ({},{'version':VERSION},None,[]):self.assertTrue(failures(value))
-        complete=dict.fromkeys(REQUIRED,True);complete['version']=VERSION
+        complete=dict.fromkeys(REQUIRED,True);complete.update(dict.fromkeys(OUTSTANDING,False));complete['version']=VERSION
         self.assertEqual(failures(complete),[])
+        complete['dependency_redistribution_verified']=False
+        self.assertIn('dependency_redistribution_verified',failures(complete))
+        complete['dependency_redistribution_verified']=True
         complete['unexpected']=True;self.assertTrue(failures(complete))
     def test_only_verified_platform_installers_are_eligible(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)
-            for name in ('HarnessSync.AppImage','HarnessSync.rpm','HarnessSync.exe','HarnessSync.dmg'):(root/name).write_bytes(b'invented test artifact, not an installer')
-            self.assertEqual([p.name for p in collect_assets(root,{'linux':True,'windows':False,'macos':False})],['HarnessSync.AppImage','HarnessSync.rpm'])
+            for name in LINUX_ASSETS | {'HarnessSync.exe','HarnessSync.dmg'}:(root/name).write_bytes(b'invented test artifact, not an installer')
+            self.assertEqual({p.name for p in collect_assets(root,{'linux':True,'windows':False,'macos':False})},LINUX_ASSETS)
             with self.assertRaises(ValueError):collect_assets(root,{'linux':False,'windows':True,'macos':True})
     def test_source_bundle_is_not_a_linux_installer(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -29,7 +32,7 @@ class ReleasePolicyTests(unittest.TestCase):
     def test_private_acceptance_artifact_blocks_release_collection(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)
-            (root/'LearnHarness-Sync_0.2.0-alpha.1_amd64.AppImage').write_bytes(b'ordinary fixture')
+            for name in LINUX_ASSETS:(root/name).write_bytes(b'ordinary fixture')
             (root/'LearnHarness-Sync_0.2.0-alpha.1_PRIVATE-ACCEPTANCE.AppImage').write_bytes(b'private fixture')
             with self.assertRaisesRegex(ValueError,'Private acceptance'):
                 collect_assets(root,{'linux':True,'windows':False,'macos':False})

@@ -1,0 +1,20 @@
+Corresponding source and license information for LearnHarness Sync 0.2.0-alpha.1
+
+The application's own complete source is at
+https://github.com/tenkejj/learnharness-sync/tree/v0.2.0-alpha.1 .
+The included third-party manifest identifies the exact native package versions,
+license expressions, upstream project locations and Arch packaging recipes.
+The bundled license archive contains available package notices, standard
+license texts and complete MPL-licensed Rust crate source archives.
+
+For at least three years after publication of this release, the maintainer
+offers to provide, at no charge by download, complete corresponding source
+for GPL and LGPL components distributed in the Linux packages, including
+applicable build scripts and patches. Anyone may request it by opening a
+"Corresponding source request" issue at
+https://github.com/tenkejj/learnharness-sync/issues . If physical media is
+requested, the charge will be no more than the reasonable cost of fulfilling
+that request.
+
+The LearnHarness application is not included in these installers. Obtain it
+separately from its upstream publisher under its own license.
