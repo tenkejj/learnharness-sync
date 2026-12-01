@@ -501,7 +501,9 @@ test("managed apply requires explicit consent and reports application readback s
       .getByText("LearnHarness 0.6.1 verified", { exact: true })
       .waitFor();
     await managedPage
-      .getByText(/Provider sign-in and other models are not supported\./)
+      .getByText(
+        /0\.6\.1 supports only the reviewed offline test-model contract\./,
+      )
       .waitFor();
     await shot(managedPage, "managed-sync-1180");
     await managedPage.setViewportSize({ width: 420, height: 740 });
@@ -533,6 +535,66 @@ test("managed apply requires explicit consent and reports application readback s
         .count(),
       0,
     );
+  } finally {
+    await managedPage.close();
+  }
+});
+
+test("existing-profile import requires a selected snapshot and explicit consent", async () => {
+  const imports = [];
+  const managedPage = await bridge(a, {
+    settings: async () => ({
+      version: 2,
+      name: "Studio desktop",
+      production_mutation: false,
+      installation: "LearnHarness 0.7.0 verified",
+      compatible: true,
+      profile: "/managed/test",
+    }),
+    managed_status: async () => "saved",
+    status: async () => ({
+      ...(await a.request("status")),
+      detected: true,
+      managed_exports: [],
+    }),
+    managed_import: async (args) => {
+      imports.push(args);
+      return { state: "awaiting_readback" };
+    },
+  });
+  try {
+    await managedPage
+      .getByRole("button", { name: "LearnHarness", exact: true })
+      .click();
+    await managedPage
+      .getByText("LearnHarness 0.7.0 verified", { exact: true })
+      .waitFor();
+    await managedPage
+      .getByText(/Sign in to your AI provider inside the managed LearnHarness/)
+      .waitFor();
+    await managedPage
+      .getByText("Import conversations from an existing profile")
+      .click();
+    const importButton = managedPage.getByRole("button", {
+      name: "Import supported data",
+    });
+    assert.equal(await importButton.isDisabled(), true);
+    await managedPage
+      .getByRole("textbox", { name: "Read-only snapshot path" })
+      .fill("/snapshots/closed-learnharness-070");
+    assert.equal(await importButton.isDisabled(), true);
+    await managedPage
+      .getByRole("checkbox", {
+        name: /I chose a read-only snapshot of my closed LearnHarness profile/,
+      })
+      .check();
+    await importButton.click();
+    await managedPage
+      .getByText(/Data is in the managed profile\. Open LearnHarness/)
+      .waitFor();
+    assert.deepEqual(imports, [
+      { path: "/snapshots/closed-learnharness-070", confirmed: true },
+    ]);
   } finally {
     await managedPage.close();
   }

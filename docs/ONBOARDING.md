@@ -1,21 +1,20 @@
-# Existing LearnHarness users
+# Bring existing LearnHarness data into Sync
 
-LearnHarness Sync does not import an ordinary LearnHarness profile into a managed profile yet. It never selects, edits, or migrates that profile automatically. Keep using the ordinary profile in LearnHarness; installing Sync does not change it.
+Import is an explicit, one-time operation for supported LearnHarness 0.6.1 or 0.7.0 conversations and knowledge graph records. It reads a user-selected **read-only Btrfs snapshot** of a cleanly closed ordinary profile and writes only to an empty managed vault of the same version. Your original profile stays in its original location and is never edited by Sync.
 
-## Start with a separate managed profile
+## Before import
 
-1. Install the exact reviewed LearnHarness 0.7.0 Linux x86_64 AppImage and meet the managed-session prerequisites in [INSTALL.md](INSTALL.md). Sync verifies the complete executable digest before launching it.
-2. In Sync, open **LearnHarness** from the main navigation, then **Open managed LearnHarness**. This creates a separate, isolated profile. Its first session starts empty. Close its window and make sure Sync reports a saved session before using snapshot or transfer actions.
-3. Pair a second computer only after comparing the complete verification string on both screens. Sending places a verified copy in quarantine on the receiver. Applying it requires a separate confirmation, an independent managed backup, and a clean LearnHarness reopen for application readback.
+1. Install an exact reviewed LearnHarness 0.7.0 or 0.6.1 AppImage and meet the managed prerequisites in [Install](INSTALL.md). Check which build Sync selected; 0.7.0 takes priority when both are installed.
+2. Close the ordinary LearnHarness application completely. Make a read-only Btrfs snapshot of its profile using your own backup workflow. Keep the original profile and the snapshot. Sync does not select a personal profile automatically or create a snapshot from a live source.
+3. In Sync, open **LearnHarness → Open managed LearnHarness** once, then close it normally. This prepares a separate managed destination. Leave that destination empty before import.
 
-The current managed application is offline and supports only the qualified, keyless `custom:qa-model` text-and-graph contract. Provider sign-in, API keys, ordinary model conversations, attachments, imported notes, unsupported jobs/plugins, profile deletion propagation, and arbitrary existing-profile import are not qualified. This workflow is for isolated acceptance and supported data, not general daily use.
+## Import
 
-## Assess a backup without importing it
+1. Expand **Import conversations from an existing profile** in the LearnHarness workspace.
+2. Enter the absolute path to the read-only snapshot root. Confirm that the source was closed and that its LearnHarness version matches the verified AppImage selected by Sync. The 0.6.1 and 0.7.0 chat and graph schemas do not themselves prove the source version, so you must check the version yourself.
+3. Sync checks the snapshot’s read-only status and full supported inventory. Unsupported files or records, an occupied managed destination, or a writable source stop the operation. Do not remove unsupported records to force a pass.
+4. If accepted, Sync makes an independent destination backup and stages the supported data in the managed vault. Open managed LearnHarness and close it normally. Only application readback completes the import.
 
-**Settings → Advanced → Check a LearnHarness backup** accepts the root of a *user-selected, already read-only Btrfs snapshot*. It refuses a writable profile, symlinks, nested subvolumes, unsupported files and records, and data exceeding its 16 MiB inspection limit. The result is a count of supported sessions, propositions and chains. Sync does not read credentials or change the backup. A successful count establishes only that the inspected records match the narrow parser; it does not prove the backup was made by LearnHarness 0.7.0 or that it can be imported.
+Credentials, device settings, caches and logs are not imported or synchronized. Configure provider credentials again inside the managed LearnHarness window on each computer. Import does not join 0.6.1 and 0.7.0 vaults, and it does not copy arbitrary attachments or plugins. [Compatibility](UPSTREAM_COMPATIBILITY.md)
 
-If the backup does not pass, retain it and the original profile. Do not copy its files into a managed vault or remove unsupported records to make inspection pass. If you have no existing read-only backup, continue using your ordinary profile; there is no need to make or expose one just to install Sync.
-
-## Requirements before an import feature can ship
-
-A future import flow must verify a cleanly closed source, the exact upstream version and complete inventory, and an immutable source backup. It must keep credentials local, require an empty managed destination and explicit consent, create and verify an independent destination backup, journal every profile switch, and recover after interruption. The imported profile must reopen in the real pinned LearnHarness application and pass readback before Sync reports completion. Until these checks and a physical two-device run pass, production import remains disabled.
+If import refuses, keep the source snapshot and original profile. **Settings → Advanced → Check a LearnHarness backup** can show aggregate parser counts for a supported read-only snapshot, but a passing inspection is not an import authorization or a version guarantee. [Troubleshooting](TROUBLESHOOTING.md)

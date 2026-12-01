@@ -30,6 +30,7 @@ export type EngineCommand =
   | "managed_snapshot"
   | "managed_export"
   | "managed_apply"
+  | "managed_import"
   | "inspect_revision"
   | "inspect_learnharness_backup"
   | "run_sync_test"

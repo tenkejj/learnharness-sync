@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
-import { command, type ManagedSnapshot } from "./api";
+import { command } from "./api";
 import { ErrorNotice } from "./Controls";
+import { ManagedImport } from "./ManagedImport";
 import { useOperation } from "./useEngine";
 
-export function ManagedSession() {
+export function ManagedSession({ online }: { online: boolean }) {
   const [state, setState] = useState("");
   const [confirmed, setConfirmed] = useState(false);
   const [statusError, setStatusError] = useState("");
-  const [snapshot, setSnapshot] = useState<ManagedSnapshot | null>(null);
   const [peers, setPeers] = useState<{ id: string; name: string }[]>([]);
   const [peer, setPeer] = useState("");
   const [exportConsent, setExportConsent] = useState(false);
@@ -67,21 +67,25 @@ export function ManagedSession() {
     <section className="managed-session">
       <h2>Managed LearnHarness</h2>
       <p>
-        Open an isolated, offline LearnHarness window. Each clean exit saves a
-        local generation. Your ordinary profile stays separate.
+        This is your separate LearnHarness workspace.
+        {online ? " Sign in to your AI provider here," : " Work here,"} and
+        close the window when you finish so Sync can save your conversations.
+        Your ordinary profile stays untouched.
       </p>
       <p role="status">
         {state === "active"
           ? "LearnHarness is open. Close its window to save this session before sending or applying data."
           : state === "recovery"
             ? "The previous session did not finish saving. Recover the last clean generation before continuing; the interrupted files are retained separately."
-            : state === "saved"
-              ? "Managed session saved locally."
-              : state === "awaiting-readback"
-                ? "Received data is applied to the managed profile. Open LearnHarness and close it cleanly to verify the application readback."
-                : state === "verified"
-                  ? "LearnHarness reopened and verified the applied conversation and graph data."
-                  : ""}
+            : state === "new"
+              ? "Start by opening LearnHarness. Its managed profile is separate from your existing installation."
+              : state === "saved"
+                ? "Managed session saved locally."
+                : state === "awaiting-readback"
+                  ? "Data is in the managed profile. Open LearnHarness and close it cleanly so Sync can verify that the application reads it."
+                  : state === "verified"
+                    ? "LearnHarness reopened and verified the applied conversation and graph data."
+                    : ""}
       </p>
       {state === "recovery" && (
         <label className="check-row">
@@ -95,6 +99,7 @@ export function ManagedSession() {
         </label>
       )}
       <button
+        className="primary"
         disabled={
           busy ||
           !!statusError ||
@@ -119,20 +124,17 @@ export function ManagedSession() {
           : "Open managed LearnHarness"}
       </button>
       {idle && (
-        <button
-          disabled={busy || !!statusError}
-          onClick={() =>
-            void run(async () => {
-              setSnapshot(await command<ManagedSnapshot>("managed_snapshot"));
-            })
-          }
-        >
-          Check managed snapshot
-        </button>
+        <ManagedImport
+          busy={busy}
+          statusError={statusError}
+          run={run}
+          imported={() => setState("awaiting-readback")}
+        />
       )}
       {idle && peers.length > 0 && (
         <div className="managed-export">
-          <label htmlFor="managed-export-peer">Send a verified copy to</label>
+          <h3>Send your latest conversations</h3>
+          <label htmlFor="managed-export-peer">Paired computer</label>
           <select
             id="managed-export-peer"
             value={peer}
@@ -159,6 +161,7 @@ export function ManagedSession() {
             it will not be applied automatically.
           </label>
           <button
+            className="primary"
             disabled={busy || !peer || !exportConsent || !!statusError}
             onClick={() =>
               void run(async () => {
@@ -176,17 +179,23 @@ export function ManagedSession() {
           </button>
           {exportReceipt && (
             <p role="status">
-              Transfer verified and staged on the paired device (
+              Transfer verified and ready to review on the paired device (
               {exportReceipt.files} files,{" "}
-              {exportReceipt.bytes.toLocaleString()} bytes). This is not
-              application-level synchronization; nothing was applied.
+              {exportReceipt.bytes.toLocaleString()} bytes). Open LearnHarness
+              Sync there to apply it.
             </p>
           )}
         </div>
       )}
+      {idle && peers.length === 0 && (
+        <p className="managed-no-peer">
+          To send this workspace to another computer, first add and approve that
+          computer in Devices.
+        </p>
+      )}
       {staged.length > 0 && (
         <div className="managed-export">
-          <h4>Received LearnHarness data</h4>
+          <h3>Received LearnHarness data</h3>
           <p>
             Received revisions remain separate until you explicitly apply one.
             Existing local history is retained and merged; conflicts are refused
@@ -218,6 +227,7 @@ export function ManagedSession() {
                       it cleanly so the application can confirm the result.
                     </label>
                     <button
+                      className="primary"
                       disabled={
                         busy ||
                         !!statusError ||
@@ -231,7 +241,6 @@ export function ManagedSession() {
                           });
                           setAppliedRevision(revision.revision);
                           setApplyConsentRevision("");
-                          setSnapshot(null);
                           setState("awaiting-readback");
                         })
                       }
@@ -249,12 +258,6 @@ export function ManagedSession() {
             </p>
           )}
         </div>
-      )}
-      {snapshot && (
-        <p role="status">
-          Verified local LearnHarness snapshot: {snapshot.files} files,{" "}
-          {snapshot.bytes} bytes.
-        </p>
       )}
       <ErrorNotice error={error || statusError} />
     </section>

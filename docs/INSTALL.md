@@ -1,33 +1,59 @@
-# Install and build
+# Install LearnHarness Sync on Linux
 
-Linux x86_64 is the initial target. Candidate package build and smoke evidence is recorded in LEARNHARNESS_061.md. No Windows/macOS installer is claimed. Nothing has been published.
+The v0.2.0-alpha.1 packages target Linux x86_64. Download the AppImage, DEB or RPM and `SHA256SUMS` from the [public prerelease](https://github.com/tenkejj/learnharness-sync/releases/tag/v0.2.0-alpha.1). Check the downloaded files in one directory:
 
-Build with stable Rust, Node.js 22+, npm and normal Tauri 2 GTK/WebKit/system packaging dependencies already available on the build host:
+```sh
+sha256sum -c --ignore-missing SHA256SUMS
+```
+
+Choose one package:
+
+```sh
+# Portable AppImage
+chmod u+x LearnHarness-Sync_0.2.0-alpha.1_amd64.AppImage
+./LearnHarness-Sync_0.2.0-alpha.1_amd64.AppImage
+
+# Ubuntu or Debian
+sudo apt install ./LearnHarness-Sync_0.2.0-alpha.1_amd64.deb
+
+# Fedora or another RPM distribution
+sudo dnf install ./LearnHarness-Sync-0.2.0-alpha.1-1.x86_64.rpm
+```
+
+The AppImage has a GLIBC 2.39 symbol floor. If FUSE 2 is unavailable, run it with `--appimage-extract-and-run`. The DEB/RPM entries launch **LearnHarness Sync** from the application menu. Ubuntu 24.04.5 and Fedora 44 userlands were used for earlier package qualification; [release readiness](RELEASE_READINESS.md) records the current build’s checks. Other distributions and graphics drivers can differ.
+
+## Install LearnHarness for managed use
+
+Download the exact [LearnHarness 0.7.0 Linux x86_64 AppImage](https://github.com/amosblomqvist/learnharness/releases/tag/v0.7.0) and place it at `~/Applications/LearnHarness-0.7.0-x86_64.AppImage`. LearnHarness Sync checks its full size and SHA-256 against the [reviewed build catalog](../support/learnharness-builds.json) before opening it. The upstream AppImage is not bundled or sent to peers. A separately reviewed 0.6.1 AppImage is also recognized, but it uses its own managed vault and does not receive 0.7.0 revisions.
+
+Managed profiles require:
+
+- Btrfs storage for the managed data directory and enough free space for generations and backups.
+- Unprivileged user namespaces and existing subordinate UID/GID allocations for the current user, with `newuidmap` and `newgidmap` available.
+- `bubblewrap`, util-linux and `btrfs-progs`.
+- `xauth` plus rootful Xwayland on Wayland, or Xephyr for an X11 session.
+
+Sync reports a specific managed-launch refusal when a prerequisite is missing. It creates a separate, subordinate-UID-owned vault; it does not select or edit your ordinary LearnHarness profile. The managed 0.7.0 application has network access for supported online providers. Set provider credentials again inside the managed window on each computer; settings and secrets are device-local. The managed window must close cleanly before Sync can send or apply data. The legacy 0.6.1 contract remains limited to the reviewed offline test model.
+
+## First use
+
+1. Install the same LearnHarness Sync release on both computers and open both applications.
+2. Choose **Add Device**, compare all eight verification groups, and approve on both screens. [Pairing guide](SECOND_COMPUTER.md)
+3. Open **LearnHarness → Open managed LearnHarness**, configure your provider, and close the window normally to save its generation.
+4. To bring in existing supported data from the same reviewed LearnHarness version, follow the explicit [import guide](ONBOARDING.md). Otherwise start new conversations in the managed window.
+5. Send from one computer and apply on the other. Reopen managed LearnHarness to complete application readback. [Everyday workflow](../README.md#use-on-two-computers)
+
+Closing LearnHarness Sync stops peer communication. No tray service or background daemon is installed.
+
+## Build from source
+
+Install stable Rust, Node.js 22+, npm and the Tauri 2 Linux GTK/WebKit development and packaging prerequisites. From this checkout:
 
 ```sh
 npm ci
 npm run build
+cargo test --locked --workspace --all-features
 scripts/build-linux-candidates
 ```
 
-The command builds only native Rust application code and the frontend. Python, PyInstaller, Syncthing and Iroh are not involved. Ordinary packages do not contain the `managed-acceptance` feature or peer console. The current AppImage is a private physical-test candidate; no public binary has been released. The owner verified bidirectional synthetic synchronization and observed A→B managed 0.7.0 content on two computers; automated A→B verification and B→A remain pending. [Physical result](evidence/physical-070-owner-report-2026-12-01.md).
-
-For AppImage use, install a compatible x86_64 Linux runtime with glibc and desktop graphics support. The managed LearnHarness workflow additionally requires Btrfs, unprivileged user namespaces and subordinate UID/GID mappings, `newuidmap`, `newgidmap`, bubblewrap, util-linux, btrfs-progs, and the display tools described in [SECOND_COMPUTER.md](SECOND_COMPUTER.md). Install a pinned upstream AppImage at `~/Applications/LearnHarness-0.7.0-x86_64.AppImage` or `~/Applications/LearnHarness-0.6.1-x86_64.AppImage`; 0.7.0 takes priority when both are present. Transfer the same checksummed LearnHarness Sync candidate to both computers, pair them, and use only new managed profiles. The ordinary profile and native identity store remain in place. [Existing-user onboarding](ONBOARDING.md) explains why import remains disabled. The [physical acceptance procedure](TWO_DEVICE_ACCEPTANCE.md) targets 0.7.0.
-
-For completely separate test instances, start the binary with `HARNESS_SYNC_TEST_PROFILE=/absolute/new/private/path`. The chosen directory must be new/empty or already have the native synthetic marker. It cannot adopt a nonempty ordinary data directory. Each profile generates its own identity and persistent UDP port. Do not copy one profile between devices: that would duplicate identity.
-
-## Troubleshooting
-
-- **No nearby devices:** open Add Device on both, verify the same LAN, and try a pairing invitation. Wi-Fi client isolation or blocked UDP multicast can prevent discovery. Do not disable your firewall; review a specific application rule if needed. No internet relay is used.
-- **Invitation does not connect:** both apps must be open, the selected numeric address must be reachable, and the app's UDP port must be allowed by your network policy. Multiple VPN/interfaces can advertise an unsuitable first address; use a common LAN. Port/address editing and automatic multi-address fallback are not implemented.
-- **Strings differ:** reject on both. Do not approve a partial match. Try again on a trusted network.
-- **One side paired after an interrupted final acknowledgment:** remove the relationship on both and pair again.
-- **Offline:** keep both applications open. Trusted peers reconnect automatically. A Connected label means an authenticated connection, while last verified exchange reports completed synchronization separately.
-- **Conflict:** both branches are retained. Do not delete object files or select a branch by timestamps. Review History → preserved versions and RECOVERY.md. Automatic merge/production import is unavailable.
-- **Profile busy:** another app instance owns this profile. Use a separate test profile or close the other LearnHarness Sync instance yourself.
-- **Storage error/quota:** no successful import is claimed. Retain the whole profile; check free disk space and diagnostics. Automatic history deletion is intentionally absent.
-- **Linux renderer fails:** this candidate defaults `WEBKIT_DISABLE_DMABUF_RENDERER=1` for its own process, avoiding a reproduced WebKit Wayland protocol error on the development host. An explicit existing value is respected. If your driver still fails, try `GDK_BACKEND=x11` for this app under XWayland; no system configuration change is needed.
-
-Closing the window ends the application and stops sync. There is no system service, tray or background daemon to configure. Historical Python installers under scripts/legacy-reference are not installation instructions for this build.
-
-Earlier migration smoke required external renderer environment settings. The redesigned candidate is tested separately with its built-in per-process default; see UX_TEST_EVIDENCE.md. Other Linux distributions and drivers still require acceptance. See SECOND_COMPUTER.md for portable AppImage instructions.
+The normal packages contain the native Rust engine and React frontend. They do not contain the private acceptance runner, its test console, Python, Syncthing or an upstream LearnHarness executable. The packages are written beneath `target/release/bundle/`. Use `npm run desktop` for development. [Troubleshooting](TROUBLESHOOTING.md)

@@ -30,10 +30,11 @@ export function LearnHarnessWorkspace() {
     <div className="learnharness-page">
       <header className="page-heading">
         <div>
-          <h1>Sync LearnHarness</h1>
+          <h1>LearnHarness on both computers</h1>
           <p>
-            Work in a separate managed profile. Send a verified copy to a paired
-            computer, then review and apply it there.
+            Use your managed LearnHarness workspace here, then send new
+            conversations to your paired computer. Review and apply received
+            changes there.
           </p>
         </div>
       </header>
@@ -49,18 +50,23 @@ export function LearnHarnessWorkspace() {
           {config.compatible ? (
             <>
               <p className="managed-limit">
-                This build supports only the reviewed offline test model.
-                Provider sign-in and other models are not supported.
+                {config.installation.startsWith("LearnHarness 0.7.0 verified")
+                  ? "Sign in to your AI provider inside the managed LearnHarness window on each computer. Provider credentials and device settings stay on that computer; only supported text conversations and knowledge graph records can be sent."
+                  : "LearnHarness 0.6.1 supports only the reviewed offline test-model contract. For online provider conversations, install the reviewed 0.7.0 AppImage. Credentials and device settings are never sent."}
               </p>
-              <ManagedSession />
+              <ManagedSession
+                online={config.installation.startsWith(
+                  "LearnHarness 0.7.0 verified",
+                )}
+              />
             </>
           ) : (
             <section className="managed-unavailable">
               <h2>Install a verified LearnHarness build</h2>
               <p>
                 Place the reviewed LearnHarness 0.7.0 AppImage in
-                ~/Applications, then return here. Your ordinary LearnHarness
-                profile will stay separate.
+                ~/Applications, then return here. This workspace has its own
+                profile and never opens your ordinary LearnHarness profile.
               </p>
             </section>
           )}

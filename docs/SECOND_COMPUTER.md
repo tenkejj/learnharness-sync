@@ -1,41 +1,14 @@
-# Copy LearnHarness Sync to a second Omarchy computer
+# Set up a second computer
 
-Use the **same checksummed candidate** on the PC and laptop. This is a private physical-test package, not a public release. The transfer folder is `build/physical-070/` in the development checkout. Its six files are:
+Install the same checksummed [LearnHarness Sync v0.2.0-alpha.1 package](INSTALL.md) and the exact reviewed LearnHarness 0.7.0 AppImage on both Linux x86_64 computers. Keep each computer’s Sync profile and identity on that computer. Never copy a profile, pairing key or managed vault between machines.
 
-For continuation after the reported Super+W failure, use the separate rebuilt `build/physical-070-fixed/` folder and the [retained-profile commands](TWO_DEVICE_ACCEPTANCE.md#continue-the-retained-foxhound-and-sheikah-profiles). Keep the original folder available because `rebind` verifies it before updating the disposable runner markers. The new bundle's `SHA256SUMS` digest is recorded in its [candidate evidence](evidence/physical-070-fixed-candidate-2026-12-01.md). Neither folder is a public release asset.
+1. Open LearnHarness Sync on both computers on the same reachable IPv4 LAN.
+2. On each, choose **Add Device**. Select the discovered computer on one side. If discovery is blocked, choose **Can’t find your computer?** and exchange an invitation over a trusted channel.
+3. Compare **all eight groups** of the verification string on both screens. Approve on both only if every group matches. A nearby name by itself does not verify a peer.
+4. On each computer, open **LearnHarness → Open managed LearnHarness**. With 0.7.0, configure supported provider credentials locally and close the window normally. The two managed vaults are independent until you send and apply data.
+5. On the first computer, choose the paired device and **Send verified copy**. On the second, review the received revision and explicitly choose **Apply verified revision**. Sync backs up the destination. Reopen and normally close managed LearnHarness to verify readback.
+6. After editing on the second computer, reverse the send and apply direction. Keep both Sync applications open during each transfer.
 
-| File | Purpose |
-|---|---|
-| `LearnHarness-Sync_0.2.0-alpha.1_amd64.AppImage` | Ordinary desktop candidate; no test console |
-| `LearnHarness-Sync_0.2.0-alpha.1_PRIVATE-ACCEPTANCE.AppImage` | Private offline acceptance commands; never publish |
-| `LearnHarness-0.7.0-x86_64.AppImage` | Exact reviewed upstream build for disposable profiles |
-| `physical-managed-acceptance.py` | Creates and checks isolated test HOME/XDG roots |
-| `learnharness-builds.json` | Reviewed 0.6.1/0.7.0 build and schema matrix |
-| `SHA256SUMS` | Hashes of the five files above |
+The **Connected** label confirms an authenticated peer connection. It does not mean a transfer was applied or that both application profiles have the latest conversations. Read the managed status on each computer. A conflicting branch is retained for review rather than silently overwritten. [Known limitations](KNOWN_LIMITATIONS.md) · [Recovery](RECOVERY.md)
 
-Copy the **entire folder** by trusted USB storage or, if SSH is already available, from the PC with:
-
-```sh
-scp -r "$HOME/Projects/harness-sync/build/physical-070" USER@LAPTOP_IP:~/Downloads/learnharness-sync-physical-070
-```
-
-Replace `USER@LAPTOP_IP` with the laptop's actual SSH destination. Do not enable a new system service just for this test. The PC can run from its checkout's `build/physical-070/`; the laptop uses `~/Downloads/learnharness-sync-physical-070/`. On **both** computers:
-
-```sh
-cd /path/to/learnharness-sync-physical-070
-sha256sum -c SHA256SUMS
-chmod +x LearnHarness-Sync_0.2.0-alpha.1_amd64.AppImage
-chmod +x LearnHarness-Sync_0.2.0-alpha.1_PRIVATE-ACCEPTANCE.AppImage
-```
-
-Compare the SHA-256 of `SHA256SUMS` with the value in the owner's handoff before trusting the copied folder. Keep this folder private: the acceptance AppImage is feature-enabled and must never be uploaded to GitHub Releases. It can only create test content inside a fresh disposable HOME through the runner. Do not copy application profiles, pairing keys, native stores or backups between computers.
-
-For the real 0.7.0 A → B → A procedure, follow [TWO_DEVICE_ACCEPTANCE.md](TWO_DEVICE_ACCEPTANCE.md). It invokes both AppImages with separate disposable managed profiles and verifies the exact upstream AppImage against [the reviewed matrix](UPSTREAM_COMPATIBILITY.md). The ordinary personal LearnHarness profile is never selected. To test 0.6.1 separately, obtain its exact reviewed AppImage and choose `--version 0.6.1`; never mix the two versions in one acceptance run.
-
-## Ordinary desktop prerequisites
-
-The x86_64 AppImage needs glibc 2.39 or newer. GTK/WebKit libraries are bundled. If FUSE 2 is unavailable, use `--appimage-extract-and-run`. Managed LearnHarness operation additionally needs Btrfs, unprivileged user namespaces with subordinate UID/GID allocations, `newuidmap`/`newgidmap`, bubblewrap, util-linux, btrfs-progs, and display support (`xauth` plus rootful Xwayland on Wayland, or Xephyr on X11). The **private offline acceptance seed** additionally needs `/usr/bin/node` and `/usr/bin/curl`; these are host test tools, not dependencies of the ordinary desktop. The runner checks Btrfs and keeps its HOME/XDG paths under a new private root. It does not modify the normal LearnHarness installation or system services.
-
-For a quick **synthetic** LAN check only, open the ordinary AppImage on both devices, use **Add Device**, compare all eight pairing-string groups, approve on both sides, then click **Run sync test**. A connection without a verified remote receipt is not success. The owner has already reported this synthetic bidirectional test as passed on the two physical machines; real LearnHarness content still needs the separate acceptance procedure.
-
-If discovery fails, use **Can't find your computer?** in Add Device. If pairing strings differ, reject on both sides. If a transfer fails, keep the disposable roots and record the exact message; never delete a profile to clear a warning. Settings → Advanced → Diagnostics contains technical details. Other distributions, architectures, full-volume exhaustion and cold power loss remain unqualified.
+The owner previously observed real LearnHarness 0.7.0 conversations and a folder on a second physical computer. Physical reverse real-data validation remains outstanding for alpha usage. This guide is an operating procedure, not a claim that the remaining physical checks passed. [Evidence](evidence/physical-070-owner-report-2026-12-01.md)

@@ -149,7 +149,7 @@ function App() {
             <Settings aria-hidden="true" />
             <span>Settings</span>
           </button>
-          <span className="version">Experimental · 0.2.0-alpha.1</span>
+          <span className="version">Public alpha · 0.2.0-alpha.1</span>
         </div>
       </aside>
       <div className="workspace">
@@ -222,8 +222,8 @@ function App() {
                 : "Open LearnHarness to check managed-profile compatibility."}
             </strong>
             <span>
-              Only supported managed-profile data is exchanged. Keep both apps
-              open.
+              Only supported conversations and graph data are exchanged. Keep
+              LearnHarness Sync open on both computers during transfer.
             </span>
           </div>
           <button

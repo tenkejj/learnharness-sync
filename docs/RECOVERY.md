@@ -1,10 +1,12 @@
 # Recovery
 
-Managed LearnHarness export and Apply are supported for the narrow verified 0.6.1/0.7.0 profile contract. The synthetic history procedures below concern invented test profiles. Never use a synthetic restore action on a managed LearnHarness vault.
+Managed LearnHarness import, export and Apply are supported for the narrow reviewed 0.6.1/0.7.0 profile contract. The synthetic history procedures below concern invented test profiles. Never use a synthetic restore action on a managed LearnHarness vault.
 
 ## Managed LearnHarness recovery
 
 If Sync reports **Recovery required**, retain the entire managed vault and all backups. Close the managed LearnHarness window and use **Recover managed session** in Sync. Recovery keeps the interrupted generation separately and resumes the last sealed generation; an unverified Apply may be rolled back. Check the managed status and received revision again before deciding whether to reapply it. A received transfer is only quarantined until explicit Apply, and Apply is not complete until the real pinned LearnHarness reopens, closes cleanly, and readback verifies the result. Do not remove `active`, `current`, `apply.pending.json`, subvolumes, or backup files by hand. [Managed launcher details](MANAGED_LINUX.md) · [Physical acceptance status](evidence/physical-070-owner-report-2026-12-01.md).
+
+If an explicit existing-profile import is interrupted, keep the user-selected read-only source snapshot and original profile. Recover the managed session, inspect its state and do not retry blindly after an uncertain response. Import cannot change the source profile; it may already have staged data in the managed vault. The destination backup and application readback determine whether the import completed. The source must have come from the same supported LearnHarness version as the selected managed AppImage; its persisted chat and graph schemas alone cannot prove that version. [Import guide](ONBOARDING.md)
 
 ## Synthetic test-profile recovery
 

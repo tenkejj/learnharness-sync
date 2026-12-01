@@ -1,15 +1,21 @@
-# LearnHarness Sync 0.2.0-alpha.1 experimental source
+# LearnHarness Sync v0.2.0-alpha.1
 
-LearnHarness Sync is an independent, unofficial companion application for LearnHarness. It is not affiliated with or endorsed by the LearnHarness developers.
+Public Linux x86_64 prerelease of an unofficial, independent LearnHarness companion. Download the AppImage, DEB or RPM with `SHA256SUMS` from the [release page](https://github.com/tenkejj/learnharness-sync/releases/tag/v0.2.0-alpha.1). The upstream LearnHarness AppImage is a separate download and is not included.
 
-This source candidate includes a Linux-only managed launcher for the pinned LearnHarness 0.6.1 and 0.7.0 x86_64 AppImages. Each version has a separate offline profile owned by a subordinate UID. The launcher gives the application a private display, network, PID namespace, HOME and XDG directories, and saves each clean exit as a read-only Btrfs generation. Interrupted sessions require explicit recovery.
+## What is usable
 
-The existing native store remains at its established internal Linux path. Package upgrade tests verify that the device identity, peer trust, immutable objects, manifests, ledger and backups survive the new display name and bundle identifier.
+- Pair two computers on a reachable IPv4 LAN, verify the full eight-group string on both screens, and exchange authenticated, encrypted revisions.
+- Use a separate managed LearnHarness 0.7.0 workspace with persistent text conversations from the supported online AI provider allowlist. The legacy 0.6.1 workspace retains its reviewed offline test-model contract. Credentials and settings remain on each device and never enter the sync wire.
+- Explicitly import supported conversations and graph records from a user-selected read-only Btrfs snapshot of a cleanly closed existing profile into an empty managed vault. The original profile remains untouched. The source must be from the same supported LearnHarness version as the selected managed AppImage; persisted chat and graph schemas cannot prove the source version automatically.
+- Send a verified managed revision, review it in quarantine on the receiver, explicitly Apply with an independent backup, and reopen LearnHarness for application readback. Divergent history is preserved and unsafe merges are refused.
+- Recover a managed session after an interrupted close while retaining the interrupted tree and sealed generations.
 
-The desktop supports authenticated LAN pairing, encrypted transfers of the narrow supported LearnHarness 0.6.1 and 0.7.0 record subsets, quarantine on receipt, explicit consent before managed-profile Apply, independent backups and application readback. The ordinary personal LearnHarness profile is never opened or modified by synchronization. The exact packaged acceptance evidence and limits are recorded in [PRODUCTION_SYNC_ACCEPTANCE.md](PRODUCTION_SYNC_ACCEPTANCE.md) and [0.7.0 qualification](evidence/learnharness-070-compatibility-2026-11-25.md).
+## Installation and boundaries
 
-The packaged acceptance suite used two independent LearnHarness Sync peers and real LearnHarness 0.6.1 instances on disposable managed profiles. It verified A → B → A content and graph readback, concurrent-writer refusal, injected storage-full handling, helper SIGKILL after the durable generation switch, explicit recovery, and successful retry. This remains experimental: local packaged peers do not replace acceptance on two physical computers or actual power-loss testing.
+Linux x86_64 managed use requires Btrfs, subordinate UID/GID mappings, user namespaces, bubblewrap, `newuidmap`/`newgidmap`, util-linux and display helpers. Only exact reviewed LearnHarness AppImages are launched. LearnHarness 0.6.1 and 0.7.0 have separate vaults and peer formats; there is no cross-version Apply or in-place upgrade. Attachments, jobs, plugins, arbitrary files and unknown records are refused. Deletions do not propagate. There is no background daemon, relay, at-rest encryption or automatic conflict winner. [Install](INSTALL.md) · [Compatibility](UPSTREAM_COMPATIBILITY.md) · [Known limitations](KNOWN_LIMITATIONS.md)
 
-Binary publication remains blocked. The owner observed A→B 0.7.0 content in the real application on a second physical computer, but Hyprland Super+W closure entered recovery before automated verification, and B→A remains unverified. Provider authentication, ordinary model conversations and a safe existing-user import are not yet supported. Dependency security disposition, corresponding-source and license-notice review also remain open. No installer is offered as a public release.
+## Validation status
 
-[Managed launcher and integration boundaries](MANAGED_LINUX.md) · [Release gates](RELEASE_READINESS.md) · [Physical acceptance procedure](TWO_DEVICE_ACCEPTANCE.md)
+The owner previously observed real LearnHarness 0.7.0 messages and a folder after A→B Apply between two physical computers. Physical B→A real-data readback and physical compositor interruption validation remain outstanding for alpha use. A prior local packaged A→B→A disposable run and the owner’s bidirectional synthetic LAN result are separate evidence. The release’s essential automated checks are recorded in [release readiness](RELEASE_READINESS.md); a disposable provider-flow check does not claim that personal external-account authentication was exercised.
+
+Do not post personal transcripts, device keys or provider credentials in issue reports. [Troubleshooting](TROUBLESHOOTING.md) · [Security reporting](../SECURITY.md) · [License and notices](../NOTICE)

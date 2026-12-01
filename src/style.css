@@ -512,15 +512,33 @@ main {
 .managed-session > button {
   margin: 20px 12px 0 0;
 }
-.managed-export {
+.managed-export,
+.managed-import {
   border-top: 1px solid var(--border);
   margin-top: 32px;
   padding-top: 24px;
   max-width: 68ch;
 }
-.managed-export > h4 {
-  margin: 0 0 12px;
+.managed-import > summary {
+  font-weight: 650;
   font-size: 1.125rem;
+}
+.managed-import > p {
+  margin: 8px 0 20px;
+}
+.managed-import > label:not(.check-row) {
+  display: block;
+  margin-bottom: 8px;
+}
+.managed-import > input {
+  display: block;
+  margin-bottom: 8px;
+}
+.managed-import > button {
+  margin-top: 8px;
+}
+.managed-export > h3 {
+  margin: 0 0 12px;
 }
 .managed-export > label:not(.check-row) {
   display: block;
@@ -542,6 +560,9 @@ main {
   border-top: 1px solid var(--border);
   padding-top: 16px;
   margin-top: 16px;
+}
+.managed-no-peer {
+  margin-top: 24px;
 }
 .exchange-note {
   display: flex;
