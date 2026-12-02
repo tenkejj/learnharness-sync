@@ -10,6 +10,6 @@ This checklist records source and package evidence for this prerelease. It does 
 - [x] DEB and RPM package-manager upgrades from public alpha passed in disposable Ubuntu/Fedora roots, preserving pairing identity, settings and history. The new tray dependency was resolved by apt/dnf.
 - [x] Repository private-data scan, dependency audits and final frontend/browser checks passed.
 - [x] Public prerelease gate passed on the final source and artifacts. Outstanding stable-release gates remain false.
-- [ ] Git commit/tag, GitHub prerelease and binary/checksum uploads are verified.
+- [x] Commit `ee04d91` and tag `v0.3.0-beta.1` were pushed. The [GitHub prerelease](https://github.com/tenkejj/learnharness-sync/releases/tag/v0.3.0-beta.1) contains the AppImage, DEB, RPM and `SHA256SUMS`; all four GitHub asset digests match the local release files.
 
 **Outstanding beyond this beta:** live ChatGPT sign-in/refresh/logout and provider entitlement; automatic real-data A→B→A on two physical computers; physical compositor interruption. These are final owner checks, not inferred from disposable tests. [Release readiness](RELEASE_READINESS.md) · [Known limitations](KNOWN_LIMITATIONS.md)
