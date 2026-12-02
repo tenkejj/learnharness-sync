@@ -9,9 +9,16 @@ import {
   ShieldCheck,
   SlidersHorizontal,
 } from "lucide-react";
-import { command, loadSettings, type Configuration, type Status } from "./api";
+import {
+  command,
+  loadSettings,
+  when,
+  type Configuration,
+  type Status,
+} from "./api";
 import { ErrorNotice } from "./Controls";
 import { useOperation } from "./useEngine";
+import packageInfo from "../package.json";
 function countLabel(value: number, noun: string) {
   return `${value} ${noun}${value === 1 ? "" : "s"}`;
 }
@@ -197,6 +204,72 @@ export function SettingsContent({
         <p role="status">{message}</p>
       </section>
       <section>
+        <h3>Automatic synchronization</h3>
+        <p className="secondary-copy">
+          After you close LearnHarness, Sync saves supported changes and shares
+          them with your trusted devices. Incoming changes are applied when the
+          managed workspace is closed.
+        </p>
+        <label className="check-row">
+          <input
+            type="checkbox"
+            checked={data.automatic_sync?.enabled ?? false}
+            disabled={busy || !data.automatic_sync}
+            onChange={(event) =>
+              void run(async () => {
+                await command("set_automatic_sync", {
+                  enabled: event.target.checked,
+                });
+                await changed();
+              })
+            }
+          />
+          <span>
+            <strong>Sync automatically</strong>
+            <small>
+              {data.automatic_sync?.paused
+                ? "Paused while LearnHarness is open or a change needs review."
+                : data.automatic_sync?.enabled
+                  ? "Active in the background when this computer is running."
+                  : "Off. You can still send and apply changes yourself."}
+            </small>
+          </span>
+        </label>
+        {data.automatic_sync && (
+          <label className="check-row">
+            <input
+              type="checkbox"
+              checked={data.automatic_sync.autostart ?? false}
+              disabled={busy}
+              onChange={(event) =>
+                void run(async () => {
+                  await command("set_autostart", {
+                    enabled: event.target.checked,
+                  });
+                  await changed();
+                })
+              }
+            />
+            <span>
+              <strong>Start Sync when I sign in</strong>
+              <small>Keep it available in the system tray.</small>
+            </span>
+          </label>
+        )}
+        {data.automatic_sync?.last_activity && (
+          <p className="secondary-copy">
+            Last sync activity · {when(data.automatic_sync.last_activity)}
+          </p>
+        )}
+        {!!data.automatic_sync?.pending_count && (
+          <p className="secondary-copy">
+            {countLabel(data.automatic_sync.pending_count, "received change")}{" "}
+            waiting for a closed LearnHarness workspace.
+          </p>
+        )}
+        <ErrorNotice error={data.automatic_sync?.error ?? ""} />
+      </section>
+      <section>
         <h3>Appearance & accessibility</h3>
         <label className="check-row">
           <input
@@ -297,7 +370,7 @@ export function SettingsContent({
           About LearnHarness Sync
         </h3>
         <p>
-          Version 0.2.0-alpha.1 · Linux experimental candidate
+          Version {packageInfo.version} · Linux
           <br />
           LearnHarness Sync is an independent, unofficial companion application
           for LearnHarness. It is not affiliated with or endorsed by the

@@ -31,6 +31,9 @@ export type EngineCommand =
   | "managed_export"
   | "managed_apply"
   | "managed_import"
+  | "set_automatic_sync"
+  | "set_autostart"
+  | "set_peer_endpoint"
   | "inspect_revision"
   | "inspect_learnharness_backup"
   | "run_sync_test"
@@ -128,8 +131,20 @@ export type Peer = {
   last_sync: number | null;
   error: string | null;
   receipt: Receipt | null;
+  address?: string | null;
 };
 export type Status = {
+  automatic_sync?: {
+    enabled: boolean;
+    paused: boolean;
+    last_activity: number | null;
+    error: string | null;
+    autostart?: boolean;
+    pending_count?: number;
+    last_local_revision?: string | null;
+    last_applied_revision?: string | null;
+    delivered_to?: string[];
+  };
   sync_test: SyncTest | null;
   mode: "monitor" | "synthetic";
   state: string;
@@ -179,6 +194,25 @@ export function isStatus(v: unknown): v is Status {
   if (!object(v) || !object(v.transport)) return false;
   const t = v.transport;
   return (
+    (v.automatic_sync === undefined ||
+      (object(v.automatic_sync) &&
+        boolean(v.automatic_sync.enabled) &&
+        boolean(v.automatic_sync.paused) &&
+        (v.automatic_sync.last_activity === null ||
+          number(v.automatic_sync.last_activity)) &&
+        (v.automatic_sync.error === null || string(v.automatic_sync.error)) &&
+        (v.automatic_sync.autostart === undefined ||
+          boolean(v.automatic_sync.autostart)) &&
+        (v.automatic_sync.pending_count === undefined ||
+          number(v.automatic_sync.pending_count)) &&
+        (v.automatic_sync.last_local_revision === undefined ||
+          v.automatic_sync.last_local_revision === null ||
+          string(v.automatic_sync.last_local_revision)) &&
+        (v.automatic_sync.last_applied_revision === undefined ||
+          v.automatic_sync.last_applied_revision === null ||
+          string(v.automatic_sync.last_applied_revision)) &&
+        (v.automatic_sync.delivered_to === undefined ||
+          array(v.automatic_sync.delivered_to, string)))) &&
     (v.mode === "monitor" || v.mode === "synthetic") &&
     ["state", "device", "data_path", "integration"].every((k) =>
       string(v[k]),
@@ -211,6 +245,7 @@ export function isStatus(v: unknown): v is Status {
         boolean(x.connected) &&
         (x.last_sync === null || number(x.last_sync)) &&
         (x.error === null || string(x.error)) &&
+        (x.address === undefined || x.address === null || string(x.address)) &&
         (x.receipt === null || isReceipt(x.receipt)),
     ) &&
     array(

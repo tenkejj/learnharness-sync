@@ -1,5 +1,5 @@
 {
-  "appimage_sha256": "fe6e2ab2bfeda5b3e7deb0c8ffb3fc4a325f10bdbaa56f16d9e400fd00c00abd",
+  "appimage_sha256": "a10098211fea6fa85527ff3f35e8702babb1ef7c17946636c37543db3dbb98c7",
   "elf_files": [
     {
       "path": "AppRun.wrapped",
@@ -9,8 +9,8 @@
     },
     {
       "path": "usr/bin/learnharness-sync",
-      "sha256": "cbe205e410a28803e82cb6ec3d5c613eca0af8975aae9de7d4650c064a56c7db",
-      "build_id": "e018c3095f3e92b1e1ce6431081d14309c9669e0",
+      "sha256": "5f126097f94a80875d26e224f7fcbf52e70629962aebe564b611fcc8aa5e640a",
+      "build_id": "5a1effd35cd5ae32ce57710bc6191ce919be300f",
       "host_matches": []
     },
     {
@@ -758,6 +758,22 @@
       ]
     },
     {
+      "path": "usr/lib/libayatana-appindicator3.so.1",
+      "sha256": "619b9551f73b325b99249362a517bc47bb92cb5f6cae21d570b8c45e1dea68f7",
+      "build_id": "9134c8db7c8f7b897ad9958e492aef96ee3e0eea",
+      "host_matches": [
+        {
+          "file": "/usr/lib/libayatana-appindicator3.so.1",
+          "package": "libayatana-appindicator",
+          "version": "0.6.1-1",
+          "licenses": [
+            "GPL-3.0-only"
+          ],
+          "match": "elf_build_id"
+        }
+      ]
+    },
+    {
       "path": "usr/lib/libblkid.so.1",
       "sha256": "4a6d7fba07550fce053808be7742c5114ae1804d031ed1cc88d7e176119d2dcd",
       "build_id": "0ccf23132afa07950c86c156ed293138bbac78c1",
@@ -1032,6 +1048,38 @@
           "version": "1.16.2-2",
           "licenses": [
             "AFL-2.1 OR GPL-2.0-or-later"
+          ],
+          "match": "elf_build_id"
+        }
+      ]
+    },
+    {
+      "path": "usr/lib/libdbusmenu-glib.so.4",
+      "sha256": "26b4b2fb2ad37f15943042f96c4c825f2fc085aeb8e89251f1aa5c210a118a6d",
+      "build_id": "07c8a77d2c44d81df1b291307d1627e2e4258934",
+      "host_matches": [
+        {
+          "file": "/usr/lib/libdbusmenu-glib.so.4",
+          "package": "libdbusmenu-glib",
+          "version": "18.10.20180917-2",
+          "licenses": [
+            "LGPL-2.1-only OR LGPL-3.0-only"
+          ],
+          "match": "elf_build_id"
+        }
+      ]
+    },
+    {
+      "path": "usr/lib/libdbusmenu-gtk3.so.4",
+      "sha256": "99f1f214236129270d14c5080170cafc132fd37b9330ed8dbea3896f4224e5b3",
+      "build_id": "f3a75d8e46da472bea85bbb6b2059aac76b11d68",
+      "host_matches": [
+        {
+          "file": "/usr/lib/libdbusmenu-gtk3.so.4",
+          "package": "libdbusmenu-gtk3",
+          "version": "18.10.20180917-2",
+          "licenses": [
+            "LGPL-2.1-only OR LGPL-3.0-only"
           ],
           "match": "elf_build_id"
         }

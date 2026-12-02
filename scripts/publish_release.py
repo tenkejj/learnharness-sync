@@ -7,7 +7,7 @@ import subprocess
 import sys
 from check_release import VERSION
 
-AUTHORIZATION = 'I AUTHORIZE LEARNHARNESS SYNC v0.2.0-alpha.1 PUBLIC RELEASE'
+AUTHORIZATION = f'I AUTHORIZE LEARNHARNESS SYNC v{VERSION} PUBLIC RELEASE'
 EXTENSIONS = {'.appimage': 'linux', '.deb': 'linux', '.rpm': 'linux', '.exe': 'windows', '.dmg': 'macos'}
 LINUX_ASSETS = {
     f'LearnHarness-Sync_{VERSION}_amd64.AppImage',

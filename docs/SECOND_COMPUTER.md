@@ -1,14 +1,14 @@
 # Set up a second computer
 
-Install the same checksummed [LearnHarness Sync v0.2.0-alpha.1 package](INSTALL.md) and the exact reviewed LearnHarness 0.7.0 AppImage on both Linux x86_64 computers. Keep each computer’s Sync profile and identity on that computer. Never copy a profile, pairing key or managed vault between machines.
+Install the same checksummed [LearnHarness Sync v0.3.0-beta.1 package](INSTALL.md) and the exact reviewed LearnHarness 0.7.0 AppImage on both Linux x86_64 computers. Keep each computer’s Sync profile and identity on that computer. Never copy a profile, pairing key or managed vault between machines.
 
-1. Open LearnHarness Sync on both computers on the same reachable IPv4 LAN.
+1. Open LearnHarness Sync on both computers on a reachable IPv4 LAN for pairing.
 2. On each, choose **Add Device**. Select the discovered computer on one side. If discovery is blocked, choose **Can’t find your computer?** and exchange an invitation over a trusted channel.
 3. Compare **all eight groups** of the verification string on both screens. Approve on both only if every group matches. A nearby name by itself does not verify a peer.
-4. On each computer, open **LearnHarness → Open managed LearnHarness**. With 0.7.0, configure supported provider credentials locally and close the window normally. The two managed vaults are independent until you send and apply data.
-5. On the first computer, choose the paired device and **Send verified copy**. On the second, review the received revision and explicitly choose **Apply verified revision**. Sync backs up the destination. Reopen and normally close managed LearnHarness to verify readback.
-6. After editing on the second computer, reverse the send and apply direction. Keep both Sync applications open during each transfer.
+4. If you also use Tailscale or another trusted routable network, open **Devices → Manage device**, enter the peer's reachable `IPv4:port` in **Direct address**, and save it. The saved address is a route; the pinned certificate remains the peer identity.
+5. On each computer, open **LearnHarness → Open managed LearnHarness**. With 0.7.0, sign in to a permitted provider locally and close the window normally. In **Settings**, enable **Sync automatically** on both computers. You may also enable login autostart.
+6. Study on the first computer and close managed LearnHarness cleanly. Sync captures and sends supported changes. On the second computer, incoming revisions wait while LearnHarness is open; once closed, a compatible revision is applied with a backup. Open LearnHarness there to continue, and close it cleanly for readback. Repeat in the other direction after editing there.
 
-The **Connected** label confirms an authenticated peer connection. It does not mean a transfer was applied or that both application profiles have the latest conversations. Read the managed status on each computer. A conflicting branch is retained for review rather than silently overwritten. [Known limitations](KNOWN_LIMITATIONS.md) · [Recovery](RECOVERY.md)
+The **Connected** label confirms an authenticated peer connection. A transfer receipt confirms verified delivery, not remote application readback. Read the managed status on each computer. A conflicting revision stays staged and the local version is preserved; use the manual controls only after reviewing the error and backup. [Known limitations](KNOWN_LIMITATIONS.md) · [Recovery](RECOVERY.md)
 
-The owner previously observed real LearnHarness 0.7.0 conversations and a folder on a second physical computer. Physical reverse real-data validation remains outstanding for alpha usage. This guide is an operating procedure, not a claim that the remaining physical checks passed. [Evidence](evidence/physical-070-owner-report-2026-12-01.md)
+The owner previously observed real LearnHarness 0.7.0 conversations and a folder on a second physical computer using the manual alpha flow. The new automatic path, real ChatGPT sign-in and physical reverse real-data path still need owner validation. This guide does not claim those checks passed. [Earlier evidence](evidence/physical-070-owner-report-2026-12-01.md)

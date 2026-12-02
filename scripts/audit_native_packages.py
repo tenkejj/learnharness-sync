@@ -9,7 +9,8 @@ import tempfile
 
 root = Path(__file__).resolve().parent.parent
 bundle = root / 'target/release/bundle'
-artifacts = [bundle/'appimage/LearnHarness-Sync_0.2.0-alpha.1_amd64.AppImage', bundle/'deb/LearnHarness-Sync_0.2.0-alpha.1_amd64.deb', bundle/'rpm/LearnHarness-Sync-0.2.0-alpha.1-1.x86_64.rpm']
+version = json.loads((root / 'package.json').read_text())['version']
+artifacts = [bundle/f'appimage/LearnHarness-Sync_{version}_amd64.AppImage', bundle/f'deb/LearnHarness-Sync_{version}_amd64.deb', bundle/f'rpm/LearnHarness-Sync-{version}-1.x86_64.rpm']
 forbidden = {'identity.json','devices.json','ledger.json','sandbox.json','engine_profile.json','auth.json','harness-sync-engine','harness-sync-engine.exe'}
 patterns = [re.compile(rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----\r?\n[A-Za-z0-9+/=\r\n]{48,}-----END'), re.compile(rb'gh[pousr]_[A-Za-z0-9]{30,}'), re.compile(rb'github_pat_[A-Za-z0-9_]{40,}'), re.compile(rb'AKIA[0-9A-Z]{16}')]
 # Manually inspected: this exact bundled public Unicode-name table contains the

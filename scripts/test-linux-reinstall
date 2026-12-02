@@ -31,8 +31,8 @@ try {
   await b.stop();
 } finally { close(); }
 JS
-timeout 150 unshare --user --map-auto --map-root-user --mount bwrap --die-with-parent \
-  --unshare-pid --unshare-net --unshare-ipc --clearenv --overlay-src "$distro" --tmp-overlay / \
+timeout 180 unshare --user --map-auto --map-root-user --mount bwrap --die-with-parent \
+  --unshare-pid --unshare-ipc --clearenv --overlay-src "$distro" --tmp-overlay / \
   --tmpfs /tmp --tmpfs /run --dev /dev --proc /proc --ro-bind "$(command -v xprop)" /test-xprop \
   --ro-bind "$previous" "/previous.$family" --ro-bind "$current" "/current.$family" \
   --ro-bind "$root/Seed" /seed --bind "$root/out" /out --ro-bind "$repo/tests/package-reinstall" /check \

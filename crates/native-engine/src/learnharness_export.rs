@@ -19,15 +19,25 @@ pub struct FileRecord {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
+pub struct DeletionRecord {
+    pub path: String,
+    /// Hash of the last verified content. Apply may remove only these bytes.
+    pub previous_hash: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ExportManifest {
     pub version: u32,
     pub format: String,
     pub revision: String,
-    /// The managed-profile adapter currently has no durable parent ledger.
-    /// Empty ancestry is explicit; it must not be inferred from unrelated
-    /// synthetic revisions.
+    /// Version 1 has no ancestry. Version 2 names the canonical content
+    /// revision of the previous complete, verified capture. The receiver
+    /// checks that exact parent before honoring any deletion.
     pub parents: Vec<String>,
     pub files: Vec<FileRecord>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub deletions: Vec<DeletionRecord>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -242,12 +252,65 @@ impl ExportManifest {
             revision,
             parents: Vec::new(),
             files,
+            deletions: Vec::new(),
         })
+    }
+
+    /// A clean, complete capture may identify deliberate removals relative to
+    /// the device's last verified capture. Never infer them from an unverified
+    /// or unavailable baseline.
+    pub fn from_capture_with_parent(
+        payload: &Payload,
+        previous: &Self,
+        previous_payload: &Payload,
+    ) -> Result<Self> {
+        verify(previous, previous_payload)?;
+        validate_payload_for_format(&previous.format, payload)?;
+        ensure!(
+            !payload.is_empty(),
+            "Empty managed profile cannot be exported"
+        );
+        let mut deletions = previous.deletions.clone();
+        deletions.retain(|d| !payload.contains_key(&d.path));
+        for (path, bytes) in previous_payload {
+            if !payload.contains_key(path) && !deletions.iter().any(|d| d.path == *path) {
+                deletions.push(DeletionRecord {
+                    path: path.clone(),
+                    previous_hash: sha256(bytes),
+                });
+            }
+        }
+        deletions.sort_by(|a, b| a.path.cmp(&b.path));
+        if payload == previous_payload && deletions == previous.deletions {
+            return Ok(previous.clone());
+        }
+        let mut manifest = Self::from_payload_for_format(payload, &previous.format)?;
+        manifest.version = 2;
+        manifest.parents =
+            vec![Self::from_payload_for_format(previous_payload, &previous.format)?.revision];
+        manifest.deletions = deletions;
+        manifest.revision = manifest.v2_revision(payload)?;
+        manifest.validate()?;
+        Ok(manifest)
+    }
+
+    fn v2_revision(&self, payload: &Payload) -> Result<String> {
+        let objects: Vec<_> = payload
+            .iter()
+            .map(|(path, bytes)| (path, sha256(bytes)))
+            .collect();
+        Ok(sha256(&serde_json::to_vec(&(
+            "learnharness-export-v2",
+            &self.format,
+            &self.parents,
+            &objects,
+            &self.deletions,
+        ))?))
     }
 
     pub fn validate(&self) -> Result<()> {
         ensure!(
-            self.version == 1,
+            self.version == 1 || self.version == 2,
             "Unsupported LearnHarness export manifest version"
         );
         ensure!(
@@ -255,8 +318,12 @@ impl ExportManifest {
             "Unsupported LearnHarness schema"
         );
         ensure!(
-            self.parents.is_empty(),
-            "Unsupported managed profile ancestry"
+            (self.version == 1 && self.parents.is_empty() && self.deletions.is_empty())
+                || (self.version == 2
+                    && self.parents.len() == 1
+                    && valid_hash(&self.parents[0])
+                    && self.parents[0] != self.revision),
+            "Invalid managed profile ancestry or deletion records"
         );
         ensure!(
             !self.files.is_empty() && self.files.len() <= MAX_FILES,
@@ -290,6 +357,26 @@ impl ExportManifest {
                 total <= MAX_TOTAL as u64,
                 "LearnHarness export exceeds total size limit"
             );
+        }
+        ensure!(
+            self.files.len().saturating_add(self.deletions.len()) <= MAX_FILES,
+            "Too many managed records or deletions"
+        );
+        let mut prior_deletion: Option<&str> = None;
+        for deletion in &self.deletions {
+            ensure!(
+                supported_path(&self.format, &deletion.path) && valid_hash(&deletion.previous_hash),
+                "Invalid managed deletion record"
+            );
+            ensure!(
+                prior_deletion.is_none_or(|p| p < deletion.path.as_str())
+                    && self
+                        .files
+                        .binary_search_by(|f| f.path.cmp(&deletion.path))
+                        .is_err(),
+                "Duplicate or live managed deletion path"
+            );
+            prior_deletion = Some(&deletion.path);
         }
         Ok(())
     }
@@ -344,9 +431,13 @@ pub fn verify(manifest: &ExportManifest, payload: &Payload) -> Result<()> {
             "Export record integrity failure"
         );
     }
-    ensure!(
+    let calculated = if manifest.version == 1 {
         ExportManifest::from_payload_for_format(payload, &manifest.format)?.revision
-            == manifest.revision,
+    } else {
+        manifest.v2_revision(payload)?
+    };
+    ensure!(
+        calculated == manifest.revision,
         "LearnHarness revision digest mismatch"
     );
     Ok(())

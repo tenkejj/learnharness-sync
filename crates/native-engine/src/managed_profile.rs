@@ -265,21 +265,62 @@ pub fn merge_records_for_format(
             continue;
         }
         let bytes = if path.starts_with("chats/") {
-            merge_chat(old, new)?
+            merge_chat(old, new)
+        } else if path == "graph/source-organization.json" {
+            merge_source_organization(old, new)
         } else if path == "graph/positions.json" {
-            merge_positions(old, new)?
+            merge_positions(old, new)
         } else if matches!(
             path.as_str(),
             "graph/nodes.jsonl" | "graph/chains.jsonl" | "graph/coverage.jsonl"
         ) {
-            merge_graph_lines(path, old, new)?
+            merge_graph_lines(path, old, new)
         } else {
-            anyhow::bail!("Concurrent edit to {path}; both histories were preserved");
-        };
+            Err(anyhow::anyhow!("Concurrent edit to this record"))
+        }
+        .map_err(|error| {
+            anyhow::anyhow!(
+                "Cannot merge {path}: {error}. Incoming revision remains staged; local data was not changed"
+            )
+        })?;
         merged.insert(path.clone(), bytes);
     }
     crate::learnharness_export::validate_payload_for_format(format, &merged)?;
     Ok(merged)
+}
+
+/// Apply only explicit, content-addressed deletion records. An omitted file
+/// without a deletion record is still an independent local history branch.
+pub fn merge_records_for_manifest(
+    current: &Payload,
+    incoming: &Payload,
+    manifest: &crate::learnharness_export::ExportManifest,
+) -> Result<Payload> {
+    crate::learnharness_export::verify(manifest, incoming)?;
+    let mut retained = current.clone();
+    if let Some(deletion) = manifest.deletions.first() {
+        let parent = crate::learnharness_export::ExportManifest::from_payload_for_format(
+            current,
+            &manifest.format,
+        )?
+        .revision;
+        ensure!(
+            manifest.parents.first() == Some(&parent),
+            "Cannot delete {}; the local profile differs from the verified parent, so the incoming revision remains staged",
+            deletion.path
+        );
+    }
+    for deletion in &manifest.deletions {
+        if let Some(bytes) = retained.get(&deletion.path) {
+            ensure!(
+                harness_sync_core::sha256(bytes) == deletion.previous_hash,
+                "Cannot delete {}; it changed locally, so the incoming revision remains staged",
+                deletion.path
+            );
+            retained.remove(&deletion.path);
+        }
+    }
+    merge_records_for_format(&retained, incoming, &manifest.format)
 }
 
 fn merge_chat(old: &[u8], new: &[u8]) -> Result<Vec<u8>> {
@@ -406,6 +447,58 @@ fn stable_row_id(field: &str, key: &str, row: &serde_json::Value) -> Result<Stri
         .context("Conversation record has no stable identity")
 }
 
+fn merge_source_organization(old: &[u8], new: &[u8]) -> Result<Vec<u8>> {
+    use std::collections::BTreeMap;
+
+    let mut left: serde_json::Value = serde_json::from_slice(old)?;
+    let right: serde_json::Value = serde_json::from_slice(new)?;
+    ensure!(
+        left.get("version") == right.get("version"),
+        "Conflicting source organization versions; both histories were preserved"
+    );
+    let mut folders = BTreeMap::<String, serde_json::Value>::new();
+    for organization in [&left, &right] {
+        let rows = organization
+            .get("folders")
+            .and_then(serde_json::Value::as_array)
+            .context("Invalid source folder inventory")?;
+        for row in rows {
+            let id = row
+                .get("id")
+                .and_then(serde_json::Value::as_str)
+                .context("Source folder has no identity")?;
+            if let Some(previous) = folders.get(id) {
+                ensure!(
+                    previous == row,
+                    "Conflicting edit to a source folder; both histories were preserved"
+                );
+            } else {
+                folders.insert(id.to_owned(), row.clone());
+            }
+        }
+    }
+    let mut placements = BTreeMap::<String, serde_json::Value>::new();
+    for organization in [&left, &right] {
+        let rows = organization
+            .get("placements")
+            .and_then(serde_json::Value::as_object)
+            .context("Invalid source placements")?;
+        for (chat, placement) in rows {
+            if let Some(previous) = placements.get(chat) {
+                ensure!(
+                    previous == placement,
+                    "Conflicting source placement; both histories were preserved"
+                );
+            } else {
+                placements.insert(chat.clone(), placement.clone());
+            }
+        }
+    }
+    left["folders"] = serde_json::Value::Array(folders.into_values().collect());
+    left["placements"] = serde_json::to_value(placements)?;
+    Ok(serde_json::to_vec(&left)?)
+}
+
 fn merge_graph_lines(path: &str, old: &[u8], new: &[u8]) -> Result<Vec<u8>> {
     use std::collections::BTreeMap;
     let decode = |bytes: &[u8]| -> Result<BTreeMap<String, serde_json::Value>> {
@@ -426,7 +519,10 @@ fn merge_graph_lines(path: &str, old: &[u8], new: &[u8]) -> Result<Vec<u8>> {
                     .context("Graph identity missing")?
                     .to_owned()
             };
-            rows.insert(id, row);
+            ensure!(
+                rows.insert(id, row).is_none(),
+                "Duplicate graph record identity; both histories were preserved"
+            );
         }
         Ok(rows)
     };
@@ -624,7 +720,7 @@ pub fn apply_incoming(
     let merged = if local_records.is_empty() {
         incoming.clone()
     } else {
-        merge_records_for_format(&local_records, incoming, &manifest.format)?
+        merge_records_for_manifest(&local_records, incoming, manifest)?
     };
     let merged_revision = crate::learnharness_export::ExportManifest::from_payload_for_format(
         &merged,
@@ -632,7 +728,7 @@ pub fn apply_incoming(
     )?
     .revision;
     ensure!(
-        local_records != *incoming,
+        local_records != merged,
         "This LearnHarness revision is already present in the managed profile"
     );
     let next_tree = Tree::from_records_for_format(merged.clone(), settings, &manifest.format)?;

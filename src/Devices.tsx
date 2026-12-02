@@ -21,6 +21,8 @@ function ManageDevice({
   changed: () => Promise<void>;
 }) {
   const [name, setName] = useState(() => peerName(peer));
+  const [endpoint, setEndpoint] = useState(peer.address ?? "");
+  const [endpointSaved, setEndpointSaved] = useState(false);
   const [removing, setRemoving] = useState(false);
   const { busy, error, run } = useOperation();
   return (
@@ -90,6 +92,45 @@ function ManageDevice({
               Save name
             </button>
           </form>
+          <form
+            className="peer-endpoint"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void run(async () => {
+                await command("set_peer_endpoint", {
+                  device: peer.id,
+                  address: endpoint.trim(),
+                });
+                setEndpointSaved(true);
+                await changed();
+              });
+            }}
+          >
+            <label>
+              Direct address (optional)
+              <input
+                value={endpoint}
+                onChange={(e) => {
+                  setEndpoint(e.target.value);
+                  setEndpointSaved(false);
+                }}
+                placeholder="100.101.102.103:port"
+                spellCheck={false}
+                autoComplete="off"
+                maxLength={128}
+                disabled={busy}
+              />
+            </label>
+            <p>
+              Use the other computer’s reachable Tailscale or trusted network
+              address. Pairing still verifies its device identity. Leave empty
+              to use nearby discovery only.
+            </p>
+            <button type="submit" className="secondary" disabled={busy}>
+              Save address
+            </button>
+            {endpointSaved && <p role="status">Address saved.</p>}
+          </form>
           <div className="management-remove">
             <button className="text-button" onClick={() => setRemoving(true)}>
               <Trash2 aria-hidden="true" />
@@ -129,7 +170,7 @@ export function Devices({
           </div>
           <div className="device-description">
             <h2>{localName(data.device)}</h2>
-            <p>This device · available while LearnHarness Sync is open</p>
+            <p>This device · available while Sync is running</p>
           </div>
           <button
             className="icon-button"
@@ -186,8 +227,8 @@ export function Devices({
       )}
       <p className="quiet-line">
         <ShieldCheck size={22} aria-hidden="true" />
-        Only paired computers can exchange test data. Closing the app stops the
-        connection.
+        Only paired computers can exchange data. Direct addresses work over
+        Tailscale or another trusted reachable network.
       </p>
       {manage && (
         <ManageDevice

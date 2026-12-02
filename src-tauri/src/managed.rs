@@ -648,6 +648,8 @@ pub fn run(operation: &str) -> Result<String, String> {
         "WAYLAND_DISPLAY",
         "XDG_RUNTIME_DIR",
         "XAUTHORITY",
+        "DBUS_SESSION_BUS_ADDRESS",
+        "XDG_CURRENT_DESKTOP",
         "LEARNHARNESS_SYNC_MANAGED_QA_LOG",
     ] {
         if let Some(value) = std::env::var_os(key) {

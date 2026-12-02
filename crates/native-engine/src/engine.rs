@@ -50,6 +50,8 @@ struct Settings {
     #[serde(default)]
     listen_port: u16,
     peers: BTreeMap<String, Peer>,
+    #[serde(default)]
+    automatic_sync: bool,
 }
 struct Runtime {
     settings: Settings,
@@ -58,7 +60,11 @@ struct Runtime {
     connections: BTreeMap<String, quinn::Connection>,
     live_receipts: BTreeMap<String, network::Receipt>,
     connecting: BTreeSet<String>,
+    retry_after: BTreeMap<String, u64>,
+    retry_failures: BTreeMap<String, u8>,
     errors: BTreeMap<String, String>,
+    auto_error: Option<String>,
+    auto_last_activity: Option<u64>,
     pairing_until: u64,
     pairing_generation: u64,
     discovery: String,
@@ -121,6 +127,7 @@ impl Engine {
                 name,
                 listen_port: 0,
                 peers: BTreeMap::new(),
+                automatic_sync: false,
             };
             atomic(&config_path, &serde_json::to_vec(&s)?)?;
             s
@@ -146,7 +153,11 @@ impl Engine {
                 connections: BTreeMap::new(),
                 live_receipts: BTreeMap::new(),
                 connecting: BTreeSet::new(),
+                retry_after: BTreeMap::new(),
+                retry_failures: BTreeMap::new(),
                 errors: BTreeMap::new(),
+                auto_error: None,
+                auto_last_activity: None,
                 pairing_until: 0,
                 pairing_generation: 0,
                 discovery: "Disabled for isolated test".into(),
@@ -219,6 +230,16 @@ impl Engine {
     }
     pub fn name(&self) -> String {
         self.runtime.lock().unwrap().settings.name.clone()
+    }
+    pub fn automatic_sync(&self) -> bool {
+        self.runtime.lock().unwrap().settings.automatic_sync
+    }
+    pub fn automatic_activity(&self, error: Option<String>, changed: bool) {
+        let mut r = self.runtime.lock().unwrap();
+        r.auto_error = error;
+        if changed {
+            r.auto_last_activity = Some(now());
+        }
     }
     pub fn local_addr(&self) -> Result<SocketAddr> {
         Ok(self.endpoint.local_addr()?)
@@ -317,6 +338,7 @@ impl Engine {
             name: r.settings.name.clone(),
             listen_port: r.settings.listen_port,
             peers,
+            automatic_sync: r.settings.automatic_sync,
         };
         let store = self.store.lock().unwrap();
         atomic(
@@ -346,6 +368,8 @@ impl Engine {
             old.close(0u32.into(), b"Superseded connection");
         }
         r.errors.remove(id);
+        r.retry_failures.remove(id);
+        r.retry_after.remove(id);
     }
     pub fn disconnected(&self, id: &str) {
         let mut r = self.runtime.lock().unwrap();
@@ -449,12 +473,12 @@ impl Engine {
             .peers
             .values()
             .filter(|p| {
-                self.identity.id < p.id
-                    && !r
-                        .connections
-                        .get(&p.id)
-                        .is_some_and(|c| c.close_reason().is_none())
+                !r.connections
+                    .get(&p.id)
+                    .is_some_and(|c| c.close_reason().is_none())
+                    && (!p.address.is_empty() || r.discovered.contains_key(&p.id))
                     && !r.connecting.contains(&p.id)
+                    && r.retry_after.get(&p.id).is_none_or(|until| *until <= now())
             })
             .cloned()
             .collect();
@@ -474,6 +498,11 @@ impl Engine {
         r.connecting.remove(id);
         if let Some(message) = error {
             r.errors.insert(id.into(), message);
+            let failures = r.retry_failures.entry(id.into()).or_insert(0);
+            *failures = failures.saturating_add(1);
+            let delay = 5u64.saturating_mul(1u64 << (*failures).min(6));
+            r.retry_after
+                .insert(id.into(), now().saturating_add(delay.min(300)));
         }
     }
     pub fn shutdown(&self) {
@@ -488,7 +517,11 @@ impl Engine {
         let mut addresses: Vec<String> = if_addrs::get_if_addrs()?
             .into_iter()
             .filter_map(|i| match i.ip() {
-                std::net::IpAddr::V4(ip) if ip.is_private() && !ip.is_loopback() => {
+                std::net::IpAddr::V4(ip)
+                    if (ip.is_private()
+                        || (ip.octets()[0] == 100 && (64..=127).contains(&ip.octets()[1])))
+                        && !ip.is_loopback() =>
+                {
                     Some(SocketAddr::new(ip.into(), port).to_string())
                 }
                 _ => None,
@@ -515,7 +548,7 @@ impl Engine {
             })
             .await?;
         let r = self.runtime.lock().unwrap();
-        let peers:Vec<_>=r.settings.peers.values().map(|p|json!({"id":p.id,"name":p.name,"connected":r.connections.get(&p.id).is_some_and(|c|c.close_reason().is_none()),"last_sync":exchanges.get(&p.id).map(|x| x.time),"receipt":if r.connections.get(&p.id).is_some_and(|c|c.close_reason().is_none()) { r.live_receipts.get(&p.id) } else { exchanges.get(&p.id).map(|x| &x.receipt) },"error":r.errors.get(&p.id)})).collect();
+        let peers:Vec<_>=r.settings.peers.values().map(|p|json!({"id":p.id,"name":p.name,"address":p.address,"connected":r.connections.get(&p.id).is_some_and(|c|c.close_reason().is_none()),"last_sync":exchanges.get(&p.id).map(|x| x.time),"receipt":if r.connections.get(&p.id).is_some_and(|c|c.close_reason().is_none()) { r.live_receipts.get(&p.id) } else { exchanges.get(&p.id).map(|x| &x.receipt) },"error":r.errors.get(&p.id)})).collect();
         let mut snaps = Vec::new();
         let mut backups = Vec::new();
         for (id, m) in snapshots {
@@ -534,7 +567,7 @@ impl Engine {
             .map(|d| json!({"id":d.peer.id,"name":d.peer.name,"address":d.peer.address}))
             .collect();
         Ok(
-            json!({"mode":if ledger.initialized {"synthetic"}else{"monitor"},"state":if !ledger.conflicts.is_empty(){"Conflict preserved"}else if ledger.head.is_some(){"Verified isolated history"}else{"Ready to add a device"},"device":r.settings.name,"data_path":path,"detected":self.installation.is_ok(),"head":ledger.head,"sync_test":sync_test,"snapshots":snaps,"backups":backups,"events":ledger.events,"conflicts":ledger.conflicts,"automatic":ledger.initialized,"managed_exports":managed_exports,"integration":"LearnHarness 0.6.1 and 0.7.0 managed export and transactional apply; explicit consent and application readback are required","transport_installed":true,"transport":{"state":if peers.iter().any(|p|p["connected"]==true){"connected"}else{"listening"},"device_id":self.identity.id,"peers":peers,"message":r.discovery},"discovered":discovered,"pending":r.pending.values().collect::<Vec<_>>(),"pairing_open":r.pairing_until>now(),"listen_port":self.local_addr()?.port(),"diagnostics":r.errors,"transfer":{"verified_received_bytes":r.verified_received_bytes,"verified_received_objects":r.verified_received_objects},"limitations":[adapter::PRODUCTION_BLOCK,"LearnHarness export/apply is restricted to verified 0.6.1 or 0.7.0 managed profiles; unsupported records, cross-version applies, and conflicting edits are refused.","Incoming revisions remain quarantined until the user explicitly applies them. Application readback is required to complete synchronization.","Same-LAN IPv4 only. Internet traversal and relays are unsupported.","Closing LearnHarness Sync stops syncing. No background daemon is installed.","All committed objects are retained; storage is capped at 1 GiB."]}),
+            json!({"mode":if ledger.initialized {"synthetic"}else{"monitor"},"state":if !ledger.conflicts.is_empty(){"Conflict preserved"}else if ledger.head.is_some(){"Verified isolated history"}else{"Ready to add a device"},"device":r.settings.name,"data_path":path,"detected":self.installation.is_ok(),"head":ledger.head,"sync_test":sync_test,"snapshots":snaps,"backups":backups,"events":ledger.events,"conflicts":ledger.conflicts,"automatic":ledger.initialized,"automatic_sync":{"enabled":r.settings.automatic_sync,"paused":!r.settings.automatic_sync,"last_activity":r.auto_last_activity,"error":r.auto_error},"managed_exports":managed_exports,"integration":"LearnHarness 0.6.1 and 0.7.0 managed export and transactional apply","transport_installed":true,"transport":{"state":if peers.iter().any(|p|p["connected"]==true){"connected"}else{"listening"},"device_id":self.identity.id,"peers":peers,"message":r.discovery},"discovered":discovered,"pending":r.pending.values().collect::<Vec<_>>(),"pairing_open":r.pairing_until>now(),"listen_port":self.local_addr()?.port(),"diagnostics":r.errors,"transfer":{"verified_received_bytes":r.verified_received_bytes,"verified_received_objects":r.verified_received_objects},"limitations":[adapter::PRODUCTION_BLOCK,"LearnHarness export/apply is restricted to verified 0.6.1 or 0.7.0 managed profiles; unsupported records, cross-version applies, and conflicting edits are refused.","All committed objects are retained; storage is capped at 1 GiB."]}),
         )
     }
     pub async fn request(self: &Arc<Self>, command: &str, args: Value) -> Result<Value> {
@@ -592,6 +625,7 @@ impl Engine {
                         name,
                         listen_port: r.settings.listen_port,
                         peers: r.settings.peers.clone(),
+                        automatic_sync: r.settings.automatic_sync,
                     };
                     let store = self.store.lock().unwrap();
                     atomic(
@@ -603,6 +637,52 @@ impl Engine {
                 Ok(
                     json!({"saved":true,"message":"Device name saved. Restart LearnHarness Sync to refresh its discovery advertisement."}),
                 )
+            }
+            "set_automatic_sync" => {
+                let enabled = args
+                    .get("enabled")
+                    .and_then(Value::as_bool)
+                    .context("Choose whether automatic sync is enabled")?;
+                let mut r = self.runtime.lock().unwrap();
+                let next = Settings {
+                    version: 1,
+                    name: r.settings.name.clone(),
+                    listen_port: r.settings.listen_port,
+                    peers: r.settings.peers.clone(),
+                    automatic_sync: enabled,
+                };
+                let store = self.store.lock().unwrap();
+                atomic(
+                    &store.root.join("devices.json"),
+                    &serde_json::to_vec(&next)?,
+                )?;
+                r.settings = next;
+                r.auto_error = None;
+                Ok(json!({"enabled":enabled}))
+            }
+            "set_peer_endpoint" => {
+                let id = arg("device")?;
+                let address = arg("address")?.to_string();
+                let mut r = self.runtime.lock().unwrap();
+                let mut peers = r.settings.peers.clone();
+                let peer = peers.get_mut(id).context("Device is not paired")?;
+                peer.address = address;
+                validate_peer(peer)?;
+                let next = Settings {
+                    version: 1,
+                    name: r.settings.name.clone(),
+                    listen_port: r.settings.listen_port,
+                    peers,
+                    automatic_sync: r.settings.automatic_sync,
+                };
+                let store = self.store.lock().unwrap();
+                atomic(
+                    &store.root.join("devices.json"),
+                    &serde_json::to_vec(&next)?,
+                )?;
+                r.settings = next;
+                r.retry_after.remove(id);
+                Ok(json!({"saved":true}))
             }
             "run_sync_test" => crate::sync_test::run(self, arg("device")?).await,
             "close_pairing" => {
@@ -626,6 +706,7 @@ impl Engine {
                     name: r.settings.name.clone(),
                     listen_port: r.settings.listen_port,
                     peers: r.settings.peers.clone(),
+                    automatic_sync: r.settings.automatic_sync,
                 };
                 next.peers
                     .get_mut(id)
@@ -730,6 +811,7 @@ impl Engine {
                     name: r.settings.name.clone(),
                     listen_port: r.settings.listen_port,
                     peers,
+                    automatic_sync: r.settings.automatic_sync,
                 };
                 let store = self.store.lock().unwrap();
                 atomic(
@@ -844,6 +926,9 @@ fn validate_peer(peer: &Peer) -> Result<()> {
         "Invalid peer identity"
     );
     crate::identity::public_key(&peer.certificate)?;
+    if peer.address.is_empty() {
+        return Ok(());
+    }
     let a: SocketAddr = peer.address.parse()?;
     ensure!(
         a.is_ipv4() && !a.ip().is_unspecified() && !a.ip().is_multicast() && a.port() != 0,

@@ -248,6 +248,157 @@ fn managed_merge_preserves_message_order_and_refuses_layout_conflicts() -> Resul
     Ok(())
 }
 
+#[test]
+fn managed_deletions_require_a_verified_baseline_and_exact_local_bytes() -> Result<()> {
+    let mut previous = valid_learnharness_payload();
+    let removed = serde_json::json!({
+        "version":2,"id":"chat_removed_1234abcd","title":"To remove",
+        "createdAt":"2026-11-24T10:00:00.000Z","updatedAt":"2026-11-24T10:00:00.000Z",
+        "messages":[{"role":"user","id":"msg_removed_1234abcd","content":"Keep until deletion is verified","timestamp":1795514400000i64}]
+    });
+    let path = "chats/chat_removed_1234abcd.json";
+    previous.insert(path.into(), serde_json::to_vec(&removed)?);
+    let prior = ExportManifest::from_payload(&previous)?;
+    let mut incoming = previous.clone();
+    incoming.remove(path);
+
+    let ordinary = ExportManifest::from_payload(&incoming)?;
+    let preserved = harness_sync_native::managed_profile::merge_records_for_manifest(
+        &previous, &incoming, &ordinary,
+    )?;
+    assert!(
+        preserved.contains_key(path),
+        "omission alone never deletes data"
+    );
+
+    let deletion = ExportManifest::from_capture_with_parent(&incoming, &prior, &previous)?;
+    assert_eq!(deletion.version, 2);
+    assert_eq!(deletion.parents, vec![prior.revision.clone()]);
+    assert_eq!(deletion.deletions.len(), 1);
+    let mut forged = deletion.clone();
+    forged.deletions[0].previous_hash = "f".repeat(64);
+    assert!(harness_sync_native::learnharness_export::verify(&forged, &incoming).is_err());
+    let mut overlap = deletion.clone();
+    overlap.deletions[0].path = incoming.keys().next().unwrap().clone();
+    assert!(overlap.validate().is_err());
+    let merged = harness_sync_native::managed_profile::merge_records_for_manifest(
+        &previous, &incoming, &deletion,
+    )?;
+    assert!(!merged.contains_key(path));
+
+    let mut edited = previous.clone();
+    let mut changed = removed;
+    changed["title"] = json!("Edited on this computer");
+    edited.insert(path.into(), serde_json::to_vec(&changed)?);
+    let conflict = harness_sync_native::managed_profile::merge_records_for_manifest(
+        &edited, &incoming, &deletion,
+    )
+    .unwrap_err();
+    assert!(conflict.to_string().contains(path));
+    assert!(conflict.to_string().contains("remains staged"));
+    assert!(edited.contains_key(path));
+
+    // A trusted peer cannot name an unrelated complete capture as the parent
+    // and delete a coincidentally identical local conversation.
+    let mut unrelated_parent = previous.clone();
+    unrelated_parent.insert(
+        "graph/positions.json".into(),
+        br#"{"positions":{"n_export":{"x":3.0,"y":2.0}},"updatedAt":"2026-11-24T10:00:00.000Z"}"#
+            .to_vec(),
+    );
+    let unrelated_manifest = ExportManifest::from_payload(&unrelated_parent)?;
+    let mut unrelated_incoming = unrelated_parent.clone();
+    unrelated_incoming.remove(path);
+    let unrelated_deletion = ExportManifest::from_capture_with_parent(
+        &unrelated_incoming,
+        &unrelated_manifest,
+        &unrelated_parent,
+    )?;
+    assert_eq!(
+        unrelated_deletion.deletions[0].previous_hash,
+        deletion.deletions[0].previous_hash
+    );
+    let unrelated_error = harness_sync_native::managed_profile::merge_records_for_manifest(
+        &previous,
+        &unrelated_incoming,
+        &unrelated_deletion,
+    )
+    .unwrap_err();
+    assert!(unrelated_error.to_string().contains("verified parent"));
+    assert!(unrelated_error.to_string().contains("remains staged"));
+
+    let temp = test_tempdir()?;
+    harness_sync_native::learnharness_export::stage(temp.path(), &deletion, &incoming)?;
+    assert_eq!(
+        harness_sync_native::learnharness_export::load(temp.path(), &deletion.revision)?.0,
+        deletion
+    );
+    Ok(())
+}
+
+#[test]
+fn managed_merge_unions_independent_folders_and_preserves_placement_conflicts() -> Result<()> {
+    let mut base = valid_learnharness_payload();
+    let second = serde_json::json!({
+        "version":2,"id":"chat_second_1234abcd","title":"Second",
+        "createdAt":"2026-11-24T10:00:00.000Z","updatedAt":"2026-11-24T10:00:00.000Z",
+        "messages":[{"role":"user","id":"msg_second_1234abcd","content":"A second source","timestamp":1795514400000i64}]
+    });
+    base.insert(
+        "chats/chat_second_1234abcd.json".into(),
+        serde_json::to_vec(&second)?,
+    );
+    let path = "graph/source-organization.json";
+    base.insert(
+        path.into(),
+        br#"{"version":1,"folders":[],"placements":{}}"#.to_vec(),
+    );
+    let a = "folder_aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa";
+    let b = "folder_bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb";
+    let folder = |id: &str, name: &str| {
+        json!({
+            "id":id,"name":name,"parentId":null,
+            "createdAt":"2026-11-24T10:00:00.000Z","importPath":null
+        })
+    };
+    let mut left = base.clone();
+    left.insert(
+        path.into(),
+        serde_json::to_vec(&json!({
+            "version":1,"folders":[folder(a,"One")],
+            "placements":{"chat_abc123_1234abcd":{"folderId":a,"name":null}}
+        }))?,
+    );
+    let mut right = base;
+    right.insert(
+        path.into(),
+        serde_json::to_vec(&json!({
+            "version":1,"folders":[folder(b,"Two")],
+            "placements":{"chat_second_1234abcd":{"folderId":b,"name":null}}
+        }))?,
+    );
+    let forward = harness_sync_native::managed_profile::merge_records(&left, &right)?;
+    let reverse = harness_sync_native::managed_profile::merge_records(&right, &left)?;
+    assert_eq!(forward, reverse);
+    let merged: serde_json::Value = serde_json::from_slice(&forward[path])?;
+    assert_eq!(merged["folders"].as_array().unwrap().len(), 2);
+    assert_eq!(merged["placements"].as_object().unwrap().len(), 2);
+
+    let mut conflicting = right;
+    conflicting.insert(
+        path.into(),
+        serde_json::to_vec(&json!({
+            "version":1,"folders":[folder(b,"Two")],
+            "placements":{"chat_abc123_1234abcd":{"folderId":b,"name":null}}
+        }))?,
+    );
+    let conflict =
+        harness_sync_native::managed_profile::merge_records(&left, &conflicting).unwrap_err();
+    assert!(conflict.to_string().contains(path));
+    assert!(conflict.to_string().contains("source placement"));
+    Ok(())
+}
+
 #[cfg(target_os = "linux")]
 #[test]
 #[ignore = "Requires running inside the managed mapped-UID vault so Btrfs cleanup is permitted"]

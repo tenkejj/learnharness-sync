@@ -47,8 +47,10 @@ displaynum=0
 if [[ $op == launch || $op == qa-populate || $op == qa-extend ]]; then
   tmp=$(mktemp -d)
   server=''
+  browser_pid=''
   mkdir -m 755 -- "$tmp/display-close"
   cleanup() {
+    if [[ -n $browser_pid ]]; then kill "$browser_pid" 2>/dev/null || true; wait "$browser_pid" 2>/dev/null || true; fi
     if [[ -n $server ]]; then kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true; fi
     rm -r -- "$tmp"
   }
@@ -112,6 +114,63 @@ if [[ $op == launch || $op == qa-populate || $op == qa-extend ]]; then
   [[ $displaynum =~ ^[0-9]+$ && -S /tmp/.X11-unix/X$displaynum ]] || fail 'The private display did not start.'
   mounts+=(--ro-bind "$tmp/squashfs-root" /app --ro-bind "$auth" /auth --ro-bind "/tmp/.X11-unix/X$displaynum" /display
            --ro-bind "$tmp/display-close" /display-close)
+  if [[ $op == launch ]]; then
+    # Electron's shell.openExternal calls xdg-open. Give the managed app a
+    # single-purpose opener instead of the host session bus or browser profile.
+    # The OAuth callback itself uses the shared host loopback network below.
+    mkdir -m 755 "$tmp/browser-bin"
+    mkfifo "$tmp/browser-request"
+    chmod 622 "$tmp/browser-request"
+    cat >"$tmp/browser-bin/url-guard" <<'GUARD'
+oauth_url_allowed() {
+  [[ $# == 1 && ${#1} -le 4096 && $1 == https://auth.openai.com/api/accounts/authorize\?* ]] || return 1
+  [[ $1 != *$'\n'* && $1 != *$'\r'* && $1 != *'#'* ]] || return 1
+  local query=${1#*\?} part key value port
+  local -a parts=()
+  local -A params=()
+  IFS='&' read -r -a parts <<< "$query"
+  for part in "${parts[@]}"; do
+    [[ $part == *=* ]] || return 1
+    key=${part%%=*}; value=${part#*=}
+    case "$key" in
+      client_id|agent_name_hint|ext_agent_host_id|id_token_hint|login_hint|response_type|redirect_uri|scope|resource|state|nonce|code_challenge_method|code_challenge) ;;
+      *) return 1 ;;
+    esac
+    [[ -n $value && ! -v params[$key] ]] || return 1
+    params[$key]=$value
+  done
+  [[ ${params[response_type]:-} == code && ${params[code_challenge_method]:-} == S256 ]] || return 1
+  [[ ${params[scope]:-} == openid+profile+email+offline_access+resource.invoke+chatgpt.tokens.use.direct ]] || return 1
+  [[ ${params[resource]:-} == https%3A%2F%2Fapi.openai.com%2Fv1 ]] || return 1
+  [[ ${params[redirect_uri]:-} =~ ^http%3A%2F%2F127\.0\.0\.1%3A([1-9][0-9]{0,4})%2Fauth%2Fcallback$ ]] || return 1
+  port=${BASH_REMATCH[1]}
+  (( port <= 65535 )) || return 1
+  [[ ${params[state]:-} =~ ^[A-Za-z0-9_-]{32,128}$ && ${params[nonce]:-} =~ ^[A-Za-z0-9_-]{32,128}$ ]] || return 1
+  [[ ${params[code_challenge]:-} =~ ^[A-Za-z0-9_-]{43}$ && -n ${params[client_id]:-} ]] || return 1
+}
+GUARD
+    cat >"$tmp/browser-bin/xdg-open" <<'OPENER'
+#!/usr/bin/env bash
+set -euo pipefail
+source /browser-bin/url-guard
+oauth_url_allowed "$@" || exit 1
+printf '%s\n' "$1" >/browser-request
+OPENER
+    chmod 755 "$tmp/browser-bin/xdg-open"
+    # Keep one reader open for the entire managed session. Open on the host
+    # without forwarding the URL, browser state, or session bus to the app.
+    (
+      exec 8<>"$tmp/browser-request"
+      source "$tmp/browser-bin/url-guard"
+      while IFS= read -r -u 8 target; do
+        if oauth_url_allowed "$target"; then
+          /usr/bin/xdg-open "$target" >/dev/null 2>&1 &
+        fi
+      done
+    ) &
+    browser_pid=$!
+    mounts+=(--ro-bind "$tmp/browser-bin" /browser-bin --bind "$tmp/browser-request" /browser-request)
+  fi
 fi
 acceptance_env=()
 if [[ $op == apply && ${LEARNHARNESS_SYNC_ACCEPTANCE_FAILPOINT:-} == pause-after-apply-switch\

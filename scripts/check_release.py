@@ -1,17 +1,22 @@
-"""Fail-closed public alpha gate. Physical follow-up is documented, not certified."""
+"""Fail-closed public prerelease gate. Physical follow-up is documented, not certified."""
 import json
 from pathlib import Path
 import sys
 
-VERSION = '0.2.0-alpha.1'
+VERSION = json.loads((Path(__file__).resolve().parent.parent / 'package.json').read_text())['version']
 REQUIRED = {'production_writer_exclusion_verified', 'learnharness_schema_adapter_verified',
             'linux_native_install_verified', 'native_quic_two_process_verified',
             'asset_redistribution_rights_confirmed', 'public_release_authorized',
             'production_crash_recovery_verified', 'dependency_security_review_verified',
             'dependency_redistribution_verified', 'provider_flow_automated_verified',
-            'existing_user_import_verified', 'physical_alpha_validation_documented'}
+            'existing_user_import_verified', 'physical_alpha_validation_documented',
+            'oauth_browser_bridge_guard_verified', 'managed_deletion_safety_verified',
+            'packaged_automatic_apply_readback_verified', 'linux_upgrade_verified',
+            'release_artifact_integrity_verified'}
 OUTSTANDING = {'two_physical_devices_verified', 'managed_compositor_close_verified',
-               'provider_authentication_verified'}
+               'provider_authentication_verified', 'full_automatic_two_device_verified',
+               'nested_record_tombstones_verified', 'in_app_conflict_resolution_verified',
+               'signed_in_app_sync_updater_verified'}
 
 def failures(gates):
     if not isinstance(gates, dict) or set(gates) != REQUIRED | OUTSTANDING | {'version'}:

@@ -1,28 +1,15 @@
-# v0.2.0-alpha.1 release checklist
+# v0.3.0-beta.1 release checklist
 
-This checklist records the public alpha boundary. Physical reverse readback and
-the physical compositor interruption check continue during real-world use;
-neither is a passed release test.
+This checklist records source and package evidence for this prerelease. It does not mark real-account or physical-device checks as passed.
 
-- [x] Writer exclusion, pinned LearnHarness 0.6.1/0.7.0 executables, explicit
-  consent, quarantine, independent backup and readback remain enforced.
-- [x] Disposable 0.7.0 API-key provider flow created, reopened and extended a
-  conversation. The synthetic credential stayed local and was absent from the
-  export. Browser-based OAuth and personal external accounts were not tested.
-- [x] Explicit import from a read-only Btrfs snapshot passed a synthetic
-  conversation and graph test; source bytes were unchanged and occupied
-  destinations were refused. Matching source version remains the user's
-  declaration.
-- [x] Locked dependency audit reported zero vulnerabilities. The GLib
-  informational advisory and the limits of the code-path review are recorded
-  in [dependency evidence](evidence/dependency-audit-2026-12-02.md).
-- [x] Third-party versions, licenses, available notices and a corresponding
-  source offer are prepared for inclusion in the installers.
-- [x] Native, frontend and Python regressions passed on the release source.
-- [x] Final AppImage, DEB and RPM were built, extracted, checked for notices,
-  private artifacts and credentials, and their checksums generated.
-- [x] Public AppImage smoke and installer qualification passed on the final
-  artifacts.
-- [x] Git tag, [GitHub public prerelease](https://github.com/tenkejj/learnharness-sync/releases/tag/v0.2.0-alpha.1) and binary/checksum uploads are verified. GitHub reports a non-draft prerelease, and its asset digests match the local audited files.
+- [x] Exact LearnHarness 0.6.1/0.7.0 build verification, writer exclusion, quarantine, backup, generation switching and recovery remain enforced.
+- [x] Automated tests cover the OAuth browser URL guard, supported ChatGPT text shapes, authenticated native transfer, merge ordering, folder placement, exact-parent deletion refusal and source-preserving import behavior.
+- [x] Source checks passed: 44 core/native Rust tests, 85 Python tests, 23 frontend tests and 10 browser UI tests. Rust formatting, native and desktop Clippy passed.
+- [x] The production AppImage, DEB and RPM were built for Linux x86_64. The AppImage passed its isolated native smoke test; all three packages passed the targeted extracted-file and credential scan and SHA-256 verification. Notices cover the locked Rust/npm graph and AppImage native package inventory.
+- [x] A disposable packaged automatic B→A managed follow-up passed authenticated delivery, idle Apply and application readback. The longer manual QA run recorded a transient display failure, recovery, ENOSPC and interrupted Apply. Full automatic A→B→A remains outstanding.
+- [x] DEB and RPM package-manager upgrades from public alpha passed in disposable Ubuntu/Fedora roots, preserving pairing identity, settings and history. The new tray dependency was resolved by apt/dnf.
+- [x] Repository private-data scan, dependency audits and final frontend/browser checks passed.
+- [x] Public prerelease gate passed on the final source and artifacts. Outstanding stable-release gates remain false.
+- [ ] Git commit/tag, GitHub prerelease and binary/checksum uploads are verified.
 
-[Release readiness](RELEASE_READINESS.md) · [Known limitations](KNOWN_LIMITATIONS.md)
+**Outstanding beyond this beta:** live ChatGPT sign-in/refresh/logout and provider entitlement; automatic real-data A→B→A on two physical computers; physical compositor interruption. These are final owner checks, not inferred from disposable tests. [Release readiness](RELEASE_READINESS.md) · [Known limitations](KNOWN_LIMITATIONS.md)

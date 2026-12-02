@@ -53,12 +53,13 @@ note. Technical identifiers need a further explicit details expansion. Restore
 retains the exact existing confirmation phrase and backs up current test data.
 
 The main navigation includes a LearnHarness workspace for the isolated managed
-profile, explicit send and Apply actions, and recovery status. Home links to it
-when a supported upstream AppImage is detected. Settings contains device name,
-reduced motion, About, Advanced diagnostics and opt-in Developer Mode for
-manual invented notes. The workspace states that provider authentication and
-existing-profile import are not yet qualified. Both Sync applications must
-remain open for a transfer.
+profile, automatic status and recovery. Manual send and Apply remain available
+as a fallback behind progressive disclosure. Home links to the workspace when
+a supported upstream AppImage is detected. Settings contains automatic sync,
+optional login autostart, device name, reduced motion, About, Advanced
+diagnostics and opt-in Developer Mode for invented notes. Devices can save a
+trusted peer's routable address. Closing the window keeps the background
+process available when automatic sync and the system tray are active.
 
 ## Accessibility and motion
 

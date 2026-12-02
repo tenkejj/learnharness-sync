@@ -26,6 +26,7 @@ const PROVIDERS: &[&str] = &[
     "cerebras",
     "fireworks",
     "custom",
+    "chatgpt",
 ];
 const APIS: &[&str] = &[
     "anthropic-messages",
@@ -246,7 +247,9 @@ pub(crate) fn inspect_chat(
                 )?;
                 let provider = string(m, "provider")?;
                 let api = string(m, "api")?;
-                if !(PROVIDERS.contains(&provider) && APIS.contains(&api)
+                if !(PROVIDERS.contains(&provider)
+                    && APIS.contains(&api)
+                    && (provider != "chatgpt" || api == "openai-responses")
                     || provider == "synthetic" && api == "faux")
                 {
                     return Err("Unsupported model provider or API".into());
@@ -410,6 +413,24 @@ mod tests {
         let data = payload(&chat());
         assert!(validate(&data).is_ok());
         assert!(crate::learnharness_061::validate(&data).is_err());
+    }
+
+    #[test]
+    fn accepts_upstream_chatgpt_plan_text_without_transferring_credentials() {
+        // Upstream 0.7.0 records the logical plan provider as "chatgpt" and
+        // uses the openai-responses API. OAuth state is in a separate private
+        // profile file and is never part of this payload.
+        let mut data = chat();
+        data["settings"]["model"]["provider"] = json!("chatgpt");
+        data["settings"]["model"]["id"] = json!("gpt-5");
+        data["messages"][1]["provider"] = json!("chatgpt");
+        data["messages"][1]["api"] = json!("openai-responses");
+        data["messages"][3]["provider"] = json!("chatgpt");
+        data["messages"][3]["api"] = json!("openai-responses");
+        data["turns"][0]["model"] = json!("chatgpt:gpt-5");
+        assert!(validate(&payload(&data)).is_ok());
+        data["messages"][3]["api"] = json!("anthropic-messages");
+        assert!(validate(&payload(&data)).is_err());
     }
 
     #[test]

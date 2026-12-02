@@ -174,13 +174,19 @@ run_app() {
   if [[ ${LEARNHARNESS_SYNC_MANAGED_QA_ONLINE:-} == 1 ]]; then
     qa_network_env=(--setenv LEARNHARNESS_SYNC_MANAGED_QA_ONLINE 1)
   fi
+  browser_mounts=()
+  app_path=/usr/bin
+  if [[ $op == launch ]]; then
+    browser_mounts=(--ro-bind /browser-bin /browser-bin --bind /browser-request /browser-request)
+    app_path=/browser-bin:/usr/bin
+  fi
   bwrap --die-with-parent --new-session --unshare-all "${app_network_args[@]}" --clearenv \
   --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib /lib64 --symlink usr/bin /bin \
   --dir /etc --ro-bind /etc/fonts /etc/fonts "${app_network_mounts[@]}" --proc /proc --dev /dev --tmpfs /tmp \
   --ro-bind /app /app --ro-bind /auth /auth --ro-bind /display "/tmp/.X11-unix/X$number" \
-  "${qa_app_mounts[@]}" \
+  "${qa_app_mounts[@]}" "${browser_mounts[@]}" \
   --bind "$PWD/$run" /profile --chdir /profile --setenv HOME /profile \
-  --setenv PATH /usr/bin --setenv LANG C.UTF-8 --setenv XAUTHORITY /auth --setenv DISPLAY ":$number" \
+  --setenv PATH "$app_path" --setenv LANG C.UTF-8 --setenv XAUTHORITY /auth --setenv DISPLAY ":$number" \
   --setenv XDG_RUNTIME_DIR /tmp/runtime --setenv XDG_CONFIG_HOME /profile/config \
   --setenv XDG_DATA_HOME /profile/data --setenv XDG_CACHE_HOME /profile/cache \
   --setenv XDG_STATE_HOME /profile/state --setenv LEARNHARNESS_SYNC_PROFILE_FORMAT "$profile_format" "${qa_network_env[@]}" bash -ec '

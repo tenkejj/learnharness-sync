@@ -523,6 +523,16 @@ main {
   font-weight: 650;
   font-size: 1.125rem;
 }
+.managed-export > summary {
+  font-weight: 650;
+  font-size: 1.125rem;
+  margin-bottom: 20px;
+}
+.managed-auto-status {
+  max-width: 68ch;
+  margin: 20px 0 0;
+  color: var(--muted);
+}
 .managed-import > p {
   margin: 8px 0 20px;
 }
@@ -563,6 +573,33 @@ main {
 }
 .managed-no-peer {
   margin-top: 24px;
+}
+.auto-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 68ch;
+  margin: 20px 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+.auto-status svg {
+  flex: 0 0 auto;
+}
+.auto-status strong {
+  font-size: 1rem;
+}
+.auto-status p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+.peer-endpoint {
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+  padding-top: 24px;
+}
+.peer-endpoint > p {
+  max-width: 56ch;
 }
 .exchange-note {
   display: flex;

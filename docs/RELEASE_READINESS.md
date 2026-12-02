@@ -1,34 +1,27 @@
-# v0.2.0-alpha.1 release readiness
+# v0.3.0-beta.1 release readiness
 
-This document separates the public alpha shipping checks from physical validation that continues during use. A checked build or disposable test does not imply a physical result.
+This beta keeps automated evidence, disposable packaged checks and owner observations separate. A test on one machine cannot certify a real ChatGPT entitlement or the two-device automatic study workflow.
 
 | Area | Evidence and status |
 |---|---|
-| Physical LAN pairing and synthetic transfer | The owner reported pairing and synthetic synchronization in both directions on two computers. [Owner report](evidence/physical-synthetic-owner-report.md) |
-| Physical LearnHarness 0.7.0 A→B | The owner observed four real messages and a folder on the second computer after Apply. Managed-window closure blocked automated completion. [Owner report](evidence/physical-070-owner-report-2026-12-01.md) |
-| Physical LearnHarness 0.7.0 B→A and compositor interruption | **Outstanding during alpha use.** Neither is represented as passed. A disposable Hyprland close regression passed after the fix, but it does not replace the physical check. |
-| Disposable packaged A→B→A | The prior pinned-build package passed local application readback on one host. The final public AppImage also passed the disposable 0.7.0 managed launcher, snapshot, writer refusal, restart and interruption recovery regression. Neither result substitutes for physical B→A. [Earlier packaged evidence](evidence/packaged-real-roundtrip-2026-11-25.md) |
-| Online provider flow | A disposable external loopback provider requiring a synthetic bearer key created a 0.7.0 conversation, then reopened and extended it with the key retained locally. Captured export omitted the key and auth/settings paths. Personal external accounts and browser OAuth were not tested. |
-| Existing-profile import | A real Btrfs read-only synthetic snapshot containing supported conversation and graph records was imported into an empty managed vault; source bytes were unchanged, an occupied destination was refused, and the destination entered backed-up readback. The source-version match remains a user declaration because the 0.6.1 and 0.7.0 persisted schemas cannot prove it. |
-| Packaging and legal | The final AppImage, DEB and RPM built and passed extracted-artifact scans. The 197 AppImage ELF files matched 105 native package versions in the bundled notice manifest, with no unmatched library. A source offer and available license texts are in all three packages. The DEB and RPM installed, launched and preserved identity/history across an upgrade in disposable Ubuntu 24.04.5 and Fedora 44 roots. [Final package audit](evidence/native-package-audit-2026-12-02.json) · [Notices](../NOTICE) |
+| Exact upstream builds and strict data contract | The 0.6.1 and 0.7.0 catalogs remain hash-pinned. Native tests cover provider text parsing, graph identity, message ordering, folders and placements, schema refusal and cross-version refusal. |
+| OAuth browser handoff | Disposable guard tests cover the official origin, PKCE request and loopback callback URL, including rejected alternate destinations. Upstream 0.7.0 source owns refresh, persistence and logout. **Live account sign-in, callback, refresh and logout are not verified.** [Authentication](AUTHENTICATION.md) |
+| Automatic sync | Source implements clean-exit capture, a durable local receipt journal, authenticated delivery retry, staging, idle Apply and pending-before-launch processing. A disposable packaged B→A transfer after a B-authored follow-up passed automatic Apply and LearnHarness application readback. The first longer QA run encountered a transient display failure; recovery and the resumed automatic check passed. **Full automatic A→B→A and physical automatic use remain outstanding.** [Evidence](evidence/automatic-packaged-2026-12-02.md) |
+| Data integrity | Tests cover exact-parent file deletion, stale deletion refusal, additive older revisions, folder/placement merge and independent backups. Nested entity tombstones and in-app conflict winner selection remain unavailable. |
+| Earlier physical evidence | The owner previously observed manual 0.7.0 A→B display readback of four messages and a folder on two physical computers. B→A real-data readback and the new automatic path are outstanding. [Owner report](evidence/physical-070-owner-report-2026-12-01.md) |
+| Existing-profile import | An earlier synthetic read-only Btrfs snapshot import passed source-preservation and occupied-destination checks. Matching source version remains the user's declaration. |
+| Packaging and legal | Production AppImage, DEB and RPM built; the AppImage passed native smoke; all three passed targeted extracted contents, notices, credential-pattern scan and SHA-256 verification. Disposable Ubuntu and Fedora package-manager upgrades from public alpha preserved identity, trusted peer and history, opened the GUI and passed installed smoke. [Package audit](evidence/native-package-audit-0.3.0-beta.1.json) · [Upgrade evidence](evidence/installer-upgrade-0.3.0-beta.1.md) |
 
-The upstream LearnHarness AppImage is not redistributed. The ordinary personal profile is never automatically opened, adopted or changed. The sync wire excludes credentials, settings, caches and logs. Unknown durable records and unsafe merges are refused. [Compatibility matrix](UPSTREAM_COMPATIBILITY.md) · [Known limitations](KNOWN_LIMITATIONS.md)
+## Current source checks
 
-## Final source and installer checks
+On the v0.3.0-beta.1 worktree, 44 core/native Rust tests, 85 Python tests, 23 frontend tests and 10 browser UI tests passed. Rust formatting, native and desktop Clippy, frontend lint/format/build, repository private-data scan, `npm audit`, and `cargo audit` completed. Both audits reported zero vulnerabilities; RustSec informational warnings remain documented separately. The packaged managed check used disposable vaults and the exact pinned 0.7.0 AppImage, never a personal profile. The ignored real-app qualification tests remain ignored.
 
-On the release source, 41 Rust tests, 22 frontend tests, 10 UI tests and 82
-Python tests passed. `cargo fmt --check`, frontend lint/format/build, the
-repository private-data scan, `npm audit` and `cargo audit` completed. Both
-audits reported zero vulnerabilities; the RustSec informational warnings and
-the GLib code-path review remain documented separately. The public AppImage
-passed its native WebKit smoke and the full disposable 0.7.0 managed launcher
-regression. Its test-only acceptance console was absent. The DEB and RPM
-upgrade/install regressions passed on the final artifacts. See the [package
-audit](evidence/native-package-audit-2026-12-02.json), [ELF
-inventory](evidence/linux-candidate-elf-inventory.json), [dependency
-review](evidence/dependency-audit-2026-12-02.md) and [release
-checklist](RELEASE_CHECKLIST.md).
+## Final owner validation
 
-## Evidence discipline
+Only the following cannot be reproduced without the owner's real account or second physical device:
 
-The owner’s physical observation, disposable one-host package tests and current source tests are different kinds of evidence. Release notes must name each one accurately. The two-computer real-data reverse path and physical closure check remain open during real-world alpha use; the project will record the eventual results without retroactively marking them passed for this release.
+1. In packaged Sync, sign in to ChatGPT through managed LearnHarness 0.7.0, complete the loopback callback, reopen after a restart, use a permitted model and log out. Confirm the account and workspace allow that use.
+2. With automatic sync enabled on both computers, study on A, close LearnHarness, open on B and continue the same conversation; close B and repeat B→A. Check Sync's applied/readback status and verify no manual export or Apply was used.
+3. Close the Sync window to its tray, retry after one device has been offline, and check a managed-window interruption and recovery on the actual desktop environment.
+
+These are outstanding release observations, not passed gates for this beta. They are required before a stable v1.0.0 claim. [Known limitations](KNOWN_LIMITATIONS.md) · [Release notes](RELEASE_NOTES.md)

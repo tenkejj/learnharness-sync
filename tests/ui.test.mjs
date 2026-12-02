@@ -495,7 +495,10 @@ test("managed apply requires explicit consent and reports application readback s
       .getByRole("button", { name: "LearnHarness", exact: true })
       .click();
     await managedPage
-      .getByRole("heading", { name: "Managed LearnHarness", exact: true })
+      .getByRole("heading", {
+        name: "Your LearnHarness workspace",
+        exact: true,
+      })
       .waitFor();
     await managedPage
       .getByText("LearnHarness 0.6.1 verified", { exact: true })

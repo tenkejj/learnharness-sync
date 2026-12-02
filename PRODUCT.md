@@ -10,7 +10,7 @@ LearnHarness users alternating laptop and desktop on Omarchy, including offline 
 ## Product Purpose
 Private, local-first synchronization for LearnHarness, with immutable histories and explicit divergence.
 ## Capabilities and Constraints
-Never overwrite active data or silently adopt an ordinary LearnHarness profile. Managed 0.6.1 and 0.7.0 profiles use explicit consent, quarantine, backed-up Apply and application readback for a narrow verified data contract. Keep credentials local. Provider authentication, existing-user import and physical reverse acceptance remain release blockers. Use disposable profiles for tests. Product copy is English.
+Never overwrite active data or silently adopt an ordinary LearnHarness profile. Managed 0.6.1 and 0.7.0 profiles use explicit opt-in automatic synchronization, quarantine, backed-up Apply and application readback for a narrow verified data contract. Keep credentials local. Live ChatGPT authentication, full automatic two-device acceptance and physical reverse acceptance remain stable-release blockers. Use disposable profiles for tests. Product copy is English.
 ## Brand Commitments
 LearnHarness Sync. Canonical approved PNGs in assets/brand, unchanged. Black, white and gray. Unofficial community companion.
 ## Product Principles

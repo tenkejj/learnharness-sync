@@ -6,6 +6,11 @@ import { useOperation } from "./useEngine";
 
 export function ManagedSession({ online }: { online: boolean }) {
   const [state, setState] = useState("");
+  const [automatic, setAutomatic] = useState<{
+    enabled: boolean;
+    paused: boolean;
+    error: string | null;
+  } | null>(null);
   const [confirmed, setConfirmed] = useState(false);
   const [statusError, setStatusError] = useState("");
   const [peers, setPeers] = useState<{ id: string; name: string }[]>([]);
@@ -37,6 +42,11 @@ export function ManagedSession({ online }: { online: boolean }) {
             files: number;
             bytes: number;
           }[];
+          automatic_sync?: {
+            enabled: boolean;
+            paused: boolean;
+            error: string | null;
+          };
         }>("status");
         const paired = (status.transport?.peers ?? [])
           .filter((p) => p.trusted !== false)
@@ -45,6 +55,7 @@ export function ManagedSession({ online }: { online: boolean }) {
           setState(value);
           setPeers(paired);
           setStaged(status.managed_exports ?? []);
+          setAutomatic(status.automatic_sync ?? null);
           setPeer((current) =>
             paired.some((p) => p.id === current)
               ? current
@@ -65,12 +76,10 @@ export function ManagedSession({ online }: { online: boolean }) {
   }, []);
   return (
     <section className="managed-session">
-      <h2>Managed LearnHarness</h2>
       <p>
-        This is your separate LearnHarness workspace.
-        {online ? " Sign in to your AI provider here," : " Work here,"} and
-        close the window when you finish so Sync can save your conversations.
-        Your ordinary profile stays untouched.
+        {online ? "Sign in to your AI provider here, " : "Work here, "}
+        then close the window when you finish. Your ordinary profile stays
+        untouched.
       </p>
       <p role="status">
         {state === "active"
@@ -87,6 +96,17 @@ export function ManagedSession({ online }: { online: boolean }) {
                     ? "LearnHarness reopened and verified the applied conversation and graph data."
                     : ""}
       </p>
+      {automatic && (
+        <p className="managed-auto-status" role="status">
+          {automatic.error
+            ? `Automatic sync needs attention: ${automatic.error}`
+            : automatic.paused
+              ? automatic.enabled
+                ? "Automatic sync is waiting for LearnHarness to close or for a change to be reviewed."
+                : "Automatic sync is off. You can turn it on in Settings."
+              : "Automatic sync is on. Close LearnHarness when you finish to save and share supported changes."}
+        </p>
+      )}
       {state === "recovery" && (
         <label className="check-row">
           <input
@@ -132,8 +152,8 @@ export function ManagedSession({ online }: { online: boolean }) {
         />
       )}
       {idle && peers.length > 0 && (
-        <div className="managed-export">
-          <h3>Send your latest conversations</h3>
+        <details className="managed-export">
+          <summary>Send manually</summary>
           <label htmlFor="managed-export-peer">Paired computer</label>
           <select
             id="managed-export-peer"
@@ -157,8 +177,7 @@ export function ManagedSession({ online }: { online: boolean }) {
               onChange={(e) => setExportConsent(e.target.checked)}
             />
             I authorize sending my managed conversations and supported knowledge
-            graph records to this paired device. The receiver will stage a copy;
-            it will not be applied automatically.
+            graph records to this paired device.
           </label>
           <button
             className="primary"
@@ -185,7 +204,7 @@ export function ManagedSession({ online }: { online: boolean }) {
               Sync there to apply it.
             </p>
           )}
-        </div>
+        </details>
       )}
       {idle && peers.length === 0 && (
         <p className="managed-no-peer">

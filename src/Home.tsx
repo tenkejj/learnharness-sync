@@ -139,6 +139,42 @@ function LastTest({ test, review }: { test: SyncTest; review: () => void }) {
     </section>
   );
 }
+function AutomaticStatus({
+  status,
+}: {
+  status: NonNullable<Status["automatic_sync"]>;
+}) {
+  let title = "Automatic synchronization is on";
+  let detail =
+    "Close LearnHarness when you finish. Sync will save and exchange supported changes.";
+  if (!status.enabled) {
+    title = "Automatic synchronization is off";
+    detail = "Turn it on in Settings when your devices are ready.";
+  } else if (status.paused) {
+    title = "Synchronization paused";
+    detail = "LearnHarness is open, or a change is waiting for review.";
+  }
+  if (status.error) {
+    title = "Synchronization needs attention";
+    detail = status.error;
+  } else if (status.pending_count) {
+    title = "Changes waiting to be applied";
+    detail = `${status.pending_count} received ${status.pending_count === 1 ? "change is" : "changes are"} waiting until LearnHarness closes.`;
+  }
+  return (
+    <section
+      className="auto-status"
+      role="status"
+      aria-label="Automatic synchronization"
+    >
+      <ShieldCheck size={23} aria-hidden="true" />
+      <div>
+        <strong>{title}</strong>
+        <p>{detail}</p>
+      </div>
+    </section>
+  );
+}
 export function Home({
   data,
   add,
@@ -160,9 +196,9 @@ export function Home({
   const { peer } = state;
   const Icon = stateIcons[state.kind] ?? LockKeyhole;
   const captions: Record<string, string> = {
-    new: "Open LearnHarness Sync on both computers to begin.",
+    new: "Add your other computer, then use LearnHarness in its managed workspace.",
     conflict: "No version will be overwritten automatically.",
-    offline: "Both apps need to stay open.",
+    offline: "Sync will retry when your other computer is reachable.",
   };
   return (
     <>
@@ -203,7 +239,9 @@ export function Home({
           />
           <span className="action-caption">
             {captions[state.kind] ??
-              "Send and apply managed data only when you approve each step."}
+              (data.automatic_sync?.enabled
+                ? "Supported changes sync after a clean LearnHarness shutdown."
+                : "Enable automatic synchronization in Settings, or send changes yourself.")}
           </span>
           {peer?.connected && state.kind !== "conflict" && (
             <button
@@ -223,6 +261,7 @@ export function Home({
           )}
         </div>
       </section>
+      {data.automatic_sync && <AutomaticStatus status={data.automatic_sync} />}
       <ErrorNotice error={testError} />
       {data.sync_test && data.sync_test.state !== "success" && !testing && (
         <LastTest test={data.sync_test} review={review} />

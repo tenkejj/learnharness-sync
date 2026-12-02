@@ -77,6 +77,34 @@ test("malformed status shapes cannot reach the render tree", () => {
   ])
     assert.equal(api.isStatus(value), false);
 });
+test("automatic sync status accepts verified counters and refuses malformed state", () => {
+  const automatic_sync = {
+    enabled: true,
+    paused: false,
+    last_activity: 123,
+    error: null,
+    autostart: true,
+    pending_count: 2,
+    last_local_revision: "a".repeat(64),
+    last_applied_revision: null,
+    delivered_to: ["b".repeat(64)],
+  };
+  assert.equal(api.isStatus({ ...status(), automatic_sync }), true);
+  assert.equal(
+    api.isStatus({
+      ...status(),
+      automatic_sync: { ...automatic_sync, pending_count: -1 },
+    }),
+    false,
+  );
+  assert.equal(
+    api.isStatus({
+      ...status(),
+      automatic_sync: { ...automatic_sync, delivered_to: [7] },
+    }),
+    false,
+  );
+});
 test("offline failure includes local recovery guidance", async () => {
   await assert.rejects(
     api.loadStatus(),

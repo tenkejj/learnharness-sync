@@ -1,7 +1,7 @@
-Corresponding source and license information for LearnHarness Sync 0.2.0-alpha.1
+Corresponding source and license information for LearnHarness Sync 0.3.0-beta.1
 
 The application's own complete source is at
-https://github.com/tenkejj/learnharness-sync/tree/v0.2.0-alpha.1 .
+https://github.com/tenkejj/learnharness-sync/tree/v0.3.0-beta.1 .
 The included third-party manifest identifies the exact native package versions,
 license expressions, upstream project locations and Arch packaging recipes.
 The bundled license archive contains available package notices, standard

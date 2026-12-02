@@ -22,6 +22,7 @@ import { Pairing } from "./Pairing";
 import { SettingsContent } from "./Settings";
 import { useEngine, useOperation } from "./useEngine";
 import "./style.css";
+import packageInfo from "../package.json";
 const routes = [
   ["Home", HomeIcon],
   ["LearnHarness", BookOpen],
@@ -149,7 +150,7 @@ function App() {
             <Settings aria-hidden="true" />
             <span>Settings</span>
           </button>
-          <span className="version">Public alpha · 0.2.0-alpha.1</span>
+          <span className="version">Version {packageInfo.version}</span>
         </div>
       </aside>
       <div className="workspace">
@@ -222,8 +223,8 @@ function App() {
                 : "Open LearnHarness to check managed-profile compatibility."}
             </strong>
             <span>
-              Only supported conversations and graph data are exchanged. Keep
-              LearnHarness Sync open on both computers during transfer.
+              Only supported conversations and graph data are exchanged. Sync
+              runs in the background when enabled.
             </span>
           </div>
           <button

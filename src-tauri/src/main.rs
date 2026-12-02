@@ -1,10 +1,15 @@
 //! One desktop process owns discovery, identity, storage and QUIC. No sidecars.
+mod automatic;
 mod managed;
 use harness_sync_native::{storage, Engine};
 use serde::Deserialize;
 use serde_json::Value;
 use std::{path::PathBuf, sync::Arc, time::Duration};
-use tauri::{Emitter, Manager};
+use tauri::{
+    menu::{MenuBuilder, MenuItemBuilder},
+    tray::TrayIconBuilder,
+    Emitter, Manager,
+};
 
 // The exact 0.6.1 managed-profile apply path passed packaged A→B→A,
 // application readback, active-writer refusal, and interrupted-apply recovery.
@@ -43,6 +48,9 @@ enum Command {
     ProductionExport,
     ProductionImport,
     Diagnostics,
+    SetAutomaticSync,
+    SetPeerEndpoint,
+    SetAutostart,
 }
 impl Command {
     fn name(&self) -> &'static str {
@@ -76,12 +84,72 @@ impl Command {
             Self::ProductionExport => "production_export",
             Self::ProductionImport => "production_import",
             Self::Diagnostics => "diagnostics",
+            Self::SetAutomaticSync => "set_automatic_sync",
+            Self::SetPeerEndpoint => "set_peer_endpoint",
+            Self::SetAutostart => "set_autostart",
         }
     }
 }
 struct Desktop {
     engine: Arc<Engine>,
     smoke_report: Option<PathBuf>,
+    tray_available: bool,
+}
+
+fn setup_tray(app: &mut tauri::App, engine: Arc<Engine>) -> anyhow::Result<()> {
+    let open = MenuItemBuilder::with_id("open-sync", "Open LearnHarness Sync").build(app)?;
+    let toggle = MenuItemBuilder::with_id(
+        "toggle-sync",
+        if engine.automatic_sync() {
+            "Pause automatic sync"
+        } else {
+            "Resume automatic sync"
+        },
+    )
+    .build(app)?;
+    let quit = MenuItemBuilder::with_id("quit-sync", "Quit LearnHarness Sync").build(app)?;
+    let menu = MenuBuilder::new(app)
+        .items(&[&open, &toggle, &quit])
+        .build()?;
+    let toggle_item = toggle.clone();
+    let mut tray = TrayIconBuilder::new()
+        .menu(&menu)
+        .on_menu_event(move |app, event| match event.id().as_ref() {
+            "open-sync" => {
+                if let Some(window) = app.get_webview_window("main") {
+                    let _ = window.show();
+                    let _ = window.unminimize();
+                    let _ = window.set_focus();
+                }
+            }
+            "toggle-sync" => {
+                let enabled = !engine.automatic_sync();
+                let target = engine.clone();
+                let item = toggle_item.clone();
+                tauri::async_runtime::spawn(async move {
+                    match target
+                        .request("set_automatic_sync", serde_json::json!({"enabled":enabled}))
+                        .await
+                    {
+                        Ok(_) => {
+                            let _ = item.set_text(if enabled {
+                                "Pause automatic sync"
+                            } else {
+                                "Resume automatic sync"
+                            });
+                        }
+                        Err(error) => target.automatic_activity(Some(error.to_string()), false),
+                    }
+                });
+            }
+            "quit-sync" => app.exit(0),
+            _ => {}
+        });
+    if let Some(icon) = app.default_window_icon() {
+        tray = tray.icon(icon.clone());
+    }
+    tray.build(app)?;
+    Ok(())
 }
 #[tauri::command]
 async fn engine_request(
@@ -97,7 +165,36 @@ async fn dispatch_engine_request(
     command: Command,
     args: Value,
 ) -> Result<Value, String> {
+    if matches!(command, Command::SetAutostart) {
+        let enabled = args
+            .get("enabled")
+            .and_then(Value::as_bool)
+            .ok_or("Choose whether to start Sync at login")?;
+        return automatic::set_autostart(enabled).map(|_| serde_json::json!({"enabled":enabled}));
+    }
+    if matches!(command, Command::Status | Command::Diagnostics) {
+        let mut status = engine.status().await.map_err(|e| e.to_string())?;
+        automatic::enrich_status(&engine, &mut status).await;
+        return Ok(status);
+    }
     if let Some(op) = command.name().strip_prefix("managed_") {
+        if op == "launch" {
+            if engine.automatic_sync() {
+                if let Err(error) = automatic::tick(&engine).await {
+                    engine.automatic_activity(Some(error.clone()), false);
+                    return Err(format!("Pending synchronization needs attention before LearnHarness opens: {error}"));
+                }
+            }
+            let result = tauri::async_runtime::spawn_blocking(|| managed::run("launch"))
+                .await
+                .map_err(|_| "Managed session stopped unexpectedly.")??;
+            if engine.automatic_sync() && matches!(result.as_str(), "saved" | "verified") {
+                if let Err(error) = automatic::capture(&engine).await {
+                    engine.automatic_activity(Some(error), false);
+                }
+            }
+            return Ok(Value::String(result));
+        }
         if op == "export" {
             if args.get("consent") != Some(&Value::Bool(true)) {
                 return Err(
@@ -518,6 +615,7 @@ fn main() {
     let inspect_smoke_backup = std::env::args().any(|s| s == "--smoke-backup");
     let inspect_managed_snapshot = std::env::args().any(|s| s == "--smoke-managed-snapshot");
     let visual = std::env::args().any(|s| s == "--visual-test");
+    let background = std::env::args().any(|s| s == "--background");
     let acceptance_peer = std::env::args().any(|s| s == "--managed-acceptance-peer");
     #[cfg(not(feature = "managed-acceptance"))]
     if acceptance_peer {
@@ -570,11 +668,28 @@ fn main() {
                     window.set_title("LearnHarness Sync - isolated visual check")?;
                 }
             }
+            let tray_available = if smoke {
+                false
+            } else {
+                match setup_tray(app, engine.clone()) {
+                    Ok(()) => true,
+                    Err(error) => {
+                        engine.diagnostic(&format!("Tray unavailable: {error}"));
+                        false
+                    }
+                }
+            };
+            if background && tray_available {
+                if let Some(window) = app.get_webview_window("main") {
+                    let _ = window.hide();
+                }
+            }
             let status_engine = engine.clone();
             let handle = app.handle().clone();
             app.manage(Desktop {
                 engine,
                 smoke_report: smoke.then(|| root.join("smoke-report.json")),
+                tray_available,
             });
             #[cfg(feature = "managed-acceptance")]
             if acceptance_peer {
@@ -583,10 +698,18 @@ fn main() {
                 std::thread::spawn(move || managed_acceptance_console(console_engine, console_app));
             }
             tauri::async_runtime::spawn(async move {
+                let mut count = 0u8;
                 loop {
-                    if let Ok(status) = status_engine.status().await {
+                    if count == 0 && status_engine.automatic_sync() {
+                        if let Err(error) = automatic::tick(&status_engine).await {
+                            status_engine.automatic_activity(Some(error), false);
+                        }
+                    }
+                    if let Ok(mut status) = status_engine.status().await {
+                        automatic::enrich_status(&status_engine, &mut status).await;
                         let _ = handle.emit("engine-status", status);
                     }
+                    count = (count + 1) % 5;
                     std::thread::yield_now();
                     tauri::async_runtime::spawn_blocking(|| {
                         std::thread::sleep(Duration::from_secs(2))
@@ -596,6 +719,19 @@ fn main() {
                 }
             });
             Ok(())
+        })
+        .on_window_event(|window, event| {
+            if window.label() != "main" {
+                return;
+            }
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                if let Some(state) = window.app_handle().try_state::<Desktop>() {
+                    if state.tray_available && state.engine.automatic_sync() {
+                        api.prevent_close();
+                        let _ = window.hide();
+                    }
+                }
+            }
         })
         .on_page_load(move |webview, payload| {
             if run_smoke && matches!(payload.event(), tauri::webview::PageLoadEvent::Finished) {

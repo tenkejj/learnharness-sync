@@ -30,11 +30,11 @@ export function LearnHarnessWorkspace() {
     <div className="learnharness-page">
       <header className="page-heading">
         <div>
-          <h1>LearnHarness on both computers</h1>
+          <h1>Your LearnHarness workspace</h1>
           <p>
-            Use your managed LearnHarness workspace here, then send new
-            conversations to your paired computer. Review and apply received
-            changes there.
+            Open LearnHarness here to study. When you close it, Sync saves
+            supported conversations and shares them with your paired devices if
+            automatic synchronization is on.
           </p>
         </div>
       </header>

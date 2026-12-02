@@ -419,6 +419,16 @@
       "version": "1.4.2-1"
     },
     {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libayatana-appindicator/-/tree/0.6.1-1",
+      "license_files": [],
+      "licenses": [
+        "GPL-3.0-only"
+      ],
+      "name": "libayatana-appindicator",
+      "source_project": "https://github.com/AyatanaIndicators/libayatana-appindicator",
+      "version": "0.6.1-1"
+    },
+    {
       "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libcanberra/-/tree/0.30%2Br2%2Bgc0620e4-6",
       "license_files": [],
       "licenses": [
@@ -470,6 +480,26 @@
       "name": "libdatrie",
       "source_project": "https://linux.thai.net/projects/datrie",
       "version": "0.2.14-1"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libdbusmenu-glib/-/tree/18.10.20180917-2",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-only OR LGPL-3.0-only"
+      ],
+      "name": "libdbusmenu-glib",
+      "source_project": "https://launchpad.net/libdbusmenu",
+      "version": "18.10.20180917-2"
+    },
+    {
+      "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libdbusmenu-gtk3/-/tree/18.10.20180917-2",
+      "license_files": [],
+      "licenses": [
+        "LGPL-2.1-only OR LGPL-3.0-only"
+      ],
+      "name": "libdbusmenu-gtk3",
+      "source_project": "https://launchpad.net/libdbusmenu",
+      "version": "18.10.20180917-2"
     },
     {
       "arch_recipe": "https://gitlab.archlinux.org/archlinux/packaging/packages/libelf/-/tree/0.197-1",
