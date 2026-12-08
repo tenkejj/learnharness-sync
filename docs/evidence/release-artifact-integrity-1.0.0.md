@@ -11,3 +11,5 @@ The production build produced AppImage, DEB and RPM installers plus the AppImage
 | `latest.json` | `123180ffd58d6a6762d1097b0f62621a014a47cecdfd512c9c9ae14303dfe62a` |
 
 The [extracted package audit](native-package-audit-1.0.0.json) reports no external engine/private state files and no targeted credentials in all three packages. This is a targeted scan, not an exhaustive security certification. A real in-app replacement against a future signed release remains unverified.
+
+After publication, `gh release view v1.0.0` reported `isPrerelease=true` and SHA-256 digests for all six GitHub assets that matched the local files, including `SHA256SUMS` (`618bde46ef6b154bbc79325449b555871b557497b95d84270af51a3c7bc35af0`). The public AUR recipe downloaded the AppImage from that release and verified its pinned checksum.

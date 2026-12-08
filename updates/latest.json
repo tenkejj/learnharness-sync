@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "notes": "LearnHarness Sync v1.0.0",
+  "platforms": {
+    "linux-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTVVYydmd4U3ljejVVa25jdkpVdkNSam13TDJhWmJLTWsvbi9vc0xFRWtFOWhYNmRYaUJNbXNhdWNwcUVkZ09iNEZ3NE0vbCtKMUcwcXZwSGY2UEpxdDh6cHRmemJ4NmdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzU5MTUzCWZpbGU6TGVhcm5IYXJuZXNzIFN5bmNfMS4wLjBfYW1kNjQuQXBwSW1hZ2UJdmVyc2lvbjoxLjAuMAptbkUxQ0hRZE93ak1ORXdaRy9uOFBkWXhEbUp3ZEVLcE1oTC85b004dkFFTFA1SzhnbDlkaVBEQTRMUW9NcGRnQ0p2TVZvMVZKVGFPMllCQmJ5eElEQT09Cg==",
+      "url": "https://github.com/tenkejj/learnharness-sync/releases/download/v1.0.0/LearnHarness-Sync_1.0.0_amd64.AppImage"
+    }
+  }
+}
