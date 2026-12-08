@@ -1,0 +1,27 @@
+# Maintainer: tenkejj <tenkejj at users dot noreply dot github dot com>
+pkgname=learnharness-sync-bin
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Unofficial local-first LearnHarness sync companion"
+arch=('x86_64')
+url="https://github.com/tenkejj/learnharness-sync"
+license=('MIT')
+depends=('fuse2')
+provides=('learnharness-sync')
+conflicts=('learnharness-sync')
+# The AppImage is already signed. Stripping or debug splitting changes its bytes.
+options=('!strip' '!debug')
+source=('learnharness-sync.desktop' 'learnharness-sync.png' 'LICENSE')
+source_x86_64=("LearnHarness-Sync_1.0.0_amd64.AppImage::https://github.com/tenkejj/learnharness-sync/releases/download/v${pkgver}/LearnHarness-Sync_1.0.0_amd64.AppImage")
+sha256sums=('e0212fa72fbb1799f8bd3983f6161e8afbc9905f19ee2ae426266343e9a58098' '117f3ed407d5c630e8de1870c20939e0bf3c21786042f0b392a0c7838528befa' 'eca718b16d0ef56dc0feb297e44d318298ac657b2abcb6ccb5e5034c4bc9160b')
+sha256sums_x86_64=('0af68304c0919fd73ecf8c9e9805799365fd96133b4e17bee629c9429516150c')
+
+package() {
+  install -Dm755 "$srcdir/LearnHarness-Sync_1.0.0_amd64.AppImage" "$pkgdir/opt/learnharness-sync/LearnHarness-Sync_1.0.0_amd64.AppImage"
+  install -Dm644 "$srcdir/learnharness-sync.desktop" "$pkgdir/usr/share/applications/learnharness-sync.desktop"
+  install -Dm644 "$srcdir/learnharness-sync.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/learnharness-sync.png"
+  install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -d "$pkgdir/usr/bin"
+  printf '#!/bin/sh\nexec /opt/learnharness-sync/LearnHarness-Sync_1.0.0_amd64.AppImage "$@"\n' > "$pkgdir/usr/bin/learnharness-sync"
+  chmod 755 "$pkgdir/usr/bin/learnharness-sync"
+}

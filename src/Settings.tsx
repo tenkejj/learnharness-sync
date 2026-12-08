@@ -10,17 +10,118 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import {
+  checkForUpdate,
   command,
+  installSignedUpdate,
   loadSettings,
   when,
   type Configuration,
   type Status,
+  type UpdateCheck,
 } from "./api";
 import { ErrorNotice } from "./Controls";
 import { useOperation } from "./useEngine";
 import packageInfo from "../package.json";
 function countLabel(value: number, noun: string) {
   return `${value} ${noun}${value === 1 ? "" : "s"}`;
+}
+function Updates() {
+  const [check, setCheck] = useState<UpdateCheck | null>(null);
+  const [consent, setConsent] = useState(false);
+  const [installed, setInstalled] = useState("");
+  const { busy, error, run } = useOperation();
+  return (
+    <section className="updates">
+      <h3>Updates</h3>
+      <p className="secondary-copy">
+        Check for a signed release. AppImage updates can be installed here when
+        this is a writable copy you own. Package installs use their package
+        manager.
+      </p>
+      <button
+        className="secondary"
+        disabled={busy}
+        onClick={() =>
+          void run(async () => {
+            setCheck(null);
+            setConsent(false);
+            setInstalled("");
+            setCheck(await checkForUpdate());
+          })
+        }
+      >
+        {busy && !check ? "Checking…" : "Check for updates"}
+      </button>
+      <ErrorNotice error={error} />
+      {check && (
+        <div className="update-result">
+          <strong role="status">
+            {check.available
+              ? `Version ${check.version} is available`
+              : "No newer signed release found"}
+          </strong>
+          <p>{check.message}</p>
+          {check.available && check.method === "package_manager" && (
+            <p>
+              Update with the same package manager you used to install
+              LearnHarness Sync.
+            </p>
+          )}
+          {check.available &&
+            check.method === "appimage" &&
+            !check.installable && (
+              <p>
+                This AppImage cannot be replaced from here. Get the signed
+                release from{" "}
+                <a
+                  href="https://github.com/tenkejj/learnharness-sync/releases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub Releases
+                </a>
+                .
+              </p>
+            )}
+          {check.available &&
+            check.method === "appimage" &&
+            check.installable &&
+            !installed && (
+              <>
+                <label className="check-row">
+                  <input
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(event) => setConsent(event.target.checked)}
+                    disabled={busy}
+                  />
+                  I authorize replacing this AppImage with the verified signed
+                  update. I will restart Sync afterward.
+                </label>
+                <button
+                  className="primary"
+                  disabled={busy || !consent}
+                  onClick={() =>
+                    void run(async () => {
+                      await installSignedUpdate(check.version!);
+                      setInstalled(check.version!);
+                      setConsent(false);
+                    })
+                  }
+                >
+                  {busy ? "Installing…" : `Install version ${check.version}`}
+                </button>
+              </>
+            )}
+        </div>
+      )}
+      {installed && (
+        <p role="status">
+          Version {installed} is installed. Restart Sync to use it.
+        </p>
+      )}
+    </section>
+  );
 }
 function BackupInspection() {
   const [path, setPath] = useState("");
@@ -285,6 +386,7 @@ export function SettingsContent({
           </span>
         </label>
       </section>
+      <Updates />
       <details className="advanced">
         <summary>
           <SlidersHorizontal aria-hidden="true" />

@@ -1,6 +1,6 @@
 # Set up a second computer
 
-Install the same checksummed [LearnHarness Sync v0.3.0-beta.1 package](INSTALL.md) and the exact reviewed LearnHarness 0.7.0 AppImage on both Linux x86_64 computers. Keep each computer’s Sync profile and identity on that computer. Never copy a profile, pairing key or managed vault between machines.
+Install the same checksummed [LearnHarness Sync v1.0.0 package](INSTALL.md) and the exact reviewed LearnHarness 0.7.0 AppImage on both Linux x86_64 computers. Keep each computer’s Sync profile and identity on that computer. Never copy a profile, pairing key or managed vault between machines.
 
 1. Open LearnHarness Sync on both computers on a reachable IPv4 LAN for pairing.
 2. On each, choose **Add Device**. Select the discovered computer on one side. If discovery is blocked, choose **Can’t find your computer?** and exchange an invitation over a trusted channel.

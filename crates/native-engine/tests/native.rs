@@ -337,6 +337,55 @@ fn managed_deletions_require_a_verified_baseline_and_exact_local_bytes() -> Resu
 }
 
 #[test]
+fn managed_conflict_choices_require_exact_paths_and_preserve_unselected_records() -> Result<()> {
+    use std::collections::BTreeMap;
+    let original = valid_learnharness_payload();
+    let path = "chats/chat_abc123_1234abcd.json";
+    let mut local = original.clone();
+    let mut incoming = original.clone();
+    let mut left: serde_json::Value = serde_json::from_slice(&original[path])?;
+    let mut right = left.clone();
+    left["title"] = json!("Local title");
+    right["title"] = json!("Incoming title");
+    local.insert(path.into(), serde_json::to_vec(&left)?);
+    incoming.insert(path.into(), serde_json::to_vec(&right)?);
+    let manifest = ExportManifest::from_payload(&incoming)?;
+    assert_eq!(
+        harness_sync_native::managed_profile::conflict_paths_for_manifest(
+            &local, &incoming, &manifest
+        )?,
+        vec![path.to_owned()]
+    );
+    assert!(
+        harness_sync_native::managed_profile::merge_records_for_manifest(
+            &local, &incoming, &manifest
+        )
+        .is_err()
+    );
+    let mut choices = BTreeMap::new();
+    choices.insert(path.to_owned(), "local".to_owned());
+    let keep_local =
+        harness_sync_native::managed_profile::merge_records_for_manifest_with_resolutions(
+            &local, &incoming, &manifest, &choices,
+        )?;
+    assert_eq!(keep_local, local);
+    choices.insert(path.to_owned(), "incoming".to_owned());
+    let keep_incoming =
+        harness_sync_native::managed_profile::merge_records_for_manifest_with_resolutions(
+            &local, &incoming, &manifest, &choices,
+        )?;
+    assert_eq!(keep_incoming, incoming);
+    choices.insert("graph/nodes.jsonl".into(), "incoming".into());
+    assert!(
+        harness_sync_native::managed_profile::merge_records_for_manifest_with_resolutions(
+            &local, &incoming, &manifest, &choices,
+        )
+        .is_err()
+    );
+    Ok(())
+}
+
+#[test]
 fn managed_merge_unions_independent_folders_and_preserves_placement_conflicts() -> Result<()> {
     let mut base = valid_learnharness_payload();
     let second = serde_json::json!({
@@ -462,6 +511,23 @@ fn btrfs_managed_apply_creates_independent_backup_and_recovers_unverified_genera
     let manifest = ExportManifest::from_payload(&incoming)?;
     let revision = manifest.revision.clone();
     fs::write(vault.join("active"), b"apply\n")?;
+    let stale = harness_sync_native::managed_profile::apply_incoming_with_resolutions(
+        &vault,
+        &manifest,
+        &incoming,
+        &std::collections::BTreeMap::new(),
+        Some(&"f".repeat(64)),
+        None,
+    )
+    .unwrap_err();
+    assert!(stale
+        .to_string()
+        .contains("changed since the conflict preview"));
+    assert_eq!(
+        fs::read_to_string(vault.join("current"))?.trim(),
+        generation
+    );
+    assert_eq!(fs::read_dir(&backups)?.count(), 0);
     let receipt =
         harness_sync_native::managed_profile::apply_incoming(&vault, &manifest, &incoming)?;
     assert_eq!(receipt["state"], "awaiting_readback");

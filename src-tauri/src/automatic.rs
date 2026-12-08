@@ -9,6 +9,7 @@ use std::{
 };
 
 static GATE: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+const MAX_LOCAL_HISTORY: usize = 1024;
 
 fn autostart_path() -> Result<PathBuf, String> {
     let home = std::env::var_os("HOME").ok_or("HOME is unavailable")?;
@@ -122,6 +123,8 @@ struct Journal {
     #[serde(default)]
     local_revisions: BTreeSet<String>,
     #[serde(default)]
+    local_history: Vec<String>,
+    #[serde(default)]
     applied: BTreeSet<String>,
     #[serde(default)]
     last_applied_revision: Option<String>,
@@ -148,17 +151,70 @@ fn load(root: &Path) -> Result<Journal, String> {
 }
 
 fn save(root: &Path, journal: &Journal) -> Result<(), String> {
-    storage::atomic(
-        &root.join("automatic-sync.json"),
-        &serde_json::to_vec(journal).map_err(|e| e.to_string())?,
-    )
-    .map_err(|e| e.to_string())
+    let bytes = serde_json::to_vec(journal).map_err(|e| e.to_string())?;
+    if bytes.len() > storage::MAX_METADATA {
+        return Err("Automatic sync journal is full; review history before continuing".into());
+    }
+    storage::atomic(&root.join("automatic-sync.json"), &bytes).map_err(|e| e.to_string())
+}
+
+fn ordered_remote_revisions(
+    root: &Path,
+    staged: Vec<learnharness_export::QuarantinedRevision>,
+    journal: &Journal,
+) -> Result<Vec<learnharness_export::QuarantinedRevision>, String> {
+    let mut remaining = Vec::new();
+    for item in staged {
+        if journal.local_revisions.contains(&item.revision)
+            || journal.applied.contains(&item.revision)
+        {
+            continue;
+        }
+        let (manifest, payload) =
+            learnharness_export::load(root, &item.revision).map_err(|error| error.to_string())?;
+        let content = learnharness_export::ExportManifest::from_payload_for_format(
+            &payload,
+            &manifest.format,
+        )
+        .map_err(|error| error.to_string())?
+        .revision;
+        remaining.push((item, manifest.parents.first().cloned(), content));
+    }
+    let mut ordered = Vec::new();
+    while !remaining.is_empty() {
+        let Some(index) = remaining.iter().position(|(_, parent, _)| {
+            parent
+                .as_ref()
+                .is_none_or(|parent| !remaining.iter().any(|(_, _, content)| content == parent))
+        }) else {
+            return Err("Quarantined LearnHarness revisions have cyclic ancestry".into());
+        };
+        ordered.push(remaining.remove(index).0);
+    }
+    Ok(ordered)
+}
+
+fn undelivered_history<'a>(history: &'a [String], delivered: Option<&str>) -> &'a [String] {
+    let start = delivered
+        .and_then(|last| history.iter().position(|revision| revision == last))
+        .map_or(0, |position| position + 1);
+    &history[start..]
 }
 
 pub async fn capture(engine: &Arc<Engine>) -> Result<(), String> {
     let _guard = GATE.lock().await;
     capture_inner(engine).await?;
     tick_inner(engine).await
+}
+
+pub async fn mark_applied(engine: &Arc<Engine>, revision: &str) -> Result<(), String> {
+    let _guard = GATE.lock().await;
+    let root = root(engine).await?;
+    let mut journal = load(&root)?;
+    journal.applied.insert(revision.to_owned());
+    journal.last_applied_revision = Some(revision.to_owned());
+    journal.last_activity = Some(now());
+    save(&root, &journal)
 }
 
 async fn capture_inner(engine: &Arc<Engine>) -> Result<(), String> {
@@ -182,11 +238,22 @@ async fn capture_inner(engine: &Arc<Engine>) -> Result<(), String> {
     } else {
         fresh
     };
+    if journal.local_history.last() != Some(&manifest.revision)
+        && journal.local_history.len() >= MAX_LOCAL_HISTORY
+    {
+        return Err(
+            "Automatic capture history is full; review and back up the profile before continuing"
+                .into(),
+        );
+    }
     journal.pending_local_revision = Some(manifest.revision.clone());
     save(&root, &journal)?;
     learnharness_export::stage(&root, &manifest, &payload).map_err(|e| e.to_string())?;
     journal.last_local_revision = Some(manifest.revision.clone());
-    journal.local_revisions.insert(manifest.revision);
+    journal.local_revisions.insert(manifest.revision.clone());
+    if journal.local_history.last() != Some(&manifest.revision) {
+        journal.local_history.push(manifest.revision);
+    }
     journal.pending_local_revision = None;
     journal.last_activity = Some(now());
     save(&root, &journal)?;
@@ -210,7 +277,13 @@ async fn tick_inner(engine: &Arc<Engine>) -> Result<(), String> {
         // classify our own capture as a remote revision or lose delivery.
         if learnharness_export::load(&root, &revision).is_ok() {
             journal.last_local_revision = Some(revision.clone());
-            journal.local_revisions.insert(revision);
+            journal.local_revisions.insert(revision.clone());
+            if journal.local_history.last() != Some(&revision) {
+                if journal.local_history.len() >= MAX_LOCAL_HISTORY {
+                    return Err("Automatic capture history is full; review and back up the profile before continuing".into());
+                }
+                journal.local_history.push(revision);
+            }
             journal.pending_local_revision = None;
             journal.last_activity = Some(now());
             save(&root, &journal)?;
@@ -229,25 +302,19 @@ async fn tick_inner(engine: &Arc<Engine>) -> Result<(), String> {
             }
         }
     }
-    let staged = learnharness_export::list(&root).map_err(|e| e.to_string())?;
+    let staged = ordered_remote_revisions(
+        &root,
+        learnharness_export::list(&root).map_err(|e| e.to_string())?,
+        &journal,
+    )?;
     // Managed apply is exclusively locked by the supervisor. Active writers,
     // incomplete readback and recovery states are never modified here.
-    if staged.iter().any(|r| {
-        !journal.local_revisions.contains(&r.revision) && !journal.applied.contains(&r.revision)
-    }) {
+    if !staged.is_empty() {
         let state = tauri::async_runtime::spawn_blocking(|| super::managed::run("status"))
             .await
             .map_err(|_| "Managed status worker stopped".to_string())??;
-        if matches!(state.as_str(), "saved" | "verified") {
-            for item in &staged {
-                if !engine.automatic_sync() {
-                    break;
-                }
-                if journal.local_revisions.contains(&item.revision)
-                    || journal.applied.contains(&item.revision)
-                {
-                    continue;
-                }
+        if matches!(state.as_str(), "saved" | "verified") && engine.automatic_sync() {
+            if let Some(item) = staged.first() {
                 let (manifest, payload) =
                     learnharness_export::load(&root, &item.revision).map_err(|e| e.to_string())?;
                 let bundle = learnharness_export::bundle_value(&manifest, &payload)
@@ -275,11 +342,15 @@ async fn tick_inner(engine: &Arc<Engine>) -> Result<(), String> {
                 engine.automatic_activity(None, true);
                 notify("A verified revision is ready for LearnHarness readback.");
                 // Application readback is required before any further apply.
-                break;
             }
         }
     }
     if let Some(revision) = journal.last_local_revision.clone() {
+        let history = if journal.local_history.is_empty() {
+            vec![revision]
+        } else {
+            journal.local_history.clone()
+        };
         let status = engine.status().await.map_err(|e| e.to_string())?;
         let peers = status["transport"]["peers"]
             .as_array()
@@ -292,25 +363,43 @@ async fn tick_inner(engine: &Arc<Engine>) -> Result<(), String> {
             let Some(id) = peer["id"].as_str() else {
                 continue;
             };
-            if journal.delivered.get(id) == Some(&revision) || peer["connected"] != true {
+            if peer["connected"] != true {
                 continue;
             }
-            // The pinned certificate and trusted endpoint are checked by export_managed.
-            let (manifest, payload) =
-                learnharness_export::load(&root, &revision).map_err(|e| e.to_string())?;
-            match engine.export_managed(id, manifest, payload, true).await {
-                Ok(_) => {
-                    journal.delivered.insert(id.to_owned(), revision.clone());
-                    journal.last_activity = Some(now());
-                    save(&root, &journal)?;
-                    engine.automatic_activity(None, true);
-                    notify("Your latest saved session reached a paired computer.");
-                }
-                Err(error) => {
-                    engine.peer_error(id, format!("Automatic transfer will retry: {error}"))
+            for revision in
+                undelivered_history(&history, journal.delivered.get(id).map(String::as_str))
+            {
+                // The pinned certificate and trusted endpoint are checked by export_managed.
+                let (manifest, payload) =
+                    learnharness_export::load(&root, revision).map_err(|e| e.to_string())?;
+                match engine.export_managed(id, manifest, payload, true).await {
+                    Ok(_) => {
+                        journal.delivered.insert(id.to_owned(), revision.clone());
+                        journal.last_activity = Some(now());
+                        save(&root, &journal)?;
+                        engine.automatic_activity(None, true);
+                        notify("A saved session reached a paired computer.");
+                    }
+                    Err(error) => {
+                        engine.peer_error(id, format!("Automatic transfer will retry: {error}"));
+                        break;
+                    }
                 }
             }
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::undelivered_history;
+
+    #[test]
+    fn reconnect_delivers_every_capture_after_last_receipt() {
+        let history = vec!["first".into(), "second".into(), "third".into()];
+        assert_eq!(undelivered_history(&history, Some("first")), &history[1..]);
+        assert_eq!(undelivered_history(&history, None), &history[..]);
+        assert_eq!(undelivered_history(&history, Some("third")), &history[3..]);
+    }
 }

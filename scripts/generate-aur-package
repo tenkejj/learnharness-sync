@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Stamp the Arch/Omarchy AUR recipe from a verified release AppImage."""
+import hashlib
+from pathlib import Path
+import json
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+VERSION = json.loads((ROOT / "package.json").read_text())["version"]
+APPIMAGE = f"LearnHarness-Sync_{VERSION}_amd64.AppImage"
+
+
+def sha256(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def main():
+    if len(sys.argv) != 2:
+        raise SystemExit(f"usage: {sys.argv[0]} path/to/{APPIMAGE}")
+    image = Path(sys.argv[1]).resolve(strict=True)
+    if image.name != APPIMAGE or not image.is_file():
+        raise SystemExit(f"expected regular {APPIMAGE}")
+    out = ROOT / "packaging" / "aur"
+    out.mkdir(exist_ok=True)
+    sources = {
+        "learnharness-sync.desktop": ROOT / "packaging" / "learnharness-sync.desktop",
+        "learnharness-sync.png": ROOT / "src-tauri" / "icons" / "512x512.png",
+        "LICENSE": ROOT / "LICENSE",
+    }
+    for name, source in sources.items():
+        shutil.copyfile(source, out / name)
+    checksum = sha256(image)
+    local_checksums = [sha256(out / name) for name in sources]
+    pkgbuild = f'''# Maintainer: tenkejj <tenkejj at users dot noreply dot github dot com>
+pkgname=learnharness-sync-bin
+pkgver={VERSION}
+pkgrel=1
+pkgdesc="Unofficial local-first LearnHarness sync companion"
+arch=('x86_64')
+url="https://github.com/tenkejj/learnharness-sync"
+license=('MIT')
+depends=('fuse2')
+provides=('learnharness-sync')
+conflicts=('learnharness-sync')
+# The AppImage is already signed. Stripping or debug splitting changes its bytes.
+options=('!strip' '!debug')
+source=('learnharness-sync.desktop' 'learnharness-sync.png' 'LICENSE')
+source_x86_64=("{APPIMAGE}::https://github.com/tenkejj/learnharness-sync/releases/download/v${{pkgver}}/{APPIMAGE}")
+sha256sums=({" ".join(repr(value) for value in local_checksums)})
+sha256sums_x86_64=('{checksum}')
+
+package() {{
+  install -Dm755 "$srcdir/{APPIMAGE}" "$pkgdir/opt/learnharness-sync/{APPIMAGE}"
+  install -Dm644 "$srcdir/learnharness-sync.desktop" "$pkgdir/usr/share/applications/learnharness-sync.desktop"
+  install -Dm644 "$srcdir/learnharness-sync.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/learnharness-sync.png"
+  install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -d "$pkgdir/usr/bin"
+  printf '#!/bin/sh\\nexec /opt/learnharness-sync/{APPIMAGE} "$@"\\n' > "$pkgdir/usr/bin/learnharness-sync"
+  chmod 755 "$pkgdir/usr/bin/learnharness-sync"
+}}
+'''
+    (out / "PKGBUILD").write_text(pkgbuild)
+    srcinfo = subprocess.run(["makepkg", "--printsrcinfo"], cwd=out, check=True,
+                             capture_output=True, text=True).stdout
+    (out / ".SRCINFO").write_text(srcinfo)
+    print(f"Stamped {out / 'PKGBUILD'} for {APPIMAGE} ({checksum})")
+
+
+if __name__ == "__main__":
+    main()

@@ -30,7 +30,11 @@ export type EngineCommand =
   | "managed_snapshot"
   | "managed_export"
   | "managed_apply"
+  | "managed_conflict_preview"
+  | "managed_resolve_conflict"
   | "managed_import"
+  | "update_check"
+  | "update_install"
   | "set_automatic_sync"
   | "set_autostart"
   | "set_peer_endpoint"
@@ -317,4 +321,99 @@ export async function inspectRevision(snapshot: string): Promise<string> {
   )
     throw new Error("The preserved note could not be verified.");
   return result.text;
+}
+
+export type ManagedConflict = {
+  path: string;
+  local: "present";
+  incoming: "present" | "deleted";
+  deletion: boolean;
+};
+
+export type ManagedConflictPreview = {
+  revision: string;
+  current_revision: string;
+  current_generation_digest: string;
+  conflicts: ManagedConflict[];
+};
+
+export async function previewManagedConflicts(
+  revision: string,
+): Promise<ManagedConflictPreview> {
+  const value: unknown = await command("managed_conflict_preview", {
+    revision,
+  });
+  if (
+    !object(value) ||
+    value.revision !== revision ||
+    !string(value.current_revision) ||
+    !value.current_revision ||
+    !string(value.current_generation_digest) ||
+    !value.current_generation_digest ||
+    !Array.isArray(value.conflicts) ||
+    value.conflicts.length > 4096
+  )
+    throw new Error("The conflict preview could not be verified.");
+  const paths = new Set<string>();
+  for (const conflict of value.conflicts) {
+    if (
+      !object(conflict) ||
+      !string(conflict.path) ||
+      !conflict.path ||
+      conflict.path.length > 4096 ||
+      conflict.local !== "present" ||
+      (conflict.incoming !== "present" && conflict.incoming !== "deleted") ||
+      conflict.deletion !== (conflict.incoming === "deleted") ||
+      paths.has(conflict.path)
+    )
+      throw new Error("The conflict preview could not be verified.");
+    paths.add(conflict.path);
+  }
+  return value as ManagedConflictPreview;
+}
+
+export type UpdateCheck = {
+  available: boolean;
+  current_version: string;
+  version?: string;
+  installable: boolean;
+  method: "appimage" | "package_manager";
+  message: string;
+};
+
+export async function checkForUpdate(): Promise<UpdateCheck> {
+  const value: unknown = await command("update_check");
+  if (
+    !object(value) ||
+    !boolean(value.available) ||
+    !string(value.current_version) ||
+    !value.current_version ||
+    value.current_version.length > 80 ||
+    !boolean(value.installable) ||
+    (value.method !== "appimage" && value.method !== "package_manager") ||
+    !string(value.message) ||
+    value.message.length > 2048 ||
+    (value.available && (!string(value.version) || !value.version)) ||
+    (value.version !== undefined &&
+      (!string(value.version) || value.version.length > 80)) ||
+    (value.method === "package_manager" && value.installable)
+  )
+    throw new Error("The update status could not be verified.");
+  return value as UpdateCheck;
+}
+
+export async function installSignedUpdate(version: string): Promise<void> {
+  const value: unknown = await command("update_install", {
+    version,
+    confirmed: true,
+  });
+  if (
+    !object(value) ||
+    value.installed !== true ||
+    value.version !== version ||
+    value.restart_required !== true
+  )
+    throw new Error(
+      "The update result could not be verified. Check the installed version before retrying.",
+    );
 }

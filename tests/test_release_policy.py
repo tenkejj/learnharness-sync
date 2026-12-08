@@ -29,6 +29,12 @@ class ReleasePolicyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary);(root/'source.tar.gz').write_bytes(b'invented source')
             with self.assertRaises(ValueError):collect_assets(root,{'linux':True,'windows':False,'macos':False})
+    def test_prior_bundle_installers_are_not_published_with_v1(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            for name in LINUX_ASSETS | {'LearnHarness-Sync_0.3.0-beta.1_amd64.AppImage'}:
+                (root/name).write_bytes(b'disposable fixture')
+            self.assertEqual({p.name for p in collect_assets(root,{'linux':True,'windows':False,'macos':False})},LINUX_ASSETS)
     def test_private_acceptance_artifact_blocks_release_collection(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)

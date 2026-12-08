@@ -1,11 +1,12 @@
-"""Publish only separately authorized, verified platform artifacts. No shell use."""
+"""Publish only authorized, verified v1 platform artifacts. No shell use."""
 import argparse
 import hashlib
 import json
 from pathlib import Path
 import subprocess
 import sys
-from check_release import VERSION
+from check_release import VERSION, failures, must_be_prerelease
+from prepare_signed_release import manifest_for
 
 AUTHORIZATION = f'I AUTHORIZE LEARNHARNESS SYNC v{VERSION} PUBLIC RELEASE'
 EXTENSIONS = {'.appimage': 'linux', '.deb': 'linux', '.rpm': 'linux', '.exe': 'windows', '.dmg': 'macos'}
@@ -34,6 +35,10 @@ def collect_assets(root, readiness):
             raise ValueError('Private acceptance artifact in release directory')
         platform = EXTENSIONS.get(file.suffix.lower())
         if not platform or readiness[platform] is not True:
+            continue
+        # A shared Tauri bundle directory can contain prior release installers.
+        # Only this exact version is eligible for publication.
+        if VERSION not in file.name:
             continue
         if file.name in names:
             raise ValueError('Duplicate release asset filenames')
@@ -64,17 +69,29 @@ def main():
     parser.add_argument('--artifacts', type=Path, required=True)
     args = parser.parse_args()
     if args.authorization != AUTHORIZATION:
-        raise SystemExit('Explicit beta publication authorization required')
+        raise SystemExit('Explicit v1 publication authorization required')
     root = Path(__file__).resolve().parent.parent
     subprocess.run([sys.executable, str(root / 'scripts/check_release.py')], check=True)
+    gates = json.loads((root / '.github/release-gates.json').read_text())
+    if failures(gates):
+        raise ValueError('Required v1 release gates have not passed')
+    prerelease = must_be_prerelease(gates)
     readiness = json.loads((root / '.github/platform-readiness.json').read_text())
     files = collect_assets(args.artifacts, readiness)
     verify_public_appimages(files)
+    manifest = args.artifacts / 'latest.json'
+    signature = args.artifacts / 'appimage' / (f'LearnHarness-Sync_{VERSION}_amd64.AppImage.sig')
+    if manifest.is_symlink() or signature.is_symlink():
+        raise ValueError('Release signature or manifest symlink refused')
+    if json.loads(manifest.read_text()) != manifest_for(args.artifacts):
+        raise ValueError('Release updater manifest does not match signed AppImage')
     checksums = args.artifacts / 'SHA256SUMS'
-    checksums.write_text(''.join(hashlib.sha256(file.read_bytes()).hexdigest()+'  '+file.name+'\n' for file in files))
-    subprocess.run(['gh','release','create','v'+VERSION,'--repo','tenkejj/learnharness-sync','--prerelease','--verify-tag',
+    all_files = [*files, signature, manifest]
+    checksums.write_text(''.join(hashlib.sha256(file.read_bytes()).hexdigest()+'  '+file.name+'\n' for file in all_files))
+    subprocess.run(['gh','release','create','v'+VERSION,'--repo','tenkejj/learnharness-sync',
+                    *(['--prerelease'] if prerelease else []),'--verify-tag',
                     '--title','LearnHarness Sync v'+VERSION,'--notes-file',str(root/'docs/RELEASE_NOTES.md'),
-                    *map(str,files),str(checksums)],check=True)
+                    *map(str,all_files),str(checksums)],check=True)
 
 if __name__ == '__main__':
     main()

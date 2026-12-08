@@ -1959,6 +1959,15 @@
       "version": "0.14.0"
     },
     {
+      "license": "MIT",
+      "license_files": [
+        "rust/cfb-0.7.3/LICENSE"
+      ],
+      "name": "cfb",
+      "source": "https://crates.io/api/v1/crates/cfb/0.7.3/download",
+      "version": "0.7.3"
+    },
+    {
       "license": "MIT OR Apache-2.0",
       "license_files": [
         "rust/cfg-expr-0.15.8/LICENSE-APACHE",
@@ -2045,6 +2054,16 @@
       "name": "core-foundation",
       "source": "https://crates.io/api/v1/crates/core-foundation/0.10.1/download",
       "version": "0.10.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/core-foundation-0.9.4/LICENSE-APACHE",
+        "rust/core-foundation-0.9.4/LICENSE-MIT"
+      ],
+      "name": "core-foundation",
+      "source": "https://crates.io/api/v1/crates/core-foundation/0.9.4/download",
+      "version": "0.9.4"
     },
     {
       "license": "MIT OR Apache-2.0",
@@ -2291,6 +2310,16 @@
     {
       "license": "MIT OR Apache-2.0",
       "license_files": [
+        "rust/dirs-6.0.0/LICENSE-APACHE",
+        "rust/dirs-6.0.0/LICENSE-MIT"
+      ],
+      "name": "dirs",
+      "source": "https://crates.io/api/v1/crates/dirs/6.0.0/download",
+      "version": "6.0.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
         "rust/dirs-7.0.0/LICENSE-APACHE",
         "rust/dirs-7.0.0/LICENSE-MIT"
       ],
@@ -2483,6 +2512,16 @@
       "name": "field-offset",
       "source": "https://crates.io/api/v1/crates/field-offset/0.3.6/download",
       "version": "0.3.6"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_files": [
+        "rust/filetime-0.2.30/LICENSE-APACHE",
+        "rust/filetime-0.2.30/LICENSE-MIT"
+      ],
+      "name": "filetime",
+      "source": "https://crates.io/api/v1/crates/filetime/0.2.30/download",
+      "version": "0.2.30"
     },
     {
       "license": "MIT OR Apache-2.0",
@@ -2984,6 +3023,17 @@
       "version": "1.12.0"
     },
     {
+      "license": "Apache-2.0 OR ISC OR MIT",
+      "license_files": [
+        "rust/hyper-rustls-0.27.10/LICENSE-APACHE",
+        "rust/hyper-rustls-0.27.10/LICENSE-ISC",
+        "rust/hyper-rustls-0.27.10/LICENSE-MIT"
+      ],
+      "name": "hyper-rustls",
+      "source": "https://crates.io/api/v1/crates/hyper-rustls/0.27.10/download",
+      "version": "0.27.10"
+    },
+    {
       "license": "MIT",
       "license_files": [
         "rust/hyper-util-0.1.21/LICENSE"
@@ -3146,6 +3196,15 @@
     {
       "license": "MIT",
       "license_files": [
+        "rust/infer-0.19.0/LICENSE"
+      ],
+      "name": "infer",
+      "source": "https://crates.io/api/v1/crates/infer/0.19.0/download",
+      "version": "0.19.0"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
         "rust/infer-0.22.0/LICENSE"
       ],
       "name": "infer",
@@ -3249,6 +3308,20 @@
       "name": "jni",
       "source": "https://crates.io/api/v1/crates/jni/0.21.1/download",
       "version": "0.21.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [],
+      "name": "jni",
+      "source": "https://crates.io/api/v1/crates/jni/0.22.4/download",
+      "version": "0.22.4"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [],
+      "name": "jni-macros",
+      "source": "https://crates.io/api/v1/crates/jni-macros/0.22.4/download",
+      "version": "0.22.4"
     },
     {
       "license": "MIT OR Apache-2.0",
@@ -3514,6 +3587,15 @@
       "version": "0.2.1"
     },
     {
+      "license": "MIT",
+      "license_files": [
+        "rust/minisign-verify-0.2.5/LICENSE"
+      ],
+      "name": "minisign-verify",
+      "source": "https://crates.io/api/v1/crates/minisign-verify/0.2.5/download",
+      "version": "0.2.5"
+    },
+    {
       "license": "MIT OR Zlib OR Apache-2.0",
       "license_files": [
         "rust/miniz_oxide-0.8.9/LICENSE",
@@ -3752,6 +3834,13 @@
     {
       "license": "Zlib OR Apache-2.0 OR MIT",
       "license_files": [],
+      "name": "objc2-osa-kit",
+      "source": "https://crates.io/api/v1/crates/objc2-osa-kit/0.3.2/download",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_files": [],
       "name": "objc2-quartz-core",
       "source": "https://crates.io/api/v1/crates/objc2-quartz-core/0.3.2/download",
       "version": "0.3.2"
@@ -3798,6 +3887,16 @@
       "version": "1.21.4"
     },
     {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/openssl-probe-0.2.2/LICENSE-APACHE",
+        "rust/openssl-probe-0.2.2/LICENSE-MIT"
+      ],
+      "name": "openssl-probe",
+      "source": "https://crates.io/api/v1/crates/openssl-probe/0.2.2/download",
+      "version": "0.2.2"
+    },
+    {
       "license": "MPL-2.0",
       "license_files": [
         "rust/option-ext-0.2.0/LICENSE.txt"
@@ -3805,6 +3904,16 @@
       "name": "option-ext",
       "source": "https://crates.io/api/v1/crates/option-ext/0.2.0/download",
       "version": "0.2.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/osakit-0.3.1/LICENSE-APACHE",
+        "rust/osakit-0.3.1/LICENSE-MIT"
+      ],
+      "name": "osakit",
+      "source": "https://crates.io/api/v1/crates/osakit/0.3.1/download",
+      "version": "0.3.1"
     },
     {
       "license": "MIT",
@@ -4344,6 +4453,18 @@
       "version": "0.23.46"
     },
     {
+      "license": "Apache-2.0 OR ISC OR MIT",
+      "license_files": [
+        "rust/rustls-native-certs-0.8.5/LICENSE",
+        "rust/rustls-native-certs-0.8.5/LICENSE-APACHE",
+        "rust/rustls-native-certs-0.8.5/LICENSE-ISC",
+        "rust/rustls-native-certs-0.8.5/LICENSE-MIT"
+      ],
+      "name": "rustls-native-certs",
+      "source": "https://crates.io/api/v1/crates/rustls-native-certs/0.8.5/download",
+      "version": "0.8.5"
+    },
+    {
       "license": "MIT OR Apache-2.0",
       "license_files": [
         "rust/rustls-pki-types-1.16.0/LICENSE-APACHE",
@@ -4352,6 +4473,23 @@
       "name": "rustls-pki-types",
       "source": "https://crates.io/api/v1/crates/rustls-pki-types/1.16.0/download",
       "version": "1.16.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/rustls-platform-verifier-0.7.1/LICENSE-APACHE",
+        "rust/rustls-platform-verifier-0.7.1/LICENSE-MIT"
+      ],
+      "name": "rustls-platform-verifier",
+      "source": "https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/download",
+      "version": "0.7.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [],
+      "name": "rustls-platform-verifier-android",
+      "source": "https://crates.io/api/v1/crates/rustls-platform-verifier-android/0.2.0/download",
+      "version": "0.2.0"
     },
     {
       "license": "ISC",
@@ -4381,6 +4519,15 @@
       "name": "same-file",
       "source": "https://crates.io/api/v1/crates/same-file/1.0.6/download",
       "version": "1.0.6"
+    },
+    {
+      "license": "MIT",
+      "license_files": [
+        "rust/schannel-0.1.31/LICENSE.md"
+      ],
+      "name": "schannel",
+      "source": "https://crates.io/api/v1/crates/schannel/0.1.31/download",
+      "version": "0.1.31"
     },
     {
       "license": "MIT",
@@ -4427,6 +4574,26 @@
       "name": "scopeguard",
       "source": "https://crates.io/api/v1/crates/scopeguard/1.2.0/download",
       "version": "1.2.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/security-framework-3.7.0/LICENSE-APACHE",
+        "rust/security-framework-3.7.0/LICENSE-MIT"
+      ],
+      "name": "security-framework",
+      "source": "https://crates.io/api/v1/crates/security-framework/3.7.0/download",
+      "version": "3.7.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/security-framework-sys-2.17.0/LICENSE-APACHE",
+        "rust/security-framework-sys-2.17.0/LICENSE-MIT"
+      ],
+      "name": "security-framework-sys",
+      "source": "https://crates.io/api/v1/crates/security-framework-sys/2.17.0/download",
+      "version": "2.17.0"
     },
     {
       "license": "MPL-2.0",
@@ -4505,12 +4672,12 @@
     {
       "license": "MIT OR Apache-2.0",
       "license_files": [
-        "rust/serde_json-1.0.154/LICENSE-APACHE",
-        "rust/serde_json-1.0.154/LICENSE-MIT"
+        "rust/serde_json-1.0.157/LICENSE-APACHE",
+        "rust/serde_json-1.0.157/LICENSE-MIT"
       ],
       "name": "serde_json",
-      "source": "https://crates.io/api/v1/crates/serde_json/1.0.154/download",
-      "version": "1.0.154"
+      "source": "https://crates.io/api/v1/crates/serde_json/1.0.157/download",
+      "version": "1.0.157"
     },
     {
       "license": "MIT OR Apache-2.0",
@@ -4650,6 +4817,26 @@
       "name": "simd-adler32",
       "source": "https://crates.io/api/v1/crates/simd-adler32/0.3.10/download",
       "version": "0.3.10"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/simd_cesu8-1.2.1/LICENSE-APACHE",
+        "rust/simd_cesu8-1.2.1/LICENSE-MIT"
+      ],
+      "name": "simd_cesu8",
+      "source": "https://crates.io/api/v1/crates/simd_cesu8/1.2.1/download",
+      "version": "1.2.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/simdutf8-0.1.5/LICENSE-Apache",
+        "rust/simdutf8-0.1.5/LICENSE-MIT"
+      ],
+      "name": "simdutf8",
+      "source": "https://crates.io/api/v1/crates/simdutf8/0.1.5/download",
+      "version": "0.1.5"
     },
     {
       "license": "MIT OR Apache-2.0",
@@ -4887,6 +5074,26 @@
     {
       "license": "MIT OR Apache-2.0",
       "license_files": [
+        "rust/system-configuration-0.7.0/LICENSE-APACHE",
+        "rust/system-configuration-0.7.0/LICENSE-MIT"
+      ],
+      "name": "system-configuration",
+      "source": "https://crates.io/api/v1/crates/system-configuration/0.7.0/download",
+      "version": "0.7.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/system-configuration-sys-0.6.0/LICENSE-APACHE",
+        "rust/system-configuration-sys-0.6.0/LICENSE-MIT"
+      ],
+      "name": "system-configuration-sys",
+      "source": "https://crates.io/api/v1/crates/system-configuration-sys/0.6.0/download",
+      "version": "0.6.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
         "rust/system-deps-6.2.2/LICENSE-APACHE",
         "rust/system-deps-6.2.2/LICENSE-MIT"
       ],
@@ -4914,6 +5121,16 @@
       "name": "tao-macros",
       "source": "https://crates.io/api/v1/crates/tao-macros/0.1.4/download",
       "version": "0.1.4"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/tar-0.4.46/LICENSE-APACHE",
+        "rust/tar-0.4.46/LICENSE-MIT"
+      ],
+      "name": "tar",
+      "source": "https://crates.io/api/v1/crates/tar/0.4.46/download",
+      "version": "0.4.46"
     },
     {
       "license": "Apache-2.0 WITH LLVM-exception",
@@ -4963,6 +5180,24 @@
       "name": "tauri-macros",
       "source": "https://crates.io/api/v1/crates/tauri-macros/2.7.5/download",
       "version": "2.7.5"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [],
+      "name": "tauri-plugin",
+      "source": "https://crates.io/api/v1/crates/tauri-plugin/2.7.0/download",
+      "version": "2.7.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_files": [
+        "rust/tauri-plugin-updater-2.12.0/LICENSE.spdx",
+        "rust/tauri-plugin-updater-2.12.0/LICENSE_APACHE-2.0",
+        "rust/tauri-plugin-updater-2.12.0/LICENSE_MIT"
+      ],
+      "name": "tauri-plugin-updater",
+      "source": "https://crates.io/api/v1/crates/tauri-plugin-updater/2.12.0/download",
+      "version": "2.12.0"
     },
     {
       "license": "Apache-2.0 OR MIT",
@@ -5130,6 +5365,16 @@
       "name": "tokio-macros",
       "source": "https://crates.io/api/v1/crates/tokio-macros/2.7.2/download",
       "version": "2.7.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/tokio-rustls-0.26.6/LICENSE-APACHE",
+        "rust/tokio-rustls-0.26.6/LICENSE-MIT"
+      ],
+      "name": "tokio-rustls",
+      "source": "https://crates.io/api/v1/crates/tokio-rustls/0.26.6/download",
+      "version": "0.26.6"
     },
     {
       "license": "MIT",
@@ -5601,6 +5846,15 @@
       "version": "2.0.2"
     },
     {
+      "license": "CDLA-Permissive-2.0",
+      "license_files": [
+        "rust/webpki-root-certs-1.0.12/LICENSE"
+      ],
+      "name": "webpki-root-certs",
+      "source": "https://crates.io/api/v1/crates/webpki-root-certs/1.0.12/download",
+      "version": "1.0.12"
+    },
+    {
       "license": "MIT",
       "license_files": [],
       "name": "webview2-com",
@@ -5749,6 +6003,16 @@
     {
       "license": "MIT OR Apache-2.0",
       "license_files": [
+        "rust/windows-registry-0.6.1/license-apache-2.0",
+        "rust/windows-registry-0.6.1/license-mit"
+      ],
+      "name": "windows-registry",
+      "source": "https://crates.io/api/v1/crates/windows-registry/0.6.1/download",
+      "version": "0.6.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
         "rust/windows-result-0.4.1/license-apache-2.0",
         "rust/windows-result-0.4.1/license-mit"
       ],
@@ -5789,6 +6053,16 @@
     {
       "license": "MIT OR Apache-2.0",
       "license_files": [
+        "rust/windows-sys-0.60.2/license-apache-2.0",
+        "rust/windows-sys-0.60.2/license-mit"
+      ],
+      "name": "windows-sys",
+      "source": "https://crates.io/api/v1/crates/windows-sys/0.60.2/download",
+      "version": "0.60.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
         "rust/windows-sys-0.61.2/license-apache-2.0",
         "rust/windows-sys-0.61.2/license-mit"
       ],
@@ -5815,6 +6089,16 @@
       "name": "windows-targets",
       "source": "https://crates.io/api/v1/crates/windows-targets/0.52.6/download",
       "version": "0.52.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows-targets-0.53.5/license-apache-2.0",
+        "rust/windows-targets-0.53.5/license-mit"
+      ],
+      "name": "windows-targets",
+      "source": "https://crates.io/api/v1/crates/windows-targets/0.53.5/download",
+      "version": "0.53.5"
     },
     {
       "license": "MIT OR Apache-2.0",
@@ -5859,6 +6143,16 @@
     {
       "license": "MIT OR Apache-2.0",
       "license_files": [
+        "rust/windows_aarch64_gnullvm-0.53.1/license-apache-2.0",
+        "rust/windows_aarch64_gnullvm-0.53.1/license-mit"
+      ],
+      "name": "windows_aarch64_gnullvm",
+      "source": "https://crates.io/api/v1/crates/windows_aarch64_gnullvm/0.53.1/download",
+      "version": "0.53.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
         "rust/windows_aarch64_msvc-0.42.2/license-apache-2.0",
         "rust/windows_aarch64_msvc-0.42.2/license-mit"
       ],
@@ -5875,6 +6169,16 @@
       "name": "windows_aarch64_msvc",
       "source": "https://crates.io/api/v1/crates/windows_aarch64_msvc/0.52.6/download",
       "version": "0.52.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_aarch64_msvc-0.53.1/license-apache-2.0",
+        "rust/windows_aarch64_msvc-0.53.1/license-mit"
+      ],
+      "name": "windows_aarch64_msvc",
+      "source": "https://crates.io/api/v1/crates/windows_aarch64_msvc/0.53.1/download",
+      "version": "0.53.1"
     },
     {
       "license": "MIT OR Apache-2.0",
@@ -5899,12 +6203,32 @@
     {
       "license": "MIT OR Apache-2.0",
       "license_files": [
+        "rust/windows_i686_gnu-0.53.1/license-apache-2.0",
+        "rust/windows_i686_gnu-0.53.1/license-mit"
+      ],
+      "name": "windows_i686_gnu",
+      "source": "https://crates.io/api/v1/crates/windows_i686_gnu/0.53.1/download",
+      "version": "0.53.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
         "rust/windows_i686_gnullvm-0.52.6/license-apache-2.0",
         "rust/windows_i686_gnullvm-0.52.6/license-mit"
       ],
       "name": "windows_i686_gnullvm",
       "source": "https://crates.io/api/v1/crates/windows_i686_gnullvm/0.52.6/download",
       "version": "0.52.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_i686_gnullvm-0.53.1/license-apache-2.0",
+        "rust/windows_i686_gnullvm-0.53.1/license-mit"
+      ],
+      "name": "windows_i686_gnullvm",
+      "source": "https://crates.io/api/v1/crates/windows_i686_gnullvm/0.53.1/download",
+      "version": "0.53.1"
     },
     {
       "license": "MIT OR Apache-2.0",
@@ -5929,6 +6253,16 @@
     {
       "license": "MIT OR Apache-2.0",
       "license_files": [
+        "rust/windows_i686_msvc-0.53.1/license-apache-2.0",
+        "rust/windows_i686_msvc-0.53.1/license-mit"
+      ],
+      "name": "windows_i686_msvc",
+      "source": "https://crates.io/api/v1/crates/windows_i686_msvc/0.53.1/download",
+      "version": "0.53.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
         "rust/windows_x86_64_gnu-0.42.2/license-apache-2.0",
         "rust/windows_x86_64_gnu-0.42.2/license-mit"
       ],
@@ -5945,6 +6279,16 @@
       "name": "windows_x86_64_gnu",
       "source": "https://crates.io/api/v1/crates/windows_x86_64_gnu/0.52.6/download",
       "version": "0.52.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_x86_64_gnu-0.53.1/license-apache-2.0",
+        "rust/windows_x86_64_gnu-0.53.1/license-mit"
+      ],
+      "name": "windows_x86_64_gnu",
+      "source": "https://crates.io/api/v1/crates/windows_x86_64_gnu/0.53.1/download",
+      "version": "0.53.1"
     },
     {
       "license": "MIT OR Apache-2.0",
@@ -5969,6 +6313,16 @@
     {
       "license": "MIT OR Apache-2.0",
       "license_files": [
+        "rust/windows_x86_64_gnullvm-0.53.1/license-apache-2.0",
+        "rust/windows_x86_64_gnullvm-0.53.1/license-mit"
+      ],
+      "name": "windows_x86_64_gnullvm",
+      "source": "https://crates.io/api/v1/crates/windows_x86_64_gnullvm/0.53.1/download",
+      "version": "0.53.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
         "rust/windows_x86_64_msvc-0.42.2/license-apache-2.0",
         "rust/windows_x86_64_msvc-0.42.2/license-mit"
       ],
@@ -5985,6 +6339,16 @@
       "name": "windows_x86_64_msvc",
       "source": "https://crates.io/api/v1/crates/windows_x86_64_msvc/0.52.6/download",
       "version": "0.52.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/windows_x86_64_msvc-0.53.1/license-apache-2.0",
+        "rust/windows_x86_64_msvc-0.53.1/license-mit"
+      ],
+      "name": "windows_x86_64_msvc",
+      "source": "https://crates.io/api/v1/crates/windows_x86_64_msvc/0.53.1/download",
+      "version": "0.53.1"
     },
     {
       "license": "MIT",
@@ -6071,6 +6435,16 @@
       "name": "x509-parser",
       "source": "https://crates.io/api/v1/crates/x509-parser/0.18.1/download",
       "version": "0.18.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "rust/xattr-1.7.0/LICENSE-APACHE",
+        "rust/xattr-1.7.0/LICENSE-MIT"
+      ],
+      "name": "xattr",
+      "source": "https://crates.io/api/v1/crates/xattr/1.7.0/download",
+      "version": "1.7.0"
     },
     {
       "license": "MIT OR Apache-2.0",

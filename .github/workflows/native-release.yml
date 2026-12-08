@@ -19,6 +19,9 @@ jobs:
       - run: cargo test --locked -p harness-sync-core -p harness-sync-native
       - run: npm run test:peers
       - run: scripts/build-linux-candidates
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
       - uses: actions/upload-artifact@v4
         with:
           name: standalone-linux-candidates

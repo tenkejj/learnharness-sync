@@ -260,6 +260,28 @@ pub fn apply(revision: String, bundle: serde_json::Value) -> Result<serde_json::
 }
 
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+pub fn apply_resolved(
+    revision: String,
+    bundle: serde_json::Value,
+    expected_current_revision: String,
+    expected_generation_digest: String,
+    resolutions: std::collections::BTreeMap<String, String>,
+) -> Result<serde_json::Value, String> {
+    request_via(
+        harness_sync_native::managed_bridge::Operation::PrepareResolvedApply {
+            head: revision,
+            bundle,
+            expected_current_revision,
+            expected_generation_digest,
+            resolutions,
+            consent: true,
+        },
+        "apply",
+        false,
+    )
+}
+
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 pub fn import(revision: String, bundle: serde_json::Value) -> Result<serde_json::Value, String> {
     request_via(
         harness_sync_native::managed_bridge::Operation::PrepareImport {
@@ -312,6 +334,17 @@ pub fn apply(_revision: String, _bundle: serde_json::Value) -> Result<serde_json
     Err("Managed Apply requires Linux x86_64".into())
 }
 
+#[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
+pub fn apply_resolved(
+    _revision: String,
+    _bundle: serde_json::Value,
+    _expected_current_revision: String,
+    _expected_generation_digest: String,
+    _resolutions: std::collections::BTreeMap<String, String>,
+) -> Result<serde_json::Value, String> {
+    Err("Managed Apply requires Linux x86_64".into())
+}
+
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 fn request_via(
     operation: harness_sync_native::managed_bridge::Operation,
@@ -322,6 +355,10 @@ fn request_via(
         &operation,
         harness_sync_native::managed_bridge::Operation::Capture { consent: true }
             | harness_sync_native::managed_bridge::Operation::PrepareApply { consent: true, .. }
+            | harness_sync_native::managed_bridge::Operation::PrepareResolvedApply {
+                consent: true,
+                ..
+            }
             | harness_sync_native::managed_bridge::Operation::PrepareImport { consent: true, .. }
     ) {
         180

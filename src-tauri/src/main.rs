@@ -10,6 +10,7 @@ use tauri::{
     tray::TrayIconBuilder,
     Emitter, Manager,
 };
+use tauri_plugin_updater::UpdaterExt;
 
 // The exact 0.6.1 managed-profile apply path passed packaged A→B→A,
 // application readback, active-writer refusal, and interrupted-apply recovery.
@@ -25,6 +26,8 @@ enum Command {
     ManagedSnapshot,
     ManagedExport,
     ManagedApply,
+    ManagedConflictPreview,
+    ManagedResolveConflict,
     ManagedImport,
     Status,
     Settings,
@@ -51,6 +54,8 @@ enum Command {
     SetAutomaticSync,
     SetPeerEndpoint,
     SetAutostart,
+    UpdateCheck,
+    UpdateInstall,
 }
 impl Command {
     fn name(&self) -> &'static str {
@@ -61,6 +66,8 @@ impl Command {
             Self::ManagedSnapshot => "managed_snapshot",
             Self::ManagedExport => "managed_export",
             Self::ManagedApply => "managed_apply",
+            Self::ManagedConflictPreview => "managed_conflict_preview",
+            Self::ManagedResolveConflict => "managed_resolve_conflict",
             Self::ManagedImport => "managed_import",
             Self::Status => "status",
             Self::Settings => "settings",
@@ -87,6 +94,8 @@ impl Command {
             Self::SetAutomaticSync => "set_automatic_sync",
             Self::SetPeerEndpoint => "set_peer_endpoint",
             Self::SetAutostart => "set_autostart",
+            Self::UpdateCheck => "update_check",
+            Self::UpdateInstall => "update_install",
         }
     }
 }
@@ -94,6 +103,34 @@ struct Desktop {
     engine: Arc<Engine>,
     smoke_report: Option<PathBuf>,
     tray_available: bool,
+}
+
+fn appimage_installable() -> bool {
+    use std::os::unix::fs::{MetadataExt, PermissionsExt};
+    let Some(path) = std::env::var_os("APPIMAGE").map(PathBuf::from) else {
+        return false;
+    };
+    if !path.is_absolute() || path.extension().is_none_or(|value| value != "AppImage") {
+        return false;
+    }
+    let Ok(file) = std::fs::symlink_metadata(&path) else {
+        return false;
+    };
+    let Ok(parent) = path
+        .parent()
+        .ok_or(())
+        .and_then(|path| std::fs::metadata(path).map_err(|_| ()))
+    else {
+        return false;
+    };
+    let uid = unsafe { libc::geteuid() };
+    file.is_file()
+        && !file.file_type().is_symlink()
+        && file.uid() == uid
+        && file.permissions().mode() & 0o200 != 0
+        && parent.is_dir()
+        && parent.uid() == uid
+        && parent.permissions().mode() & 0o300 == 0o300
 }
 
 fn setup_tray(app: &mut tauri::App, engine: Arc<Engine>) -> anyhow::Result<()> {
@@ -153,18 +190,85 @@ fn setup_tray(app: &mut tauri::App, engine: Arc<Engine>) -> anyhow::Result<()> {
 }
 #[tauri::command]
 async fn engine_request(
+    app: tauri::AppHandle,
     state: tauri::State<'_, Desktop>,
     command: Command,
     args: Value,
 ) -> Result<Value, String> {
-    dispatch_engine_request(state.engine.clone(), command, args).await
+    dispatch_engine_request(app, state.engine.clone(), command, args).await
 }
 
 async fn dispatch_engine_request(
+    app: tauri::AppHandle,
     engine: Arc<Engine>,
     command: Command,
     args: Value,
 ) -> Result<Value, String> {
+    if matches!(command, Command::UpdateCheck | Command::UpdateInstall) {
+        let installable = appimage_installable();
+        let current_version = app.package_info().version.to_string();
+        if matches!(command, Command::UpdateInstall) {
+            if args.get("confirmed") != Some(&Value::Bool(true)) {
+                return Err("Confirm installing the signed application update".into());
+            }
+            if !installable {
+                return Err("Install this update through your package manager".into());
+            }
+            let state = tauri::async_runtime::spawn_blocking(|| managed::run("status"))
+                .await
+                .map_err(|_| "Managed session status worker stopped unexpectedly")??;
+            if matches!(state.as_str(), "active" | "recovery" | "awaiting-readback") {
+                return Err(
+                    "Finish or recover the managed LearnHarness session before updating".into(),
+                );
+            }
+        }
+        let update = app
+            .updater()
+            .map_err(|e| e.to_string())?
+            .check()
+            .await
+            .map_err(|e| e.to_string())?;
+        let Some(update) = update else {
+            return Ok(serde_json::json!({
+                "available":false,
+                "current_version":current_version,
+                "installable":installable,
+                "method":if installable {"appimage"} else {"package_manager"},
+                "message":"This application is up to date.",
+            }));
+        };
+        if matches!(command, Command::UpdateCheck) {
+            return Ok(serde_json::json!({
+                "available":true,
+                "current_version":current_version,
+                "version":update.version,
+                "installable":installable,
+                "method":if installable {"appimage"} else {"package_manager"},
+                "message":if installable {
+                    "A signed AppImage update is available."
+                } else {
+                    "A signed update is available. Install it through your package manager."
+                },
+            }));
+        }
+        let expected = args
+            .get("version")
+            .and_then(Value::as_str)
+            .ok_or("Check the available update before installing")?;
+        if update.version != expected {
+            return Err("The available update changed; check again before installing".into());
+        }
+        update
+            .download_and_install(|_, _| {}, || {})
+            .await
+            .map_err(|e| e.to_string())?;
+        return Ok(serde_json::json!({
+            "installed":true,
+            "version":update.version,
+            "restart_required":true,
+        }));
+    }
     if matches!(command, Command::SetAutostart) {
         let enabled = args
             .get("enabled")
@@ -244,6 +348,121 @@ async fn dispatch_engine_request(
             })
             .await
             .map_err(|_| "Managed apply helper stopped unexpectedly.")??;
+            automatic::mark_applied(&engine, &revision).await?;
+            return Ok(result);
+        }
+        if op == "conflict_preview" || op == "resolve_conflict" {
+            let revision = args
+                .get("revision")
+                .and_then(Value::as_str)
+                .ok_or("Choose a quarantined LearnHarness revision")?
+                .to_owned();
+            let (manifest, incoming) = engine
+                .staged_managed(&revision)
+                .await
+                .map_err(|e| e.to_string())?;
+            let before = tauri::async_runtime::spawn_blocking(managed::snapshot)
+                .await
+                .map_err(|_| "Managed snapshot worker stopped unexpectedly.")??;
+            let (current_manifest, current) =
+                tauri::async_runtime::spawn_blocking(|| managed::capture_for_export(true))
+                    .await
+                    .map_err(|_| "Managed conflict preview worker stopped unexpectedly.")??;
+            let after = tauri::async_runtime::spawn_blocking(managed::snapshot)
+                .await
+                .map_err(|_| "Managed snapshot worker stopped unexpectedly.")??;
+            if before["digest"] != after["digest"]
+                || before["format"] != manifest.format
+                || current_manifest.format != manifest.format
+            {
+                return Err("The managed profile changed during conflict review, or uses another LearnHarness version".into());
+            }
+            let generation_digest = after["digest"]
+                .as_str()
+                .ok_or("Managed generation digest is unavailable")?;
+            let conflicts = harness_sync_native::managed_profile::conflict_paths_for_manifest(
+                &current, &incoming, &manifest,
+            )
+            .map_err(|e| e.to_string())?;
+            if op == "conflict_preview" {
+                let rows: Vec<_> = conflicts
+                    .iter()
+                    .map(|path| {
+                        let deletion = manifest.deletions.iter().any(|item| item.path == *path);
+                        serde_json::json!({
+                            "path": path,
+                            "local": "present",
+                            "incoming": if deletion { "deleted" } else { "present" },
+                            "deletion": deletion,
+                        })
+                    })
+                    .collect();
+                return Ok(
+                    serde_json::json!({"revision":revision,"current_revision":current_manifest.revision,"current_generation_digest":generation_digest,"conflicts":rows}),
+                );
+            }
+            if args.get("confirmed") != Some(&Value::Bool(true)) {
+                return Err("Confirm the selected conflict choices before applying them.".into());
+            }
+            let expected = args
+                .get("current_revision")
+                .and_then(Value::as_str)
+                .ok_or("Review the current profile before resolving conflicts")?;
+            let expected_generation = args
+                .get("current_generation_digest")
+                .and_then(Value::as_str)
+                .ok_or("Review the managed generation before resolving conflicts")?;
+            if expected != current_manifest.revision {
+                return Err("The managed profile changed since the conflict preview; review the conflict again".into());
+            }
+            if expected_generation != generation_digest {
+                return Err("The managed generation changed since the conflict preview; review the conflict again".into());
+            }
+            let rows = args
+                .get("resolutions")
+                .and_then(Value::as_array)
+                .ok_or("Choose how to resolve every conflicting record")?;
+            if rows.len() != conflicts.len() {
+                return Err("Choose how to resolve every conflicting record".into());
+            }
+            let mut resolutions = std::collections::BTreeMap::new();
+            for row in rows {
+                let path = row
+                    .get("path")
+                    .and_then(Value::as_str)
+                    .ok_or("Invalid conflict path")?;
+                let choice = row
+                    .get("choice")
+                    .and_then(Value::as_str)
+                    .ok_or("Invalid conflict choice")?;
+                if !matches!(choice, "local" | "incoming")
+                    || conflicts
+                        .binary_search_by(|item| item.as_str().cmp(path))
+                        .is_err()
+                    || resolutions
+                        .insert(path.to_owned(), choice.to_owned())
+                        .is_some()
+                {
+                    return Err("Invalid or repeated conflict choice".into());
+                }
+            }
+            let bundle =
+                harness_sync_native::learnharness_export::bundle_value(&manifest, &incoming)
+                    .map_err(|e| e.to_string())?;
+            let expected = expected.to_owned();
+            let expected_generation = expected_generation.to_owned();
+            let result = tauri::async_runtime::spawn_blocking(move || {
+                managed::apply_resolved(
+                    revision.clone(),
+                    bundle,
+                    expected,
+                    expected_generation,
+                    resolutions,
+                )
+            })
+            .await
+            .map_err(|_| "Managed conflict resolution worker stopped unexpectedly.")??;
+            automatic::mark_applied(&engine, &manifest.revision).await?;
             return Ok(result);
         }
         if op == "import" {
@@ -256,14 +475,22 @@ async fn dispatch_engine_request(
                 .filter(|value| !value.is_empty() && value.len() <= 4096)
                 .ok_or("Choose a read-only LearnHarness backup")?
                 .to_owned();
+            let source_format = args
+                .get("source_format")
+                .and_then(Value::as_str)
+                .map(str::to_owned);
             let result = tauri::async_runtime::spawn_blocking(move || {
                 let selected = harness_sync_native::compatibility::detect_from_env()
                     .map_err(|error| error.to_string())?;
-                let (manifest, payload) = harness_sync_native::backup_inspection::import_bundle(
-                    std::path::Path::new(&path),
-                    &selected.build.wire_format,
-                )
-                .map_err(|error| error.to_string())?;
+                let destination = selected.build.wire_format;
+                let source = source_format.as_deref().unwrap_or(&destination);
+                let (manifest, payload) =
+                    harness_sync_native::backup_inspection::import_bundle_from_format(
+                        std::path::Path::new(&path),
+                        source,
+                        &destination,
+                    )
+                    .map_err(|error| error.to_string())?;
                 let bundle =
                     harness_sync_native::learnharness_export::bundle_value(&manifest, &payload)
                         .map_err(|error| error.to_string())?;
@@ -383,8 +610,12 @@ fn managed_acceptance_console(engine: Arc<Engine>, app: tauri::AppHandle) {
             .get("args")
             .cloned()
             .unwrap_or_else(|| serde_json::json!({}));
-        let result =
-            tauri::async_runtime::block_on(dispatch_engine_request(engine.clone(), command, args));
+        let result = tauri::async_runtime::block_on(dispatch_engine_request(
+            app.clone(),
+            engine.clone(),
+            command,
+            args,
+        ));
         match result {
             Ok(value) => println!("ACCEPTANCE_RESULT {{\"ok\":true,\"result\":{}}}", value),
             Err(error) => println!(
@@ -493,6 +724,34 @@ fn main() {
                         std::thread::sleep(Duration::from_secs(300));
                     }
                     Ok(applied)
+                }
+                harness_sync_native::managed_bridge::Operation::PrepareResolvedApply {
+                    head,
+                    bundle,
+                    expected_current_revision,
+                    expected_generation_digest,
+                    resolutions,
+                    consent: true,
+                } => {
+                    let vault = std::path::Path::new("/vault");
+                    anyhow::ensure!(
+                        std::fs::read(vault.join("active"))? == b"apply\n",
+                        "Managed apply is not exclusively active"
+                    );
+                    let (manifest, payload) =
+                        harness_sync_native::learnharness_export::parse_bundle(&bundle)?;
+                    anyhow::ensure!(
+                        manifest.revision == head,
+                        "Apply revision does not match its verified content"
+                    );
+                    harness_sync_native::managed_profile::apply_incoming_with_resolutions(
+                        vault,
+                        &manifest,
+                        &payload,
+                        &resolutions,
+                        Some(&expected_current_revision),
+                        Some(&expected_generation_digest),
+                    )
                 }
                 harness_sync_native::managed_bridge::Operation::PrepareImport {
                     head,
@@ -629,6 +888,7 @@ fn main() {
     }
     let smoke = run_smoke || visual;
     let app = tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .invoke_handler(tauri::generate_handler![engine_request, smoke_report])
         .setup(move |app| {
             let root = if smoke {

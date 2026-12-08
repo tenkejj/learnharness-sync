@@ -7,6 +7,8 @@ cd "$root"
 export CARGO_ENCODED_RUSTFLAGS="${CARGO_ENCODED_RUSTFLAGS:+$CARGO_ENCODED_RUSTFLAGS$'\x1f'}--remap-path-prefix=$HOME=/build/user"$'\x1f'"--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/build/cargo"$'\x1f'"--remap-path-prefix=$root=/build/harness-sync"
 export CFLAGS="${CFLAGS:-} -ffile-prefix-map=$HOME=/build/user"
 export CXXFLAGS="${CXXFLAGS:-} -ffile-prefix-map=$HOME=/build/user"
+: "${TAURI_SIGNING_PRIVATE_KEY:?Set the protected Tauri updater signing key before packaging}"
+: "${TAURI_SIGNING_PRIVATE_KEY_PASSWORD:?Set the protected Tauri updater signing password before packaging}"
 npm run tauri -- build --bundles appimage,deb,rpm -- --locked
 # Tauri retains the display name in its output. Publish portable filenames.
 for dest in target/release/bundle/{appimage,deb,rpm}/'LearnHarness Sync'[_-]*; do
@@ -16,6 +18,7 @@ done
 version=$(node -p "require('./package.json').version")
 assets=(
   "appimage/LearnHarness-Sync_${version}_amd64.AppImage"
+  "appimage/LearnHarness-Sync_${version}_amd64.AppImage.sig"
   "deb/LearnHarness-Sync_${version}_amd64.deb"
   "rpm/LearnHarness-Sync-${version}-1.x86_64.rpm"
 )
@@ -28,7 +31,9 @@ if [[ $console_status -ne 64 || $console_message != *'test-only peer console is 
   echo 'Refusing to package an AppImage with the private acceptance console.' >&2
   exit 1
 fi
+python scripts/prepare_signed_release.py target/release/bundle
 (
   cd target/release/bundle
+  assets+=("latest.json")
   sha256sum "${assets[@]}" > SHA256SUMS
 )

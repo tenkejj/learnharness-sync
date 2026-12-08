@@ -16,7 +16,7 @@ Keep the managed profile, original profile, backups and received revisions when 
 | Import refuses a source | Close the original LearnHarness first and choose an already read-only Btrfs snapshot of a profile from the same supported version as the managed AppImage. The managed destination must be empty. A passing backup inspection is only a parser check, not an import authorization or version proof. |
 | Conflict preserved | Open **History** to inspect both branches. A newer timestamp is not a merge rule. Do not remove object or backup files; see [Recovery](RECOVERY.md). |
 | Applied data awaits readback | Open managed LearnHarness, inspect the conversations, and close its window normally. Sync then checks the application-level readback. |
-| AppImage will not mount | Run `./LearnHarness-Sync_0.3.0-beta.1_amd64.AppImage --appimage-extract-and-run` or install the DEB/RPM package for your distribution. |
+| AppImage will not mount | Run `./LearnHarness-Sync_1.0.0_amd64.AppImage --appimage-extract-and-run` or install the DEB/RPM package for your distribution. |
 | Renderer fails on Wayland | The package sets a per-process WebKit renderer default. If your graphics driver still fails, try `GDK_BACKEND=x11` for this app under XWayland. |
 
 For technical error details, open **Settings → Advanced → Diagnostics**. Report a reproducible issue without posting device keys, provider credentials or personal transcripts. [Security reporting](../SECURITY.md)

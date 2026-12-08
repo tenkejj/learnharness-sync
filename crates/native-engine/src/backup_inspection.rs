@@ -1,6 +1,8 @@
 //! Local read-only schema inspection. No engine store, peer, launcher or apply capability.
 use anyhow::{ensure, Context, Result};
-use harness_sync_core::{learnharness_061, Payload, MAX_FILE, MAX_FILES, MAX_TOTAL};
+use harness_sync_core::{
+    learnharness_061, learnharness_070, Payload, MAX_FILE, MAX_FILES, MAX_TOTAL,
+};
 use rustix::fs::{openat2, Dir, FileType, Mode, OFlags, ResolveFlags, CWD};
 use serde_json::{json, Value};
 use std::{
@@ -141,10 +143,30 @@ pub fn import_bundle(
     path: &Path,
     format: &str,
 ) -> Result<(crate::learnharness_export::ExportManifest, Payload)> {
+    import_bundle_from_format(path, format, format)
+}
+
+/// A qualified 0.6.1 snapshot can seed an empty 0.7.0 vault only when every
+/// record is accepted by both strict schemas. Bytes are preserved exactly;
+/// the destination transaction supplies its own backup and readback gate.
+pub fn import_bundle_from_format(
+    path: &Path,
+    source_format: &str,
+    destination_format: &str,
+) -> Result<(crate::learnharness_export::ExportManifest, Payload)> {
+    ensure!(
+        source_format == destination_format
+            || (source_format == learnharness_061::FORMAT
+                && destination_format == learnharness_070::FORMAT),
+        "Only a qualified 0.6.1 to 0.7.0 migration is supported"
+    );
     let records = read_supported_records(path, MAX_TOTAL)?;
-    crate::learnharness_export::validate_payload_for_format(format, &records)?;
-    let manifest =
-        crate::learnharness_export::ExportManifest::from_payload_for_format(&records, format)?;
+    crate::learnharness_export::validate_payload_for_format(source_format, &records)?;
+    crate::learnharness_export::validate_payload_for_format(destination_format, &records)?;
+    let manifest = crate::learnharness_export::ExportManifest::from_payload_for_format(
+        &records,
+        destination_format,
+    )?;
     Ok((manifest, records))
 }
 
@@ -261,6 +283,26 @@ mod tests {
         assert_eq!(records["chats/chat_abc123_1234abcd.json"], original);
         assert!(!records.contains_key("settings.json"));
         assert_eq!(fs::read(data.join("chat_abc123_1234abcd.json"))?, original);
+        let (migration, migrated) = import_bundle_from_format(
+            &snapshot,
+            learnharness_061::FORMAT,
+            learnharness_070::FORMAT,
+        )?;
+        assert_eq!(migration.format, learnharness_070::FORMAT);
+        assert_eq!(migrated, records);
+        assert_eq!(migration.revision, manifest.revision);
+        assert!(import_bundle_from_format(
+            &snapshot,
+            learnharness_070::FORMAT,
+            learnharness_061::FORMAT,
+        )
+        .is_err());
+        assert!(import_bundle_from_format(
+            &source,
+            learnharness_061::FORMAT,
+            learnharness_070::FORMAT,
+        )
+        .is_err());
         let vault = temporary.path().join("vault");
         let generation = "session.12345678-1234-1234-1234-123456789abc";
         let destination = vault

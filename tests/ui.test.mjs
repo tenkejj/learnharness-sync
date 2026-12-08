@@ -485,6 +485,12 @@ test("managed apply requires explicit consent and reports application readback s
       detected: true,
       managed_exports: [{ revision: "a".repeat(64), files: 6, bytes: 4932 }],
     }),
+    managed_conflict_preview: async ({ revision }) => ({
+      revision,
+      current_revision: "c".repeat(64),
+      current_generation_digest: "e".repeat(64),
+      conflicts: [],
+    }),
     managed_apply: async (args) => {
       applied.push(args);
       return { state: "awaiting_readback", applied: true };
@@ -524,12 +530,12 @@ test("managed apply requires explicit consent and reports application readback s
     );
     await managedPage
       .getByRole("checkbox", {
-        name: /I authorize applying this verified revision/,
+        name: /I authorize applying this verified revision with a backup/,
       })
       .check();
     await apply.click();
     await managedPage
-      .getByText(/managed profile is updated and backed up/i)
+      .getByText(/Data is backed up and staged in this workspace/i)
       .waitFor();
     assert.deepEqual(applied, [{ revision: "a".repeat(64), confirmed: true }]);
     assert.equal(
@@ -543,7 +549,143 @@ test("managed apply requires explicit consent and reports application readback s
   }
 });
 
-test("existing-profile import requires a selected snapshot and explicit consent", async () => {
+test("managed conflict resolution requires every choice and explicit deletion consent", async () => {
+  const resolved = [];
+  const revision = "d".repeat(64);
+  const currentRevision = "c".repeat(64);
+  const currentGenerationDigest = "e".repeat(64);
+  const managedPage = await bridge(a, {
+    settings: async () => ({
+      version: 2,
+      name: "Studio desktop",
+      production_mutation: false,
+      installation: "LearnHarness 0.7.0 verified",
+      compatible: true,
+      profile: "/managed/test",
+    }),
+    managed_status: async () => "saved",
+    status: async () => ({
+      ...(await a.request("status")),
+      detected: true,
+      managed_exports: [{ revision, files: 2, bytes: 2048 }],
+    }),
+    managed_conflict_preview: async (args) => {
+      assert.deepEqual(args, { revision });
+      return {
+        revision,
+        current_revision: currentRevision,
+        current_generation_digest: currentGenerationDigest,
+        conflicts: [
+          {
+            path: "chats/chat_local123_1234abcd.json",
+            local: "present",
+            incoming: "present",
+            deletion: false,
+          },
+          {
+            path: "chats/chat_removed_1234abcd.json",
+            local: "present",
+            incoming: "deleted",
+            deletion: true,
+          },
+        ],
+      };
+    },
+    managed_resolve_conflict: async (args) => {
+      resolved.push(args);
+      return {
+        state: "awaiting_readback",
+        applied: true,
+        application_verified: false,
+      };
+    },
+  });
+  try {
+    await managedPage
+      .getByRole("button", { name: "LearnHarness", exact: true })
+      .click();
+    const apply = managedPage.getByRole("button", {
+      name: "Apply reviewed choices",
+    });
+    await apply.waitFor();
+    assert.equal(await apply.isDisabled(), true);
+    await managedPage
+      .getByRole("radio", { name: "Keep this computer’s record" })
+      .first()
+      .check();
+    assert.equal(await apply.isDisabled(), true);
+    await managedPage
+      .getByRole("radio", { name: "Accept deletion from the other computer" })
+      .check();
+    assert.equal(await apply.isDisabled(), true);
+    await managedPage
+      .getByRole("checkbox", { name: /Selected records will be deleted/ })
+      .check();
+    await shot(managedPage, "managed-conflict-review-fixture-1180");
+    await managedPage.setViewportSize({ width: 420, height: 740 });
+    await noOverflow(managedPage);
+    await apply.scrollIntoViewIfNeeded();
+    await shot(managedPage, "managed-conflict-review-fixture-420");
+    await apply.click();
+    assert.deepEqual(resolved, [
+      {
+        revision,
+        current_revision: currentRevision,
+        current_generation_digest: currentGenerationDigest,
+        resolutions: [
+          { path: "chats/chat_local123_1234abcd.json", choice: "local" },
+          { path: "chats/chat_removed_1234abcd.json", choice: "incoming" },
+        ],
+        confirmed: true,
+      },
+    ]);
+  } finally {
+    await managedPage.close();
+  }
+});
+
+test("updates keep package installs with the package manager and gate signed AppImage installation", async () => {
+  let checks = 0;
+  const installs = [];
+  const page = await bridge(a, {
+    update_check: async () => ({
+      available: true,
+      current_version: "1.0.0",
+      version: "1.0.1",
+      installable: checks++ > 0,
+      method: checks === 1 ? "package_manager" : "appimage",
+      message: "A signed release is available.",
+    }),
+    update_install: async (args) => {
+      installs.push(args);
+      return { installed: true, version: "1.0.1", restart_required: true };
+    },
+  });
+  try {
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page.getByRole("button", { name: "Check for updates" }).click();
+    await page.getByText(/same package manager you used/).waitFor();
+    assert.equal(
+      await page.getByRole("button", { name: "Install version 1.0.1" }).count(),
+      0,
+    );
+    await page.getByRole("button", { name: "Check for updates" }).click();
+    const install = page.getByRole("button", { name: "Install version 1.0.1" });
+    await install.waitFor();
+    assert.equal(await install.isDisabled(), true);
+    await page
+      .getByRole("checkbox", { name: /I authorize replacing this AppImage/ })
+      .check();
+    await shot(page, "signed-update-fixture-1180");
+    await install.click();
+    await page.getByText(/Restart Sync to use it/).waitFor();
+    assert.deepEqual(installs, [{ version: "1.0.1", confirmed: true }]);
+  } finally {
+    await page.close();
+  }
+});
+
+test("existing-profile migration requires a selected snapshot and fresh consent", async () => {
   const imports = [];
   const managedPage = await bridge(a, {
     settings: async () => ({
@@ -575,28 +717,38 @@ test("existing-profile import requires a selected snapshot and explicit consent"
     await managedPage
       .getByText(/Sign in to your AI provider inside the managed LearnHarness/)
       .waitFor();
-    await managedPage
-      .getByText("Import conversations from an existing profile")
-      .click();
+    await managedPage.getByText("Bring in existing conversations").click();
     const importButton = managedPage.getByRole("button", {
       name: "Import supported data",
     });
     assert.equal(await importButton.isDisabled(), true);
     await managedPage
       .getByRole("textbox", { name: "Read-only snapshot path" })
-      .fill("/snapshots/closed-learnharness-070");
+      .fill("/snapshots/closed-learnharness-061");
     assert.equal(await importButton.isDisabled(), true);
     await managedPage
       .getByRole("checkbox", {
-        name: /I chose a read-only snapshot of my closed LearnHarness profile/,
+        name: /I checked the snapshot and its version/,
       })
       .check();
+    await managedPage
+      .getByRole("combobox", { name: "Snapshot LearnHarness version" })
+      .selectOption("0.6.1");
+    assert.equal(await importButton.isDisabled(), true);
+    await managedPage
+      .getByRole("checkbox", { name: /authorize migration/ })
+      .check();
+    await shot(managedPage, "managed-migration-fixture-1180");
     await importButton.click();
     await managedPage
-      .getByText(/Data is in the managed profile\. Open LearnHarness/)
+      .getByText(/Data is backed up and staged in this workspace/)
       .waitFor();
     assert.deepEqual(imports, [
-      { path: "/snapshots/closed-learnharness-070", confirmed: true },
+      {
+        path: "/snapshots/closed-learnharness-061",
+        source_format: "learnharness-0.6.1-disposable-v1",
+        confirmed: true,
+      },
     ]);
   } finally {
     await managedPage.close();

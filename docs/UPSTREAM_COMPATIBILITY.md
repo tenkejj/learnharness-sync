@@ -19,7 +19,7 @@ A complete, clean managed capture can carry a version 2 manifest naming the cont
 
 This matrix describes the validated on-disk and wire formats, not a guarantee of any external provider account or model. The pinned 0.7.0 application owns ChatGPT browser OAuth, including PKCE, a loopback callback, token refresh, persistent local session and logout. Sync's managed launcher opens only a validated official authorization URL in the host browser; OAuth credentials stay in the managed profile and never enter a peer export. Automated browser-bridge and parser checks do not substitute for a live personal-account sign-in, which remains unverified.
 
-Existing-profile import reads a user-selected read-only Btrfs snapshot of a cleanly closed source and requires an empty managed vault. The source must have come from the same supported LearnHarness version as the selected managed AppImage. The 0.6.1 and 0.7.0 persisted chat and graph schemas do not prove that version, so the user must verify it. Import excludes source credentials, settings and caches; the destination retains its own device-local configuration. A separate destination backup and application readback complete the import.
+Existing-profile import reads a user-selected read-only Btrfs snapshot of a cleanly closed source and requires an empty managed vault. For ordinary-profile import, the source must have come from the same supported LearnHarness version as the selected managed AppImage; the separate one-way migration below is the only cross-version exception. The 0.6.1 and 0.7.0 persisted chat and graph schemas do not prove that version, so the user must verify it. Import excludes source credentials, settings and caches; the destination retains its own device-local configuration. A separate destination backup and application readback complete the import.
 
 ## Detection and pinned execution
 
@@ -29,7 +29,7 @@ The supervisor copies the pinned executable to a temporary extraction directory,
 
 The upstream 0.6.1 and 0.7.0 source packages identify their license as AGPL-3.0-only. LearnHarness Sync retains only the user's own verified AppImage locally; it does not redistribute or bundle that executable. This private copy keeps a managed profile on its qualified build.
 
-**There is no production cross-version profile migration.** A 0.6.1 vault is not opened by 0.7.0. Retaining both builds gives two independent managed profiles, not an automatic upgrade. Testing a disposable 0.6.1 clone under 0.7.0 established a read-only compatibility observation, not permission to migrate a user's profile. This limitation protects existing data while the upgrade transaction remains unqualified.
+A qualified **0.6.1 → 0.7.0** migration imports supported records from an explicitly selected, read-only Btrfs snapshot into an empty 0.7.0 managed vault. The source remains untouched, both formats are validated, and the destination uses the normal transactional backup and Apply path. Queued or quarantined peer revisions remain in their original wire format and do not automatically migrate into the other vault. The destination keeps its own provider credentials and settings; none are copied. The reverse 0.7.0 → 0.6.1 direction, occupied destinations, writable sources and unverified upstream binaries are refused. A disposable Btrfs fixture passed source preservation, dual-format validation, exact record preservation, reverse refusal and transactional Apply; packaged 0.7.0 application readback remains an outstanding check.
 
 ## Future release qualification
 
@@ -44,4 +44,4 @@ To qualify a future release:
 5. Run packaged A→B→A over authenticated QUIC, version-mismatch refusal, concurrent writer refusal and application readback on independent disposable profiles. Run the physical two-device real-data acceptance before a public compatibility claim.
 6. Only after manual review, update the catalog and any required parser/wire/vault code in a reviewed commit. A future build with an unchanged schema still needs exact-binary qualification and a separately tested vault upgrade transaction. Do not change the matrix as a substitute for those tests.
 
-The v0.3.0-beta.1 release has no qualified profile-upgrade command. The monitor is a notification and preliminary test gate, not an automatic compatibility updater. [Known limitations](KNOWN_LIMITATIONS.md) · [Release readiness](RELEASE_READINESS.md)
+The upstream monitor is a notification and preliminary test gate, not an automatic compatibility updater. The qualified migration path above is explicit and one-way; future LearnHarness versions still need separate binary and transaction qualification. [Known limitations](KNOWN_LIMITATIONS.md) · [Release readiness](RELEASE_READINESS.md)

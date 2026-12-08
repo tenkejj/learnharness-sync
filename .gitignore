@@ -71,7 +71,9 @@ PROMPT_FOR_CODEX.md
 !assets/brand/*.png
 !public/brand/*.png
 !src-tauri/icons/*.png
+!packaging/aur/learnharness-sync.png
 !docs/evidence/ux/home-empty-1180.png
+!docs/evidence/ux/v1-fixture-*.png
 **/data/chats/
 **/data/graph/
 **/data/jobs/

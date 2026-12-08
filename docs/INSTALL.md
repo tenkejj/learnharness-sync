@@ -1,6 +1,6 @@
 # Install LearnHarness Sync on Linux
 
-The v0.3.0-beta.1 packages target Linux x86_64. Download the AppImage, DEB or RPM and `SHA256SUMS` from the [public prerelease](https://github.com/tenkejj/learnharness-sync/releases/tag/v0.3.0-beta.1). Check the downloaded files in one directory:
+The v1.0.0 packages target Linux x86_64. Download the AppImage, DEB or RPM and `SHA256SUMS` from the [v1.0.0 release](https://github.com/tenkejj/learnharness-sync/releases/tag/v1.0.0). Check the downloaded files in one directory:
 
 ```sh
 sha256sum -c --ignore-missing SHA256SUMS
@@ -10,21 +10,21 @@ Choose one package:
 
 ```sh
 # Portable AppImage
-chmod u+x LearnHarness-Sync_0.3.0-beta.1_amd64.AppImage
-./LearnHarness-Sync_0.3.0-beta.1_amd64.AppImage
+chmod u+x LearnHarness-Sync_1.0.0_amd64.AppImage
+./LearnHarness-Sync_1.0.0_amd64.AppImage
 
 # Ubuntu or Debian
-sudo apt install ./LearnHarness-Sync_0.3.0-beta.1_amd64.deb
+sudo apt install ./LearnHarness-Sync_1.0.0_amd64.deb
 
 # Fedora or another RPM distribution
-sudo dnf install ./LearnHarness-Sync-0.3.0-beta.1-1.x86_64.rpm
+sudo dnf install ./LearnHarness-Sync-1.0.0-1.x86_64.rpm
 ```
 
-The AppImage has a GLIBC 2.39 symbol floor. If FUSE 2 is unavailable, run it with `--appimage-extract-and-run`. The DEB/RPM entries launch **LearnHarness Sync** from the application menu. Ubuntu 24.04.5 and Fedora 44 userlands were used for earlier package qualification; [release readiness](RELEASE_READINESS.md) records this build’s checks. Other distributions and graphics drivers can differ.
+The AppImage has a GLIBC 2.39 symbol floor, as observed in the earlier package audit; this release is checked separately. If FUSE 2 is unavailable, run it with `--appimage-extract-and-run`. The DEB/RPM entries launch **LearnHarness Sync** from the application menu. Ubuntu 24.04.5 and Fedora 44 userlands were used for earlier package qualification; [release readiness](RELEASE_READINESS.md) records this build’s checks. Other distributions and graphics drivers can differ. Arch Linux and Omarchy users can build the version-pinned [`learnharness-sync-bin` recipe](../packaging/aur/README.md) once the release AppImage is published. A recipe in this repository is not an AUR listing. After the release asset and checksum are verified, run `makepkg -si` from `packaging/aur/` to install it through pacman.
 
 ## Install LearnHarness for managed use
 
-Download the exact [LearnHarness 0.7.0 Linux x86_64 AppImage](https://github.com/amosblomqvist/learnharness/releases/tag/v0.7.0) and place it at `~/Applications/LearnHarness-0.7.0-x86_64.AppImage`. LearnHarness Sync checks its full size and SHA-256 against the [reviewed build catalog](../support/learnharness-builds.json) before opening it. The upstream AppImage is not bundled or sent to peers. A separately reviewed 0.6.1 AppImage is also recognized, but it uses its own managed vault and does not receive 0.7.0 revisions.
+Download the exact [LearnHarness 0.7.0 Linux x86_64 AppImage](https://github.com/amosblomqvist/learnharness/releases/tag/v0.7.0) and place it at `~/Applications/LearnHarness-0.7.0-x86_64.AppImage`. LearnHarness Sync checks its full size and SHA-256 against the [reviewed build catalog](../support/learnharness-builds.json) before opening it. The upstream AppImage is not bundled or sent to peers. A separately reviewed 0.6.1 AppImage is also recognized. Its vault and peer wire format remain separate; the explicit one-way snapshot migration is described in the [compatibility guide](UPSTREAM_COMPATIBILITY.md).
 
 Managed profiles require:
 
@@ -53,7 +53,11 @@ Install stable Rust, Node.js 22+, npm and the Tauri 2 Linux GTK/WebKit developme
 npm ci
 npm run build
 cargo test --locked --workspace --all-features
-scripts/build-linux-candidates
+cargo check --locked -p learnharness-sync
 ```
 
-The normal packages contain the native Rust engine and React frontend. They do not contain the private acceptance runner, its test console, Python, Syncthing or an upstream LearnHarness executable. The packages are written beneath `target/release/bundle/`. Use `npm run desktop` for development. [Troubleshooting](TROUBLESHOOTING.md)
+The release maintainer builds the signed AppImage, DEB and RPM with `scripts/build-linux-candidates` and protected Tauri updater signing variables. The normal packages contain the native Rust engine and React frontend. They do not contain the private acceptance runner, its test console, Python, Syncthing or an upstream LearnHarness executable. The packages are written beneath `target/release/bundle/`. Use `npm run desktop` for development. [Troubleshooting](TROUBLESHOOTING.md)
+
+## Application updates
+
+The v1 AppImage is signed with the Tauri updater key. A user-owned, writable AppImage can use the in-app signed update flow when a newer release becomes available; the updater checks the signed manifest and verifies the downloaded signature before replacement. The real replacement path remains unverified until a newer signed release exists. DEB, RPM and AUR installations must be updated through their package managers because the installed application is package-owned. `SHA256SUMS` provides an additional download integrity check for every release asset. Never install an update from an unverified LearnHarness Sync source.

@@ -9,7 +9,7 @@ use harness_sync_core::{
 };
 use serde::{Deserialize, Serialize};
 use std::{
-    collections::BTreeSet,
+    collections::{BTreeMap, BTreeSet},
     ffi::CString,
     fs,
     os::unix::{ffi::OsStrExt, fs::PermissionsExt},
@@ -264,21 +264,7 @@ pub fn merge_records_for_format(
         if old == new {
             continue;
         }
-        let bytes = if path.starts_with("chats/") {
-            merge_chat(old, new)
-        } else if path == "graph/source-organization.json" {
-            merge_source_organization(old, new)
-        } else if path == "graph/positions.json" {
-            merge_positions(old, new)
-        } else if matches!(
-            path.as_str(),
-            "graph/nodes.jsonl" | "graph/chains.jsonl" | "graph/coverage.jsonl"
-        ) {
-            merge_graph_lines(path, old, new)
-        } else {
-            Err(anyhow::anyhow!("Concurrent edit to this record"))
-        }
-        .map_err(|error| {
+        let bytes = merge_record_bytes(path, old, new).map_err(|error| {
             anyhow::anyhow!(
                 "Cannot merge {path}: {error}. Incoming revision remains staged; local data was not changed"
             )
@@ -289,6 +275,60 @@ pub fn merge_records_for_format(
     Ok(merged)
 }
 
+fn merge_record_bytes(path: &str, old: &[u8], new: &[u8]) -> Result<Vec<u8>> {
+    if path.starts_with("chats/") {
+        merge_chat(old, new)
+    } else if path == "graph/source-organization.json" {
+        merge_source_organization(old, new)
+    } else if path == "graph/positions.json" {
+        merge_positions(old, new)
+    } else if matches!(
+        path,
+        "graph/nodes.jsonl" | "graph/chains.jsonl" | "graph/coverage.jsonl"
+    ) {
+        merge_graph_lines(path, old, new)
+    } else {
+        Err(anyhow::anyhow!("Concurrent edit to this record"))
+    }
+}
+
+/// Report only verified record paths. The UI never needs conversation bytes to
+/// let the owner choose which complete record to retain.
+pub fn conflict_paths_for_manifest(
+    current: &Payload,
+    incoming: &Payload,
+    manifest: &crate::learnharness_export::ExportManifest,
+) -> Result<Vec<String>> {
+    crate::learnharness_export::verify(manifest, incoming)?;
+    crate::learnharness_export::validate_payload_for_format(&manifest.format, current)?;
+    let parent_matches = if manifest.deletions.is_empty() {
+        true
+    } else {
+        let parent = crate::learnharness_export::ExportManifest::from_payload_for_format(
+            current,
+            &manifest.format,
+        )?
+        .revision;
+        manifest.parents.first() == Some(&parent)
+    };
+    let mut conflicts = BTreeSet::new();
+    for deletion in &manifest.deletions {
+        if let Some(bytes) = current.get(&deletion.path) {
+            if !parent_matches || harness_sync_core::sha256(bytes) != deletion.previous_hash {
+                conflicts.insert(deletion.path.clone());
+            }
+        }
+    }
+    for (path, new) in incoming {
+        if let Some(old) = current.get(path) {
+            if old != new && merge_record_bytes(path, old, new).is_err() {
+                conflicts.insert(path.clone());
+            }
+        }
+    }
+    Ok(conflicts.into_iter().collect())
+}
+
 /// Apply only explicit, content-addressed deletion records. An omitted file
 /// without a deletion record is still an independent local history branch.
 pub fn merge_records_for_manifest(
@@ -296,31 +336,83 @@ pub fn merge_records_for_manifest(
     incoming: &Payload,
     manifest: &crate::learnharness_export::ExportManifest,
 ) -> Result<Payload> {
+    merge_records_for_manifest_with_resolutions(current, incoming, manifest, &BTreeMap::new())
+}
+
+/// Explicit conflict choices are applied only to paths that actually conflict.
+/// The transaction layer makes an independent immutable backup before the
+/// chosen record can become active.
+pub fn merge_records_for_manifest_with_resolutions(
+    current: &Payload,
+    incoming: &Payload,
+    manifest: &crate::learnharness_export::ExportManifest,
+    resolutions: &BTreeMap<String, String>,
+) -> Result<Payload> {
     crate::learnharness_export::verify(manifest, incoming)?;
-    let mut retained = current.clone();
-    if let Some(deletion) = manifest.deletions.first() {
+    crate::learnharness_export::validate_payload_for_format(&manifest.format, current)?;
+    let conflicts = conflict_paths_for_manifest(current, incoming, manifest)?;
+    for (path, choice) in resolutions {
+        ensure!(
+            conflicts.binary_search(path).is_ok()
+                && matches!(choice.as_str(), "local" | "incoming"),
+            "Invalid or unnecessary conflict choice for {path}; incoming revision remains staged"
+        );
+    }
+    let unresolved: Vec<_> = conflicts
+        .iter()
+        .filter(|path| !resolutions.contains_key(*path))
+        .collect();
+    ensure!(
+        unresolved.is_empty(),
+        "Cannot merge {}; local record differs from verified parent or conflicts with incoming data; incoming revision remains staged; local data was not changed",
+        unresolved.first().map(|path| path.as_str()).unwrap_or("unknown record")
+    );
+    let parent_matches = if manifest.deletions.is_empty() {
+        true
+    } else {
         let parent = crate::learnharness_export::ExportManifest::from_payload_for_format(
             current,
             &manifest.format,
         )?
         .revision;
-        ensure!(
-            manifest.parents.first() == Some(&parent),
-            "Cannot delete {}; the local profile differs from the verified parent, so the incoming revision remains staged",
-            deletion.path
-        );
-    }
+        manifest.parents.first() == Some(&parent)
+    };
+    let mut retained = current.clone();
     for deletion in &manifest.deletions {
         if let Some(bytes) = retained.get(&deletion.path) {
-            ensure!(
-                harness_sync_core::sha256(bytes) == deletion.previous_hash,
-                "Cannot delete {}; it changed locally, so the incoming revision remains staged",
-                deletion.path
-            );
-            retained.remove(&deletion.path);
+            if parent_matches && harness_sync_core::sha256(bytes) == deletion.previous_hash
+                || resolutions
+                    .get(&deletion.path)
+                    .is_some_and(|choice| choice == "incoming")
+            {
+                retained.remove(&deletion.path);
+            }
         }
     }
-    merge_records_for_format(&retained, incoming, &manifest.format)
+    for (path, new) in incoming {
+        match retained.get(path) {
+            None => {
+                retained.insert(path.clone(), new.clone());
+            }
+            Some(old) if old == new => {}
+            Some(old) => {
+                let bytes = match merge_record_bytes(path, old, new) {
+                    Ok(bytes) => bytes,
+                    Err(_)
+                        if resolutions
+                            .get(path)
+                            .is_some_and(|choice| choice == "local") =>
+                    {
+                        old.clone()
+                    }
+                    Err(_) => new.clone(),
+                };
+                retained.insert(path.clone(), bytes);
+            }
+        }
+    }
+    crate::learnharness_export::validate_payload_for_format(&manifest.format, &retained)?;
+    Ok(retained)
 }
 
 fn merge_chat(old: &[u8], new: &[u8]) -> Result<Vec<u8>> {
@@ -694,6 +786,17 @@ pub fn apply_incoming(
     manifest: &crate::learnharness_export::ExportManifest,
     incoming: &Payload,
 ) -> Result<serde_json::Value> {
+    apply_incoming_with_resolutions(vault, manifest, incoming, &BTreeMap::new(), None, None)
+}
+
+pub fn apply_incoming_with_resolutions(
+    vault: &Path,
+    manifest: &crate::learnharness_export::ExportManifest,
+    incoming: &Payload,
+    resolutions: &BTreeMap<String, String>,
+    expected_current_revision: Option<&str>,
+    expected_generation_digest: Option<&str>,
+) -> Result<serde_json::Value> {
     crate::learnharness_export::verify(manifest, incoming)?;
     ensure!(
         manifest.format == vault_format(vault)?,
@@ -715,22 +818,53 @@ pub fn apply_incoming(
     );
     let old_tree =
         Tree::read_for_format(&old_path.join("config/LearnHarness/data"), &manifest.format)?;
+    if let Some(expected) = expected_generation_digest {
+        ensure!(
+            old_tree.id()? == expected,
+            "The managed generation changed since the conflict preview; review the conflict again"
+        );
+    }
     let mut local_records = old_tree.files.clone();
     let settings = local_records.remove("settings.json");
-    let merged = if local_records.is_empty() {
+    if let Some(expected) = expected_current_revision {
+        ensure!(
+            crate::learnharness_export::ExportManifest::from_payload_for_format(
+                &local_records,
+                &manifest.format,
+            )?
+            .revision
+                == expected,
+            "The managed profile changed since the conflict preview; review the conflict again"
+        );
+    }
+    let merged = if local_records.is_empty() && resolutions.is_empty() {
         incoming.clone()
     } else {
-        merge_records_for_manifest(&local_records, incoming, manifest)?
+        merge_records_for_manifest_with_resolutions(
+            &local_records,
+            incoming,
+            manifest,
+            resolutions,
+        )?
     };
     let merged_revision = crate::learnharness_export::ExportManifest::from_payload_for_format(
         &merged,
         &manifest.format,
     )?
     .revision;
-    ensure!(
-        local_records != merged,
-        "This LearnHarness revision is already present in the managed profile"
-    );
+    if local_records == merged {
+        if !resolutions.is_empty() {
+            return Ok(serde_json::json!({
+                "state":"kept_local",
+                "incoming_revision":manifest.revision,
+                "merged_revision":merged_revision,
+                "backup":null,
+                "applied":true,
+                "application_verified":true,
+            }));
+        }
+        anyhow::bail!("This LearnHarness revision is already present in the managed profile");
+    }
     let next_tree = Tree::from_records_for_format(merged.clone(), settings, &manifest.format)?;
 
     let backups = vault.join("backups");

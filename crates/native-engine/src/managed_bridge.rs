@@ -6,6 +6,7 @@
 use anyhow::{ensure, Context, Result};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use std::collections::BTreeMap;
 use std::io::{Read, Write};
 use std::os::unix::net::UnixStream;
 use std::time::Duration;
@@ -30,6 +31,14 @@ pub enum Operation {
     PrepareApply {
         head: String,
         bundle: Value,
+        consent: bool,
+    },
+    PrepareResolvedApply {
+        head: String,
+        bundle: Value,
+        expected_current_revision: String,
+        expected_generation_digest: String,
+        resolutions: BTreeMap<String, String>,
         consent: bool,
     },
     PrepareImport {
@@ -229,6 +238,7 @@ fn requires_consent(operation: &Operation) -> bool {
         operation,
         Operation::Capture { consent: false }
             | Operation::PrepareApply { consent: false, .. }
+            | Operation::PrepareResolvedApply { consent: false, .. }
             | Operation::PrepareImport { consent: false, .. }
     )
 }

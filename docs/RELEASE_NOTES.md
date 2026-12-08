@@ -1,21 +1,22 @@
-# LearnHarness Sync v0.3.0-beta.1
+# LearnHarness Sync v1.0.0
 
-Linux x86_64 prerelease of the independent, local-first LearnHarness companion. Download the AppImage, DEB or RPM together with `SHA256SUMS` from the [release page](https://github.com/tenkejj/learnharness-sync/releases/tag/v0.3.0-beta.1). LearnHarness 0.7.0 is a separate, exact-build-verified download and is not included.
+Linux x86_64 v1.0.0-tagged prerelease of the independent, local-first LearnHarness companion. The [GitHub release](https://github.com/tenkejj/learnharness-sync/releases/tag/v1.0.0) provides AppImage, DEB and RPM packages, an AppImage updater signature, an updater manifest and `SHA256SUMS`. LearnHarness itself is a separate, exact-build-verified download.
 
-## New in this beta
+## What changed
 
-- Opt-in automatic capture after a clean managed LearnHarness shutdown, authenticated delivery to paired peers, queued incoming revisions and conservative Apply while no managed writer is active. A device-local journal tracks completed captures, applied revisions and delivery receipts; offline peers retry on reconnect. Manual send and Apply remain available.
-- Linux tray controls to open, pause/resume or quit Sync; optional login autostart; close-to-tray when automatic sync is on and a tray is available. Status shows pending changes and errors. A saved direct IPv4 endpoint lets already paired devices reconnect across Tailscale or another trusted route without a relay.
-- A narrow host-browser bridge for the official LearnHarness 0.7.0 ChatGPT OAuth authorization request. Upstream LearnHarness handles PKCE, loopback callback, token refresh, persistent local credentials and logout. The bridge checks the issuer, request shape and callback destination and transfers no credentials to peers. API-key providers remain supported.
-- Application-aware merge improvements for folders and placements, duplicate graph identity refusal, and complete-capture file deletion records bound to an exact prior snapshot and exact local bytes. Stale or conflicting deletions leave both revisions intact. Automatic Apply retains independent backups, generation switching and recovery.
-- Simplified managed-workspace copy and visible automatic-sync controls. Experimental manual sending is available behind a disclosure.
+- Automatic bidirectional delivery continues from clean managed LearnHarness captures. Paired devices queue verified revisions while offline and apply them only when their managed writer is closed. The tray and optional login autostart keep Sync available in the background.
+- LearnHarness 0.7.0 ChatGPT sign-in opens through a narrowly validated host-browser OAuth handoff. The upstream app owns persistent local authentication, refresh and logout. Provider credentials and settings never enter sync revisions.
+- Whole supported file deletions carry explicit, content-bound records from complete captures. Stale or concurrent changes fail closed. A new in-app conflict review presents local and incoming choices for conflicting paths, bound to the reviewed managed generation; backups and transactional Apply remain in force.
+- An explicit one-way migration imports supported 0.6.1 data from a read-only Btrfs snapshot into an empty 0.7.0 managed vault after dual-format validation. The original source remains untouched, and device-local credentials are excluded.
+- The app offers signed update checks and an explicit install action for user-owned writable AppImages. Tauri verifies the downloaded signature before replacement and binds the advertised version. A real in-app replacement against a newer signed release has not yet been exercised. DEB, RPM and AUR installations update through their package managers. The repository includes a version-pinned Arch Linux and Omarchy `-bin` recipe; an AUR listing is a separate publication step.
+- Onboarding, pairing, import, recovery and status screens use clearer actions and error states. [Disposable UI screenshots](evidence/ux/v1-fixture-home.png) show the v1 interface; they are synthetic fixtures, not real-account evidence.
 
-## Boundaries
+## Validation and limits
 
-This beta is **not v1.0.0**. Live ChatGPT account entitlement/sign-in, token refresh/logout and automatic real-data A→B→A on two physical computers have not been verified in this run. Earlier owner evidence covered a manual A→B display readback of four messages and a folder. The new browser handoff and deletion rules have disposable automated tests. A peer that missed intermediate captures may refuse an exact-parent deletion and retain the incoming revision for manual reconciliation. Nested message/folder/graph deletions, in-app conflict winner selection, cross-version managed-profile migration and signed in-app Sync updates remain unavailable. Unsupported records are refused, not silently dropped. [Known limitations](KNOWN_LIMITATIONS.md) · [Compatibility](UPSTREAM_COMPATIBILITY.md) · [Release readiness](RELEASE_READINESS.md)
+The release gate and exact completed checks are recorded in [release readiness](RELEASE_READINESS.md). Live ChatGPT account entitlement, sign-in/refresh/logout and full automatic A→B→A on two physical computers still require owner observation. If those gates remain unverified, the GitHub release is marked **prerelease** despite its v1.0.0 tag.
 
-Provider access follows upstream and account/workspace policies. A ChatGPT subscription does not imply access to every model. Credentials, settings, caches and logs remain on each device. Sync does not provide a cloud account, relay or centralized storage.
+Nested message, folder and graph entity removals inside a retained file have no safe ancestry tombstone contract yet. They are refused or preserved for review rather than silently propagated. The 0.6.1→0.7.0 migration has a disposable Btrfs transaction test, but packaged 0.7.0 application readback remains outstanding. The reverse migration is refused. Unsupported attachments, arbitrary files, plugins, jobs and unknown durable records stop export or Apply. [Known limitations](KNOWN_LIMITATIONS.md) · [Compatibility](UPSTREAM_COMPATIBILITY.md) · [Security](../SECURITY.md)
 
-## Before upgrading
+## Upgrading
 
-Keep a backup of your managed profile and pairing identity. Install the new package over the previous one; the engine retains its established data directory. Leave both LearnHarness and Sync closed during package replacement. The 0.6.1 and 0.7.0 managed vaults remain separate, and an unqualified upstream build is never opened automatically. [Install](INSTALL.md) · [Recovery](RECOVERY.md)
+Back up the managed profile and pairing identity, close managed LearnHarness and Sync, then install the new package. Existing device identity, trusted peers and history remain in the established data directory. Keep both qualified upstream AppImages if you use both vaults. LearnHarness Sync is moving to maintenance, bug fixes, upstream compatibility and user adoption after v1.0.0; new upstream builds still require exact-binary qualification.

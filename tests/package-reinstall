@@ -21,9 +21,9 @@ run_user() {
 }
 install_pkg() {
   if [[ $family == deb ]]; then
-    if [[ $1 == previous ]]; then dpkg --auto-deconfigure -i /previous.deb
+    if [[ $1 == previous ]]; then apt-get -y --no-install-recommends install /previous.deb
     else apt-get -y --no-install-recommends install /current.deb; fi
-  elif [[ $1 == previous ]]; then rpm -Uvh --replacepkgs /previous.rpm
+  elif [[ $1 == previous ]]; then dnf -y install /previous.rpm
   else dnf -y install /current.rpm; fi
 }
 launch() {

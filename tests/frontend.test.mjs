@@ -150,6 +150,85 @@ test("managed launcher commands stay inside the native IPC boundary", async () =
         "recovered",
       ),
   ));
+test("managed conflict preview rejects malformed and duplicate records", async () => {
+  const revision = "a".repeat(64);
+  const valid = {
+    revision,
+    current_revision: "c".repeat(64),
+    current_generation_digest: "e".repeat(64),
+    conflicts: [
+      {
+        path: "chats/chat_fixture_1234abcd.json",
+        local: "present",
+        incoming: "deleted",
+        deletion: true,
+      },
+    ],
+  };
+  await native(
+    async () => valid,
+    async () => {
+      assert.deepEqual(await api.previewManagedConflicts(revision), valid);
+    },
+  );
+  for (const invalid of [
+    { ...valid, current_revision: "" },
+    { ...valid, current_generation_digest: "" },
+    { ...valid, conflicts: [{ ...valid.conflicts[0], deletion: false }] },
+    { ...valid, conflicts: [valid.conflicts[0], valid.conflicts[0]] },
+  ]) {
+    await native(
+      async () => invalid,
+      async () => {
+        await assert.rejects(
+          api.previewManagedConflicts(revision),
+          /could not be verified/,
+        );
+      },
+    );
+  }
+});
+test("update status refuses package-manager installs and unverifiable releases", async () => {
+  const valid = {
+    available: true,
+    current_version: "1.0.0",
+    version: "1.0.1",
+    installable: false,
+    method: "package_manager",
+    message: "Update using your package manager.",
+  };
+  await native(
+    async () => valid,
+    async () => {
+      assert.deepEqual(await api.checkForUpdate(), valid);
+    },
+  );
+  for (const invalid of [
+    { ...valid, installable: true },
+    { ...valid, version: undefined },
+    { ...valid, current_version: "" },
+  ]) {
+    await native(
+      async () => invalid,
+      async () => {
+        await assert.rejects(api.checkForUpdate(), /could not be verified/);
+      },
+    );
+  }
+});
+test("signed AppImage installation verifies the requested version", async () => {
+  await native(
+    async (_name, envelope) => {
+      assert.equal(envelope.command, "update_install");
+      assert.deepEqual(envelope.args, {
+        version: "1.0.1",
+        confirmed: true,
+      });
+      return { installed: true, version: "1.0.1", restart_required: true };
+    },
+    async () => assert.equal(await api.installSignedUpdate("1.0.1"), undefined),
+  );
+});
 test("unverifiable native failure reports uncertain outcome", async () =>
   native(
     async () => {

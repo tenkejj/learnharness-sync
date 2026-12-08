@@ -1,6 +1,6 @@
 # Bring existing LearnHarness data into Sync
 
-Import is an explicit, one-time operation for supported LearnHarness 0.6.1 or 0.7.0 conversations and knowledge graph records. It reads a user-selected **read-only Btrfs snapshot** of a cleanly closed ordinary profile and writes only to an empty managed vault of the same version. Your original profile stays in its original location and is never edited by Sync.
+Import is an explicit, one-time operation for supported LearnHarness 0.6.1 or 0.7.0 conversations and knowledge graph records. It reads a user-selected **read-only Btrfs snapshot** of a cleanly closed ordinary profile and writes only to an empty managed vault of the same version. The separate one-way 0.6.1→0.7.0 migration is described below. Your original profile stays in its original location and is never edited by Sync.
 
 ## Before import
 
@@ -18,3 +18,7 @@ Import is an explicit, one-time operation for supported LearnHarness 0.6.1 or 0.
 Credentials, device settings, caches and logs are not imported or synchronized. Sign in to ChatGPT or configure an API-key provider separately inside the managed LearnHarness window on each computer. The pinned 0.7.0 build opens ChatGPT authorization in your browser and receives its callback on device loopback; Sync does not store or transfer provider credentials. Import does not join 0.6.1 and 0.7.0 vaults, and it does not copy arbitrary attachments or plugins. [Authentication](AUTHENTICATION.md) · [Compatibility](UPSTREAM_COMPATIBILITY.md)
 
 If import refuses, keep the source snapshot and original profile. **Settings → Advanced → Check a LearnHarness backup** can show aggregate parser counts for a supported read-only snapshot, but a passing inspection is not an import authorization or a version guarantee. [Troubleshooting](TROUBLESHOOTING.md)
+
+## Move a qualified 0.6.1 vault to 0.7.0
+
+In the managed 0.7.0 import form, choose **0.6.1 — migrate to 0.7.0** as the snapshot version when the source is a cleanly closed, read-only Btrfs snapshot from the exact reviewed 0.6.1 build. The 0.7.0 managed destination must be empty and its exact AppImage must be verified. Sync validates both source and destination formats, stages a transactional destination backup and imports supported conversation and graph records. Keep the 0.6.1 vault and snapshot until the 0.7.0 application reopens and readback verifies the result. Provider credentials and settings remain device-local; sign in separately in 0.7.0. Queued peer revisions keep their old wire format and do not migrate automatically. A 0.7.0→0.6.1 downgrade is refused. [Compatibility and current validation limit](UPSTREAM_COMPATIBILITY.md)

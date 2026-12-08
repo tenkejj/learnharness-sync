@@ -3,11 +3,13 @@ import { command } from "./api";
 import { useOperation } from "./useEngine";
 
 export function ManagedImport({
+  online,
   busy,
   statusError,
   run,
   imported,
 }: {
+  online: boolean;
   busy: boolean;
   statusError: string;
   run: ReturnType<typeof useOperation>["run"];
@@ -15,56 +17,105 @@ export function ManagedImport({
 }) {
   const [path, setPath] = useState("");
   const [consent, setConsent] = useState(false);
+  const [sourceVersion, setSourceVersion] = useState<"0.6.1" | "0.7.0">(
+    online ? "0.7.0" : "0.6.1",
+  );
+  const migrating = online && sourceVersion === "0.6.1";
   return (
     <details className="managed-import">
-      <summary>Import conversations from an existing profile</summary>
+      <summary>Bring in existing conversations</summary>
       <p>
-        First close your original LearnHarness profile and make a read-only
-        Btrfs snapshot of it. Its version must match the verified LearnHarness
-        build shown above. Enter the snapshot’s absolute path below. Sync reads
-        only supported conversations and knowledge graph data, and refuses an
-        occupied managed workspace. The original profile is never changed.
+        This optional import reads a snapshot of your original profile. It
+        leaves that profile untouched and refuses an occupied managed workspace.
       </p>
-      <label htmlFor="managed-import-path">Read-only snapshot path</label>
-      <input
-        id="managed-import-path"
-        type="text"
-        spellCheck={false}
-        autoComplete="off"
-        placeholder="/absolute/path/to/read-only-snapshot"
-        value={path}
-        onChange={(event) => setPath(event.target.value)}
-        disabled={busy}
-      />
-      <label className="check-row">
-        <input
-          type="checkbox"
-          checked={consent}
-          onChange={(event) => setConsent(event.target.checked)}
-          disabled={busy}
-        />
-        I chose a read-only snapshot of my closed LearnHarness profile, verified
-        that its version matches this managed workspace, and authorize importing
-        supported data into this empty workspace.
-      </label>
-      <button
-        className="primary"
-        disabled={
-          busy || !!statusError || !consent || !path.trim().startsWith("/")
-        }
-        onClick={() =>
+      <ol className="import-prep">
+        <li>
+          Close your original LearnHarness and make a read-only Btrfs snapshot.
+        </li>
+        <li>
+          Check its LearnHarness version yourself; the records cannot prove it.
+        </li>
+      </ol>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
           void run(async () => {
             await command("managed_import", {
               path: path.trim(),
+              source_format:
+                sourceVersion === "0.6.1"
+                  ? "learnharness-0.6.1-disposable-v1"
+                  : "learnharness-0.7.0-disposable-v1",
               confirmed: true,
             });
             setConsent(false);
             imported();
-          })
-        }
+          });
+        }}
       >
-        Import supported data
-      </button>
+        {online ? (
+          <>
+            <label htmlFor="managed-import-version">
+              Snapshot LearnHarness version
+            </label>
+            <select
+              id="managed-import-version"
+              value={sourceVersion}
+              onChange={(event) => {
+                setSourceVersion(event.target.value as "0.6.1" | "0.7.0");
+                setConsent(false);
+              }}
+              disabled={busy}
+            >
+              <option value="0.7.0">0.7.0 — same version</option>
+              <option value="0.6.1">0.6.1 — migrate to 0.7.0</option>
+            </select>
+          </>
+        ) : (
+          <p className="secondary-copy">
+            This managed build accepts only a reviewed 0.6.1 snapshot.
+          </p>
+        )}
+        <label htmlFor="managed-import-path">Read-only snapshot path</label>
+        <input
+          id="managed-import-path"
+          type="text"
+          spellCheck={false}
+          autoComplete="off"
+          placeholder="/absolute/path/to/read-only-snapshot"
+          value={path}
+          onChange={(event) => setPath(event.target.value)}
+          disabled={busy}
+          required
+          aria-describedby="managed-import-help"
+        />
+        <p id="managed-import-help" className="secondary-copy">
+          Enter the absolute path to the snapshot root.{" "}
+          {migrating
+            ? "Migration accepts only reviewed 0.6.1 conversations and knowledge graph records into an empty 0.7.0 workspace. Unsupported records stop the import."
+            : "Only supported conversations and knowledge graph records can be imported. Unsupported records stop the import."}
+        </p>
+        <label className="check-row">
+          <input
+            type="checkbox"
+            checked={consent}
+            onChange={(event) => setConsent(event.target.checked)}
+            disabled={busy}
+          />
+          I checked the snapshot and its version, and authorize{" "}
+          {migrating ? "migration" : "import"} into this empty managed
+          workspace.
+        </label>
+        <button
+          className="primary"
+          type="submit"
+          disabled={
+            busy || !!statusError || !consent || !path.trim().startsWith("/")
+          }
+        >
+          Import supported data
+        </button>
+      </form>
     </details>
   );
 }
