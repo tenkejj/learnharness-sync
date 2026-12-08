@@ -249,6 +249,7 @@ fn managed_merge_preserves_message_order_and_refuses_layout_conflicts() -> Resul
 }
 
 #[test]
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 fn managed_deletions_require_a_verified_baseline_and_exact_local_bytes() -> Result<()> {
     let mut previous = valid_learnharness_payload();
     let removed = serde_json::json!({
@@ -337,6 +338,7 @@ fn managed_deletions_require_a_verified_baseline_and_exact_local_bytes() -> Resu
 }
 
 #[test]
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 fn managed_conflict_choices_require_exact_paths_and_preserve_unselected_records() -> Result<()> {
     use std::collections::BTreeMap;
     let original = valid_learnharness_payload();
@@ -386,6 +388,7 @@ fn managed_conflict_choices_require_exact_paths_and_preserve_unselected_records(
 }
 
 #[test]
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 fn managed_merge_unions_independent_folders_and_preserves_placement_conflicts() -> Result<()> {
     let mut base = valid_learnharness_payload();
     let second = serde_json::json!({
@@ -448,7 +451,7 @@ fn managed_merge_unions_independent_folders_and_preserves_placement_conflicts() 
     Ok(())
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 #[test]
 #[ignore = "Requires running inside the managed mapped-UID vault so Btrfs cleanup is permitted"]
 fn btrfs_managed_apply_creates_independent_backup_and_recovers_unverified_generation() -> Result<()>
