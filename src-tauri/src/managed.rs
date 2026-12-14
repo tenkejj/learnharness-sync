@@ -889,7 +889,8 @@ pub fn run(operation: &str) -> Result<String, String> {
         }
         return Err(diagnostic
             .lines()
-            .last()
+            .rev()
+            .find(|line| !line.trim().is_empty())
             .unwrap_or(
                 "Managed storage operation failed. Check Btrfs and subordinate UID/GID mappings.",
             )
@@ -928,6 +929,7 @@ mod tests {
             "Managed sessions require Linux x86_64."
         );
     }
+
 
     #[test]
     fn snapshot_metadata_rejects_unsafe_manifest_entries() {

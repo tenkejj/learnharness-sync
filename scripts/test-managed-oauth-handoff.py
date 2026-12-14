@@ -106,8 +106,7 @@ def main(package, image, host_refusal=False):
     env = {"HOME": str(home), "XDG_DATA_HOME": str(data), "XDG_RUNTIME_DIR": os.environ["XDG_RUNTIME_DIR"],
            "WAYLAND_DISPLAY": os.environ["WAYLAND_DISPLAY"], "PATH": "/usr/bin", "LANG": "C.UTF-8",
            "XDG_CURRENT_DESKTOP": os.environ.get("XDG_CURRENT_DESKTOP", "Hyprland"),
-           "DBUS_SESSION_BUS_ADDRESS": os.environ.get("DBUS_SESSION_BUS_ADDRESS", ""),
-           "LEARNHARNESS_SYNC_MANAGED_QA_LOG": "1"}
+           "DBUS_SESSION_BUS_ADDRESS": os.environ.get("DBUS_SESSION_BUS_ADDRESS", "")}
     with (fixture / "stdout").open("w") as stdout, (fixture / "stderr").open("w") as stderr:
         process = subprocess.Popen([package, "--managed-launch"], env=env, stdout=stdout, stderr=stderr)
         try:
@@ -116,7 +115,7 @@ def main(package, image, host_refusal=False):
             result = isolated_open(display, target)
             assert result.returncode == 0, result.stderr
             assert until(lambda: received.read_text().strip() if received.exists() else None) == target
-            print("Packaged isolated opener reached disposable host HTTPS handler", flush=True)
+            print("Managed isolated opener reached disposable host HTTPS handler", flush=True)
 
             blocked = isolated_open(display, target.replace("auth.openai.com", "invalid.example"))
             assert blocked.returncode != 0 and "unexpected authorization request" in blocked.stderr
@@ -144,11 +143,11 @@ def main(package, image, host_refusal=False):
                 assert code != 0
                 diagnostic = (fixture / "stderr").read_text().strip().splitlines()[-1]
                 assert "Update LearnHarness Sync" in diagnostic and target not in diagnostic, diagnostic
-                print("Packaged launcher surfaced a sanitized actionable error after clean close", flush=True)
+                print("Managed launcher surfaced a sanitized actionable error after clean close", flush=True)
             else:
                 assert code == 0, (code, (fixture / "stderr").read_text()[-500:])
                 assert (fixture / "stdout").read_text().strip().splitlines()[-1] == "saved"
-                print("Packaged managed session saved after browser handoff and clean close", flush=True)
+                print("Managed session saved after browser handoff and clean close", flush=True)
         finally:
             if process.poll() is None:
                 process.terminate()
