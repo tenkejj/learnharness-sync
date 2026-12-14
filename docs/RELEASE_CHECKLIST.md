@@ -5,7 +5,7 @@
 - [x] Dynamic managed-window resize, maximization and HiDPI on Omarchy/Hyprland passed with synthetic windows; a disposable real LearnHarness 0.7.0 managed window closed cleanly. [Evidence](evidence/managed-window-resize-1.0.1.md).
 - [x] Signed v1.0.1 AppImage, DEB, RPM, manifest and checksums built and verified; production smoke and package-content audit passed. [Artifact integrity](evidence/release-artifact-integrity-1.0.1.md).
 - [x] v1.0.1 AUR/Omarchy recipe stamped; local source verification, package build, extracted AppImage digest comparison and fresh public-release download passed. [AUR evidence](evidence/aur-package-v1.0.1.md).
-- [x] v1.0.1 tag and GitHub prerelease published; all six asset digests and five published checksum entries verified. The updater manifest is staged for `main` and its public endpoint will be checked after push. [Artifact integrity](evidence/release-artifact-integrity-1.0.1.md).
+- [x] v1.0.1 tag and GitHub prerelease published; all six asset digests and five published checksum entries verified. The public updater endpoint matches the signed v1.0.1 manifest byte for byte. [Artifact integrity](evidence/release-artifact-integrity-1.0.1.md).
 
 ## v1.0.0 release
 
