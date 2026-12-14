@@ -66,6 +66,44 @@ test("unexpected native content is rejected", async () =>
       await assert.rejects(api.loadStatus(), /Unexpected engine response/);
     },
   ));
+test("upstream status requires one selected reviewed schema", async () => {
+  const valid = {
+    selected: "0.8.0",
+    selected_cached: true,
+    latest_qualified: "0.8.0",
+    previous: "0.7.0",
+    source: "sync-managed-exact-binary-cache",
+    builds: [
+      {
+        version: "0.8.0",
+        schema: "learnharness-0.7.0-disposable-v1",
+        cached: true,
+        selected: true,
+      },
+    ],
+  };
+  await native(
+    async () => valid,
+    async () => {
+      assert.equal((await api.loadUpstreamCompatibility()).selected, "0.8.0");
+    },
+  );
+  for (const bad of [
+    { ...valid, selected_cached: "yes" },
+    { ...valid, builds: [{ ...valid.builds[0], selected: false }] },
+    { ...valid, source: "ordinary-home-installation" },
+  ]) {
+    await native(
+      async () => bad,
+      async () => {
+        await assert.rejects(
+          api.loadUpstreamCompatibility(),
+          /Invalid upstream compatibility status/,
+        );
+      },
+    );
+  }
+});
 test("unapplied head stays explicit", () =>
   assert.equal(api.short(null), "No revision applied"));
 test("malformed status shapes cannot reach the render tree", () => {

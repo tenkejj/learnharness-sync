@@ -1,6 +1,8 @@
 # Recovery
 
-Managed LearnHarness import, export and Apply are supported for the narrow reviewed 0.6.1/0.7.0 profile contract. The synthetic history procedures below concern invented test profiles. Never use a synthetic restore action on a managed LearnHarness vault.
+Managed LearnHarness import, export and Apply are supported for the narrow reviewed 0.6.1 and shared 0.7.0/0.8.0 profile contracts. The synthetic history procedures below concern invented test profiles. Never use a synthetic restore action on a managed LearnHarness vault.
+
+If a managed upstream upgrade is interrupted, Sync's durable pending marker returns to the previous exact verified build on the next compatibility check. Both Btrfs vaults and AppImages remain. Check the LearnHarness workspace status before retrying. A matching destination record copy can be selected again; a divergent destination is refused and retained for review. After a successful upgrade, open and close the new managed window to complete application readback. The **Return to retained profile** action selects the previous vault; changes made later in the newer vault remain there. Provider credentials and settings do not migrate.
 
 ## Managed LearnHarness recovery
 

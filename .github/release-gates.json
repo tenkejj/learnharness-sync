@@ -1,5 +1,5 @@
 {
-  "version": "1.0.1",
+  "version": "1.1.0",
   "production_writer_exclusion_verified": true,
   "learnharness_schema_adapter_verified": true,
   "linux_native_install_verified": true,
@@ -19,7 +19,7 @@
   "managed_deletion_safety_verified": true,
   "packaged_automatic_apply_readback_verified": true,
   "linux_upgrade_verified": true,
-  "release_artifact_integrity_verified": true,
+  "release_artifact_integrity_verified": false,
   "full_automatic_two_device_verified": false,
   "nested_record_tombstones_verified": false,
   "in_app_conflict_resolution_verified": true,

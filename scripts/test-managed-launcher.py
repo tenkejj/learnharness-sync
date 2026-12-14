@@ -66,6 +66,15 @@ def exercise(package, image, weston_root, host_display=False, release="0.6.1", h
     installed = home/f"Applications/LearnHarness-{release}-x86_64.AppImage"
     shutil.copy2(image, installed)
     installed.chmod(0o700)
+    catalog = json.loads((repo / "support/learnharness-builds.json").read_text())
+    build = next(row for row in catalog["builds"] if row["version"] == release)
+    pinned_dir = data / "io.github.tenkejj.learnharness-sync/managed/pinned-images"
+    pinned_dir.mkdir(parents=True, mode=0o700)
+    pinned_dir.parent.chmod(0o700)
+    pinned = pinned_dir / f"{build['sha256']}.AppImage"
+    shutil.copy2(image, pinned)
+    pinned.chmod(0o700)
+    (pinned_dir.parent / "selected-version").write_text(release + "\n")
     env = {"HOME": str(home), "XDG_DATA_HOME": str(data), "XDG_RUNTIME_DIR": str(runtime),
            "PATH": "/usr/bin", "LANG": "C.UTF-8"}
     if host_display:
@@ -90,7 +99,7 @@ def exercise(package, image, weston_root, host_display=False, release="0.6.1", h
     def launch():
         return subprocess.Popen([package, "--managed-launch"], env=env, stdout=subprocess.PIPE, text=True)
     slot = data/"io.github.tenkejj.learnharness-sync/managed/slot"
-    vault_name = "vault-070" if release == "0.7.0" else "vault"
+    vault_name = {"0.6.1": "vault", "0.7.0": "vault-070", "0.8.0": "vault-080"}[release]
     def vault(command):
         return subprocess.check_output(["unshare", "--user", "--map-auto", "--map-root-user", "--mount",
             "bwrap", "--unshare-pid", "--unshare-net", "--unshare-ipc", "--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib64",
@@ -191,7 +200,8 @@ def exercise(package, image, weston_root, host_display=False, release="0.6.1", h
             captured = subprocess.run([package, "--managed-snapshot"], env=env, capture_output=True, text=True, timeout=30)
             assert captured.returncode == 0, captured.stderr
             snapshot = __import__("json").loads(captured.stdout)
-            assert snapshot["format"] == f"learnharness-{release}-disposable-v1"
+            schema_release = "0.7.0" if release == "0.8.0" else release
+            assert snapshot["format"] == f"learnharness-{schema_release}-disposable-v1"
             assert isinstance(snapshot["digest"], str) and len(snapshot["digest"]) == 64
             assert snapshot["files"] > 0 and snapshot["bytes"] > 0
             assert snapshot["manifest"] == oracle["manifest"], "Packaged helper manifest differs from independent post-exit file hashes"
@@ -218,9 +228,13 @@ def exercise(package, image, weston_root, host_display=False, release="0.6.1", h
                   'printf partial > .profile-build.interrupted; sync -f .')
             interrupted_build = subprocess.run([package, "--managed-snapshot"], env=env,
                                                capture_output=True, text=True, timeout=30)
-            assert interrupted_build.returncode == 0, interrupted_build.stderr
-            assert __import__("json").loads(interrupted_build.stdout)["digest"] == snapshot["digest"]
-            assert vault('exec 9<.; flock -n 9; cat profile-build') == original_build
+            if release == "0.8.0":
+                assert interrupted_build.returncode != 0 and "without a build marker" in interrupted_build.stderr
+                vault(f'exec 9<.; flock -n 9; printf "%s\\n" "{original_build}" > profile-build; sync -f .')
+            else:
+                assert interrupted_build.returncode == 0, interrupted_build.stderr
+                assert __import__("json").loads(interrupted_build.stdout)["digest"] == snapshot["digest"]
+                assert vault('exec 9<.; flock -n 9; cat profile-build') == original_build
             vault('exec 9<.; flock -n 9; rm -- .profile-build.interrupted')
             print("Interrupted executable-binding write recovered using the original verified digest.", flush=True)
             vault('exec 9<.; flock -n 9; printf "%064d\\n" 0 > profile-build; sync -f .')
@@ -234,7 +248,7 @@ def exercise(package, image, weston_root, host_display=False, release="0.6.1", h
             assert __import__("json").loads(restored_build.stdout)["digest"] == snapshot["digest"]
             print("Changed executable binding refused; restoring the verified build retained the same immutable snapshot.", flush=True)
             installed.rename(installed.with_suffix(".held"))
-            unknown = home/"Applications/LearnHarness-0.8.0-x86_64.AppImage"
+            unknown = home/"Applications/LearnHarness-0.9.0-x86_64.AppImage"
             unknown.write_bytes(b"Unverified disposable upgrade probe")
             try:
                 pinned = subprocess.run([package, "--managed-snapshot"], env=env,
@@ -247,8 +261,8 @@ def exercise(package, image, weston_root, host_display=False, release="0.6.1", h
                 report_path = next(line.split("=", 1)[1] for line in update_smoke.stdout.splitlines()
                                    if line.startswith("NATIVE_SMOKE_REPORT="))
                 update_report = __import__("json").loads(Path(report_path).read_text())
-                assert f"{release} verified" in update_report["installation"] and "unverified LearnHarness 0.8.0" in update_report["installation"]
-                print(f"Unknown upstream upgrade refused; private pinned {release} image and UI warning passed.", flush=True)
+                assert f"{release} verified" in update_report["installation"]
+                print(f"Unrelated ordinary installation ignored; private pinned {release} image passed.", flush=True)
             finally:
                 unknown.unlink(missing_ok=True)
                 installed.with_suffix(".held").rename(installed)
@@ -346,7 +360,7 @@ if __name__ == "__main__":
     parser.add_argument("--weston-root", type=Path)
     parser.add_argument("--host-display", action="store_true",
                         help="Use the current Wayland/X11 compositor instead of launching Weston")
-    parser.add_argument("--release", choices=("0.6.1", "0.7.0"), default="0.6.1")
+    parser.add_argument("--release", choices=("0.6.1", "0.7.0", "0.8.0"), default="0.6.1")
     parser.add_argument("--hyprland-close", action="store_true",
                         help="Close the disposable app through Hyprland like Super+W")
     parser.add_argument("--close-only", action="store_true",

@@ -28,5 +28,8 @@ tempfile = "3"
 learnharness-qa = ["harness-sync-core/learnharness-qa"]
 managed-acceptance = []
 
+[target.'cfg(unix)'.dependencies]
+reqwest = { version = "0.13.5", default-features = false, features = ["blocking", "rustls-no-provider"] }
+
 [target.'cfg(all(target_os = "linux", target_arch = "x86_64"))'.dependencies]
 rustix = { version = "1", features = ["fs"] }

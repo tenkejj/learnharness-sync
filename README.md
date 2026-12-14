@@ -4,7 +4,7 @@
 
 LearnHarness Sync is an independent, unofficial Linux companion for [LearnHarness](https://github.com/amosblomqvist/learnharness). It keeps a separate, local managed LearnHarness profile on each computer and exchanges qualified conversations and knowledge graph data directly between devices you pair. It is not endorsed by the LearnHarness developers.
 
-**v1.0.1 · Linux x86_64 prerelease.** Automatic synchronization, background operation and a browser handoff for LearnHarness 0.7.0 ChatGPT sign-in are included. Live ChatGPT account sign-in and the two-computer automatic real-data path still need final owner validation. See [release readiness](docs/RELEASE_READINESS.md) before relying on this prerelease for important study data.
+**v1.1.0 · Linux x86_64 prerelease.** Sync downloads exact reviewed upstream AppImages into its own private cache, supports LearnHarness 0.8.0 and keeps the previous managed version available during upgrades. Live ChatGPT account sign-in and the two-computer automatic real-data path still need final owner validation. See [release readiness](docs/RELEASE_READINESS.md) before relying on this prerelease for important study data.
 
 ![LearnHarness Sync v1 home with disposable fixture data](docs/evidence/ux/v1-fixture-home.png)
 
@@ -12,7 +12,7 @@ Screenshots use synthetic fixtures. [Pairing](docs/evidence/ux/v1-fixture-pairin
 
 ## Install
 
-Download the AppImage, DEB or RPM together with `SHA256SUMS` from the [v1.0.1 release](https://github.com/tenkejj/learnharness-sync/releases/tag/v1.0.1), then verify the download:
+Download the AppImage, DEB or RPM together with `SHA256SUMS` from the [v1.1.0 release](https://github.com/tenkejj/learnharness-sync/releases/tag/v1.1.0), then verify the download:
 
 ```sh
 sha256sum -c --ignore-missing SHA256SUMS
@@ -20,13 +20,13 @@ sha256sum -c --ignore-missing SHA256SUMS
 
 | Package | Run or install |
 |---|---|
-| AppImage | `chmod u+x LearnHarness-Sync_1.0.1_amd64.AppImage && ./LearnHarness-Sync_1.0.1_amd64.AppImage` |
-| Ubuntu/Debian | `sudo apt install ./LearnHarness-Sync_1.0.1_amd64.deb` |
-| Fedora/RPM | `sudo dnf install ./LearnHarness-Sync-1.0.1-1.x86_64.rpm` |
+| AppImage | `chmod u+x LearnHarness-Sync_1.1.0_amd64.AppImage && ./LearnHarness-Sync_1.1.0_amd64.AppImage` |
+| Ubuntu/Debian | `sudo apt install ./LearnHarness-Sync_1.1.0_amd64.deb` |
+| Fedora/RPM | `sudo dnf install ./LearnHarness-Sync-1.1.0-1.x86_64.rpm` |
 
 Arch Linux and Omarchy users can build the version-pinned [`learnharness-sync-bin` recipe](packaging/aur/README.md) after the release assets are published; the recipe is not itself an AUR listing.
 
-Install the exact reviewed [LearnHarness 0.7.0 x86_64 AppImage](https://github.com/amosblomqvist/learnharness/releases/tag/v0.7.0) at `~/Applications/LearnHarness-0.7.0-x86_64.AppImage` on both computers. Sync checks its size and full SHA-256 before opening the managed profile. The upstream AppImage is a separate download. Managed operation requires Btrfs, subordinate UID/GID mappings, user namespaces, bubblewrap, `newuidmap`/`newgidmap` and display helpers. See [installation details](docs/INSTALL.md).
+Sync downloads the exact reviewed [LearnHarness 0.8.0 x86_64 AppImage](https://github.com/amosblomqvist/learnharness/releases/tag/v0.8.0) when needed. It verifies size and full SHA-256 and retains it in a private cache independent of an ordinary LearnHarness installation. Managed operation requires Btrfs, subordinate UID/GID mappings, user namespaces, bubblewrap, `newuidmap`/`newgidmap` and display helpers. See [installation details](docs/INSTALL.md).
 
 ## Start using it
 
@@ -42,7 +42,7 @@ To bring supported conversations from an existing profile, use **Import conversa
 | Area | v1 scope |
 |---|---|
 | Platforms | Linux x86_64 AppImage, DEB and RPM |
-| LearnHarness | Exact pinned 0.7.0 build for reviewed online text conversations; legacy 0.6.1 for its qualified offline subset |
+| LearnHarness | Exact pinned 0.8.0 and 0.7.0 builds for the shared reviewed online text schema; legacy 0.6.1 for its qualified offline subset |
 | Network | Mutually approved devices, authenticated direct QUIC transfer, LAN discovery and persistent trusted IPv4 endpoints such as Tailscale addresses; no relay or required account |
 | Data | Reviewed text conversations, message ordering, graph records and relationships, 0.7.0 folders and placements; complete-capture whole-file deletion records require exact parent and prior bytes; conflicting paths require an explicit in-app choice |
 | Safety | Device-local credentials, writer exclusion, quarantine, independent backup, transactional Apply, generation recovery and application readback |

@@ -27,6 +27,16 @@
       "vault": "vault-070",
       "release_key": "070",
       "source_tag": "v0.7.0"
+    },
+    {
+      "version": "0.8.0",
+      "filename": "LearnHarness-0.8.0-x86_64.AppImage",
+      "size": 196619547,
+      "sha256": "af789b9101975777d729aa04d76d26b06b8db14f3abcd8aea158557c614fa0ba",
+      "wire_format": "learnharness-0.7.0-disposable-v1",
+      "vault": "vault-080",
+      "release_key": "080",
+      "source_tag": "v0.8.0"
     }
   ]
 }

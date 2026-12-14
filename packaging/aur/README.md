@@ -1,6 +1,6 @@
 # Arch Linux and Omarchy package recipe
 
-`scripts/generate-aur-package target/release/bundle/appimage/LearnHarness-Sync_1.0.1_amd64.AppImage`
+`scripts/generate-aur-package target/release/bundle/appimage/LearnHarness-Sync_1.1.0_amd64.AppImage`
 stamps `PKGBUILD` and `.SRCINFO` with the exact release AppImage digest and copies
 the desktop entry, icon and license into this directory. Run it only after the
 signed release AppImage passes the production package audit. Run

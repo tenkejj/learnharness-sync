@@ -1,5 +1,15 @@
 # Release checklist
 
+## v1.1.0 upstream compatibility release
+
+- [x] Official 0.8.0 AppImage exact size and SHA-256 verified; tracked schema contracts match 0.7.0. [Disposable evidence](evidence/learnharness-080-compatibility-2026-12-14.md).
+- [x] Disposable 0.8.0 managed app capture, writer exclusion, recovery and compositor close passed. Private HTTPS download, exact cache selection, 0.7.0→0.8.0 migration, rollback, interrupted-switch recovery and real-app readback passed in separate disposable profiles. No personal data was used.
+- [x] Focused Rust core/native/desktop tests, frontend tests, TypeScript build and native clippy passed. Repository targeted scan and npm audit found no findings; cargo audit found zero vulnerabilities and seven informational warnings.
+- [ ] Signed v1.1.0 AppImage, DEB, RPM, checksum, package-content and AUR recipe checks.
+- [ ] v1.1.0 tag, GitHub prerelease and public signed updater endpoint.
+
+Live ChatGPT account use, automatic real-data A→B→A on two physical devices, packaged v1.1.0 migration and in-app signed replacement remain unverified. These are not release-pass claims; the tag must retain prerelease status.
+
 ## v1.0.1 maintenance release
 
 - [x] Dynamic managed-window resize, maximization and HiDPI on Omarchy/Hyprland passed with synthetic windows; a disposable real LearnHarness 0.7.0 managed window closed cleanly. [Evidence](evidence/managed-window-resize-1.0.1.md).

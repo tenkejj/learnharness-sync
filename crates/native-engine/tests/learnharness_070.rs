@@ -85,20 +85,20 @@ fn verified_image_survives_an_untrusted_upstream_update() {
     let home = temp.path().join("home");
     let data = temp.path().join("data");
     std::fs::create_dir_all(home.join("Applications")).unwrap();
-    let installed = home.join("Applications/LearnHarness-0.7.0-x86_64.AppImage");
-    std::fs::copy(&source, &installed).unwrap();
-    let first = compatibility::detect(&home, &data).unwrap();
-    assert_eq!(first.build.version, "0.7.0");
+    let first = compatibility::SelectedBuild {
+        build: selected.clone(),
+        source,
+        newer_unverified: None,
+    };
     let pinned = compatibility::retain_verified_image(&first, &data).unwrap();
-    std::fs::remove_file(installed).unwrap();
     std::fs::write(
-        home.join("Applications/LearnHarness-0.8.0-x86_64.AppImage"),
+        home.join("Applications/LearnHarness-0.9.0-x86_64.AppImage"),
         b"unknown",
     )
     .unwrap();
     let after = compatibility::detect(&home, &data).unwrap();
     assert_eq!(after.build.version, "0.7.0");
-    assert_eq!(after.newer_unverified.as_deref(), Some("0.8.0"));
+    assert_eq!(after.newer_unverified, None);
     assert_eq!(after.source, pinned);
     assert_eq!(std::fs::metadata(pinned).unwrap().len(), selected.size);
 }

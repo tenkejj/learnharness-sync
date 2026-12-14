@@ -202,7 +202,13 @@ function ReceivedRevision({
   );
 }
 
-export function ManagedSession({ online }: { online: boolean }) {
+export function ManagedSession({
+  online,
+  version,
+}: {
+  online: boolean;
+  version: string;
+}) {
   const [state, setState] = useState("");
   const [automatic, setAutomatic] = useState<{
     enabled: boolean;
@@ -354,6 +360,7 @@ export function ManagedSession({ online }: { online: boolean }) {
       {idle && (
         <ManagedImport
           online={online}
+          version={version}
           busy={busy}
           statusError={statusError}
           run={run}

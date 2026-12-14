@@ -1,11 +1,53 @@
 //! Fixed launcher plus capability-passed, one-shot managed snapshot bridge.
 use std::{
+    cell::Cell,
     fs,
     os::unix::fs::PermissionsExt,
     path::PathBuf,
     process::{Command, Stdio},
+    sync::{RwLock, RwLockReadGuard, RwLockWriteGuard},
     time::{Duration, Instant},
 };
+
+static MANAGED_OPERATION: RwLock<()> = RwLock::new(());
+thread_local! { static MANAGED_DEPTH: Cell<usize> = const { Cell::new(0) }; }
+
+#[allow(dead_code)] // The guards are held for the operation lifetime.
+enum ManagedLock {
+    Read(RwLockReadGuard<'static, ()>),
+    Write(RwLockWriteGuard<'static, ()>),
+}
+struct ManagedOperation(Option<ManagedLock>);
+
+fn lock_managed(exclusive: bool) -> Result<ManagedOperation, String> {
+    let depth = MANAGED_DEPTH.with(Cell::get);
+    if depth > 0 {
+        MANAGED_DEPTH.with(|cell| cell.set(depth + 1));
+        return Ok(ManagedOperation(None));
+    }
+    let guard = if exclusive {
+        ManagedLock::Write(
+            MANAGED_OPERATION
+                .write()
+                .map_err(|_| "Managed operation lock failed")?,
+        )
+    } else {
+        ManagedLock::Read(
+            MANAGED_OPERATION
+                .read()
+                .map_err(|_| "Managed operation lock failed")?,
+        )
+    };
+    MANAGED_DEPTH.with(|cell| cell.set(1));
+    Ok(ManagedOperation(Some(guard)))
+}
+
+impl Drop for ManagedOperation {
+    fn drop(&mut self) {
+        MANAGED_DEPTH.with(|cell| cell.set(cell.get() - 1));
+        let _ = self.0.take();
+    }
+}
 
 #[cfg(target_os = "linux")]
 pub fn window_controller() -> i32 {
@@ -48,15 +90,9 @@ fn stage_helper(source: PathBuf) -> Result<StagedHelper, String> {
 
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 fn configure_verified_image(cmd: &mut Command) -> Result<(), String> {
-    let selected =
-        harness_sync_native::compatibility::detect_from_env().map_err(|e| e.to_string())?;
-    let home = PathBuf::from(std::env::var_os("HOME").ok_or("HOME is unavailable")?);
-    let data = std::env::var_os("XDG_DATA_HOME")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| home.join(".local/share"));
-    let pinned = harness_sync_native::compatibility::retain_verified_image(&selected, &data)
-        .map_err(|e| format!("Could not retain the verified LearnHarness executable: {e}"))?;
-    cmd.env("LEARNHARNESS_SYNC_VERIFIED_IMAGE", pinned)
+    let selected = harness_sync_native::compatibility::ensure_selected_from_env()
+        .map_err(|e| format!("Could not prepare the verified LearnHarness executable: {e}"))?;
+    cmd.env("LEARNHARNESS_SYNC_VERIFIED_IMAGE", selected.source)
         .env("LEARNHARNESS_SYNC_VERIFIED_SHA", &selected.build.sha256)
         .env(
             "LEARNHARNESS_SYNC_VERIFIED_SIZE",
@@ -309,6 +345,115 @@ pub fn import(revision: String, bundle: serde_json::Value) -> Result<serde_json:
     )
 }
 
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+pub fn upgrade_to_latest() -> Result<serde_json::Value, String> {
+    let _operation = lock_managed(true)?;
+    use harness_sync_native::compatibility;
+    let data = compatibility::data_from_env().map_err(|error| error.to_string())?;
+    let selected = compatibility::ensure_selected(&data).map_err(|error| error.to_string())?;
+    let target = compatibility::matrix()
+        .builds
+        .last()
+        .ok_or("No qualified upstream build is available")?;
+    if selected.build.version == target.version {
+        return compatibility::status(&data).map_err(|error| error.to_string());
+    }
+    if selected.build.wire_format != target.wire_format {
+        return Err("The next upstream build uses an unqualified migration schema.".into());
+    }
+    compatibility::prepare_latest(&data).map_err(|error| error.to_string())?;
+    let guard = compatibility::begin_upgrade(&data, &selected.build.version, &target.version)
+        .map_err(|error| error.to_string())?;
+    let result = (|| {
+        let source_state = run("status")?;
+        if source_state == "active"
+            || source_state == "recovery"
+            || source_state == "awaiting-readback"
+        {
+            return Err("Close and verify the current managed session before upgrading.".into());
+        }
+        let source = if source_state == "new" {
+            None
+        } else {
+            let before = snapshot()?;
+            let captured = capture_for_export(true)?;
+            let after = snapshot()?;
+            if before != after || captured.0.format != selected.build.wire_format {
+                return Err("The managed profile changed during upgrade preparation.".into());
+            }
+            Some(captured)
+        };
+        compatibility::select_cached(&data, &target.version).map_err(|error| error.to_string())?;
+        if let Some((manifest, payload)) = source {
+            let mut target_state = run("status")?;
+            if target_state == "recovery" {
+                run("recover")?;
+                target_state = run("status")?;
+            }
+            if target_state == "new" {
+                if run("seed")? != "seeded" {
+                    return Err("The empty managed vault could not be prepared.".into());
+                }
+            }
+            let empty_saved = target_state == "saved" && snapshot()?["files"] == 0;
+            if target_state == "new" || empty_saved {
+                let bundle =
+                    harness_sync_native::learnharness_export::bundle_value(&manifest, &payload)
+                        .map_err(|error| error.to_string())?;
+                let receipt = import(manifest.revision.clone(), bundle)?;
+                if receipt["state"] != "awaiting_readback" {
+                    return Err(
+                        "The migrated profile did not reach the application readback gate.".into(),
+                    );
+                }
+            } else if !matches!(
+                target_state.as_str(),
+                "saved" | "verified" | "awaiting-readback"
+            ) {
+                return Err("The destination vault requires recovery before migration.".into());
+            }
+            let (copied_manifest, copied_payload) = capture_for_export(true)?;
+            if copied_manifest.revision != manifest.revision || copied_payload != payload {
+                return Err("The managed copy differs from the immutable source.".into());
+            }
+        }
+        Ok::<_, String>(serde_json::json!({
+            "selected":target.version,
+            "previous":selected.build.version,
+            "source_retained":true,
+            "application_readback_pending":true
+        }))
+    })();
+    match result {
+        Ok(value) => {
+            guard.finish().map_err(|error| error.to_string())?;
+            Ok(value)
+        }
+        Err(error) => {
+            guard
+                .rollback()
+                .map_err(|rollback| format!("{error} Rollback requires recovery: {rollback}"))?;
+            Err(error)
+        }
+    }
+}
+
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+pub fn rollback_to_previous() -> Result<serde_json::Value, String> {
+    use harness_sync_native::compatibility;
+    let _operation = lock_managed(true)?;
+    let data = compatibility::data_from_env().map_err(|error| error.to_string())?;
+    let selected = compatibility::detect_from_env().map_err(|error| error.to_string())?;
+    let previous = compatibility::previous_version(&data)
+        .map_err(|error| error.to_string())?
+        .ok_or("No retained previous upstream version")?;
+    if selected.build.version == previous || run("status")? == "active" {
+        return Err("Close the managed window before returning to the previous version.".into());
+    }
+    compatibility::select_cached(&data, &previous).map_err(|error| error.to_string())?;
+    compatibility::status(&data).map_err(|error| error.to_string())
+}
+
 #[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
 pub fn import(_revision: String, _bundle: serde_json::Value) -> Result<serde_json::Value, String> {
     Err("Managed import requires Linux x86_64".into())
@@ -366,6 +511,7 @@ fn request_via(
     supervisor_operation: &str,
     qa_probe: bool,
 ) -> Result<serde_json::Value, String> {
+    let _operation = lock_managed(false)?;
     let timeout_seconds = if matches!(
         &operation,
         harness_sync_native::managed_bridge::Operation::Capture { consent: true }
@@ -680,10 +826,11 @@ fn qa_real_app_session(operation: &str) -> Result<String, String> {
 }
 
 pub fn run(operation: &str) -> Result<String, String> {
+    let _operation = lock_managed(false)?;
     if !cfg!(all(target_os = "linux", target_arch = "x86_64")) {
         return Err("Managed sessions require Linux x86_64.".into());
     }
-    if !matches!(operation, "status" | "launch" | "recover") {
+    if !matches!(operation, "status" | "seed" | "launch" | "recover") {
         return Err("Unsupported managed operation.".into());
     }
     if operation == "recover" {
@@ -761,7 +908,7 @@ pub fn run(operation: &str) -> Result<String, String> {
             Ok("saved".into())
         }
         s @ ("new" | "active" | "recovery" | "awaiting-readback" | "verified" | "saved"
-        | "recovered") => Ok(s.to_owned()),
+        | "recovered" | "seeded") => Ok(s.to_owned()),
         _ => Err("The managed supervisor returned an unknown state.".into()),
     }
 }

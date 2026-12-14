@@ -131,9 +131,9 @@ function BackupInspection() {
     <section>
       <h3>Check a LearnHarness backup</h3>
       <p>
-        Inspect the narrow 0.6.1/0.7.0 record subset locally. Choose a read-only
-        Btrfs backup containing LearnHarness data. Only counts appear here; this
-        does not verify its version or import it.
+        Inspect the narrow reviewed LearnHarness record subset locally. Choose a
+        read-only Btrfs backup containing LearnHarness data. Only counts appear
+        here; this does not verify its version or import it.
       </p>
       <form
         onSubmit={(event) => {
@@ -458,12 +458,13 @@ export function SettingsContent({
       <section>
         <h3>LearnHarness compatibility</h3>
         <p role="status">
-          {config?.installation ?? "Checking the installed LearnHarness build…"}
+          {config?.installation ??
+            "Checking Sync’s managed LearnHarness build…"}
         </p>
         <p className="secondary-copy">
           {config?.compatible
-            ? "The managed profile uses a verified, pinned executable. A newer unverified build cannot open or migrate it."
-            : "Install a verified 0.7.0 or 0.6.1 AppImage in ~/Applications. Existing managed data and trusted devices stay in place."}
+            ? "The managed profile uses an exact verified executable from Sync’s private cache. A newer build stays separate until its compatibility is reviewed and you choose to upgrade."
+            : "Open the LearnHarness workspace while online to download the reviewed build into Sync’s private cache. Existing managed data and trusted devices stay in place."}
         </p>
       </section>
       <section className="about">

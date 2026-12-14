@@ -1,4 +1,10 @@
-# v1.0.1 release readiness
+# v1.1.0 release readiness
+
+The [0.8.0 disposable qualification](evidence/learnharness-080-compatibility-2026-12-14.md) passed exact-binary download, private-cache selection, strict real-app capture, 0.7.0→0.8.0 record migration, application readback, rollback and interrupted-switch recovery. The daily upstream monitor prepares draft compatibility updates; it cannot enable an unknown executable on a user device. Existing v1.0.1 security evidence is reused where the code path did not change. The new download, migration and package changes require focused v1.1.0 checks in the [release checklist](RELEASE_CHECKLIST.md).
+
+**Outstanding:** live ChatGPT account sign-in/refresh/logout, automatic real-data A→B→A on two physical devices, packaged v1.1.0 migration application readback and a real in-app signed replacement. These gates are not marked passed. The v1.1.0 GitHub release is a prerelease.
+
+## Previous release evidence
 
 v1.0.1 is a managed-window maintenance patch. Its [Omarchy resize and clean-close evidence](evidence/managed-window-resize-1.0.1.md) covers a 1.25-scale output, floating resize, maximization and a disposable managed LearnHarness 0.7.0 session. Earlier v1.0.0 production, security and package evidence below is reused where this patch does not change those paths. The v1.0.1 signed package and checksum evidence is recorded separately in the [release checklist](RELEASE_CHECKLIST.md).
 

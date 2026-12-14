@@ -4,7 +4,7 @@ Keep the managed profile, original profile, backups and received revisions when 
 
 | Symptom | What to do |
 |---|---|
-| LearnHarness is not detected | Put the exact reviewed x86_64 AppImage at `~/Applications/LearnHarness-0.7.0-x86_64.AppImage`. Reopen the LearnHarness workspace. An unknown or changed build is refused even if its version label looks right. |
+| Verified LearnHarness is unavailable | Open the LearnHarness workspace while online and use **Retry verified download**. Sync keeps its own exact-hash AppImage cache; an ordinary installation is not used. Check the compatibility error, network reachability and available disk space. An unknown or changed build is refused even if its version label looks right. |
 | Managed window will not start | Check that the Sync data directory is on Btrfs and that subordinate UID/GID mappings, user namespaces, bubblewrap, `newuidmap`, `newgidmap`, util-linux, btrfs-progs and display helpers are installed. See [Install](INSTALL.md). |
 | Session says Recovery required | Close any managed LearnHarness window. Choose **Recover managed session**. Sync retains the interrupted tree and resumes the last sealed generation; inspect the result before reapplying a received revision. Do not edit vault files by hand. |
 | Device not found | Open **Add Device** on both computers on the same LAN. If multicast discovery is blocked, use **Can’t find your computer?** and exchange an invitation over a trusted channel. Both computers must still compare the complete verification string. |

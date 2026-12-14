@@ -1,10 +1,11 @@
 name: Monitor upstream LearnHarness compatibility
 on:
   schedule:
-    - cron: "23 4 * * 2"
+    - cron: "23 4 * * *"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 jobs:
   inspect-upstream:
     runs-on: ubuntu-latest
@@ -42,6 +43,21 @@ jobs:
             --ro-bind "$PWD/candidate.AppImage" /candidate.AppImage --proc /proc --dev /dev \
             --tmpfs /work --chdir /work --setenv PATH /usr/bin --setenv HOME /work \
             /usr/bin/bash -ec '/candidate.AppImage --appimage-extract >/dev/null; test -f squashfs-root/resources/app.asar; test -x squashfs-root/learnharness'
+      - name: Prepare reviewable unchanged-schema candidate
+        if: steps.inspect.outputs.candidate == 'true' && steps.inspect.outputs.schema_match == 'true'
+        run: python scripts/prepare-upstream-candidate.py --report upstream-compatibility-report.json --body upstream-candidate-pr.md
+      - name: Recheck parser and catalog with candidate row
+        if: steps.inspect.outputs.candidate == 'true' && steps.inspect.outputs.schema_match == 'true'
+        run: cargo test --locked -p harness-sync-core -p harness-sync-native
+      - name: Open draft compatibility review
+        if: steps.inspect.outputs.candidate == 'true' && steps.inspect.outputs.schema_match == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/upstream-compatibility
+          title: "Review LearnHarness ${{ steps.inspect.outputs.candidate_version }} compatibility"
+          body-path: upstream-candidate-pr.md
+          draft: true
+          add-paths: support/learnharness-builds.json
       - name: Preserve the read-only qualification report
         if: always()
         uses: actions/upload-artifact@v4

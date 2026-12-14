@@ -5,7 +5,7 @@ op=$1 worker=$2
 fail() { print_error="$1"; printf '%s\n' "$print_error" >&2; exit 1; }
 base=${XDG_DATA_HOME:-$HOME/.local/share}/io.github.tenkejj.learnharness-sync/managed
 [[ $base == /* && $HOME == /* ]] || fail 'An absolute data directory is required.'
-case "$op" in status|launch|recover|bridge|bridge-delay|apply|confirm|qa-populate|qa-extend) ;; *) exit 64 ;; esac
+case "$op" in status|seed|launch|recover|bridge|bridge-delay|apply|confirm|qa-populate|qa-extend) ;; *) exit 64 ;; esac
 mounts=()
 helper=''
 qa_root=${4:-}
@@ -30,7 +30,7 @@ release=${LEARNHARNESS_SYNC_VERIFIED_RELEASE:-}
 source=${LEARNHARNESS_SYNC_VERIFIED_IMAGE:-}
 expected_sha=${LEARNHARNESS_SYNC_VERIFIED_SHA:-}
 expected_size=${LEARNHARNESS_SYNC_VERIFIED_SIZE:-}
-[[ $release == 061 || $release == 070 ]] || fail 'Unsupported verified LearnHarness release.'
+[[ $release == 061 || $release == 070 || $release == 080 || $release =~ ^v[0-9]+_[0-9]+_[0-9]+$ ]] || fail 'Unsupported verified LearnHarness release.'
 [[ $source == /* && -f $source && ! -L $source && -x $source ]] || fail 'Pinned LearnHarness image is unavailable.'
 [[ $expected_sha =~ ^[a-f0-9]{64}$ && $expected_size =~ ^[0-9]{8,9}$ ]] || fail 'Invalid verified LearnHarness identity.'
 [[ $(stat -c %s "$source") == "$expected_size" ]] || fail 'Pinned LearnHarness image size changed.'

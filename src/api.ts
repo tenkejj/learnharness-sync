@@ -23,8 +23,59 @@ export type ManagedSnapshot = {
   bytes: number;
   manifest: { path: string; bytes: number; sha256: string }[];
 };
+export type UpstreamCompatibility = {
+  selected: string;
+  selected_cached: boolean;
+  latest_qualified: string;
+  previous: string | null;
+  source: string;
+  builds: {
+    version: string;
+    schema: string;
+    cached: boolean;
+    selected: boolean;
+  }[];
+};
+export async function loadUpstreamCompatibility(
+  prepare = false,
+): Promise<UpstreamCompatibility> {
+  const value: unknown = await command(
+    prepare ? "managed_prepare" : "managed_compatibility",
+  );
+  if (!value || typeof value !== "object")
+    throw new Error("Invalid upstream compatibility status");
+  const status = value as Record<string, unknown>;
+  const builds = status.builds;
+  if (
+    typeof status.selected !== "string" ||
+    typeof status.latest_qualified !== "string" ||
+    (status.previous !== null && typeof status.previous !== "string") ||
+    typeof status.selected_cached !== "boolean" ||
+    status.source !== "sync-managed-exact-binary-cache" ||
+    !Array.isArray(builds) ||
+    builds.length === 0 ||
+    builds.length > 32 ||
+    !builds.every(
+      (item) =>
+        item &&
+        typeof item === "object" &&
+        typeof item.version === "string" &&
+        typeof item.schema === "string" &&
+        typeof item.cached === "boolean" &&
+        typeof item.selected === "boolean",
+    ) ||
+    builds.filter((item) => item.selected).length !== 1 ||
+    !builds.some((item) => item.version === status.selected && item.selected)
+  )
+    throw new Error("Invalid upstream compatibility status");
+  return value as UpstreamCompatibility;
+}
 export type EngineCommand =
   | "managed_status"
+  | "managed_compatibility"
+  | "managed_prepare"
+  | "managed_upgrade"
+  | "managed_rollback"
   | "managed_launch"
   | "managed_recover"
   | "managed_snapshot"

@@ -4,12 +4,14 @@ import { useOperation } from "./useEngine";
 
 export function ManagedImport({
   online,
+  version,
   busy,
   statusError,
   run,
   imported,
 }: {
   online: boolean;
+  version: string;
   busy: boolean;
   statusError: string;
   run: ReturnType<typeof useOperation>["run"];
@@ -17,10 +19,8 @@ export function ManagedImport({
 }) {
   const [path, setPath] = useState("");
   const [consent, setConsent] = useState(false);
-  const [sourceVersion, setSourceVersion] = useState<"0.6.1" | "0.7.0">(
-    online ? "0.7.0" : "0.6.1",
-  );
-  const migrating = online && sourceVersion === "0.6.1";
+  const [sourceVersion, setSourceVersion] = useState(version);
+  const migrating = version === "0.7.0" && sourceVersion === "0.6.1";
   return (
     <details className="managed-import">
       <summary>Bring in existing conversations</summary>
@@ -62,13 +62,15 @@ export function ManagedImport({
               id="managed-import-version"
               value={sourceVersion}
               onChange={(event) => {
-                setSourceVersion(event.target.value as "0.6.1" | "0.7.0");
+                setSourceVersion(event.target.value);
                 setConsent(false);
               }}
               disabled={busy}
             >
-              <option value="0.7.0">0.7.0 — same version</option>
-              <option value="0.6.1">0.6.1 — migrate to 0.7.0</option>
+              <option value={version}>{version} — same version</option>
+              {version === "0.7.0" && (
+                <option value="0.6.1">0.6.1 — migrate to 0.7.0</option>
+              )}
             </select>
           </>
         ) : (

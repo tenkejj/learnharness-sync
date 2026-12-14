@@ -10,6 +10,10 @@ build_sha=${8:-}
 case "$release" in
   061) vault=/slot/vault; profile_format=learnharness-0.6.1-disposable-v1 ;;
   070) vault=/slot/vault-070; profile_format=learnharness-0.7.0-disposable-v1 ;;
+  080) vault=/slot/vault-080; profile_format=learnharness-0.7.0-disposable-v1 ;;
+  v[0-9]*_[0-9]*_[0-9]*)
+    [[ $release =~ ^v[0-9]+_[0-9]+_[0-9]+$ ]] || exit 64
+    vault=/slot/vault-$release; profile_format=learnharness-0.7.0-disposable-v1 ;;
   *) echo 'Unsupported managed LearnHarness release.' >&2; exit 64 ;;
 esac
 if [[ $op == status && ! -e $vault ]]; then echo new; exit; fi
@@ -21,7 +25,7 @@ if ! flock -n 9; then
   if [[ $op == status ]]; then echo active; exit; fi
   echo 'Close the managed LearnHarness window before continuing.' >&2; exit 75
 fi
-if [[ $release == 070 ]]; then
+if [[ $release != 061 ]]; then
   if [[ ! -e profile-format ]]; then
     # The subordinate UID binds this vault to 0.7.0 while holding writer custody.
     [[ ! -e current && ! -e active && ! -e apply.pending.json ]] || { echo 'Unversioned 0.7.0 vault refused.' >&2; exit 76; }
@@ -38,8 +42,10 @@ if [[ ! -e profile-build ]]; then
   if [[ -e current ]]; then
     if [[ $release == 061 ]]; then
       [[ $build_sha == b8a033eb7421677893d96e4988b30153fdfe4fc6f0dc456f7947161bba041b98 ]] || { echo 'Legacy 0.6.1 vault requires its original verified build.' >&2; exit 76; }
-    else
+    elif [[ $release == 070 ]]; then
       [[ $build_sha == 772b5e04d380cbe8a72a75dbff269aeb6a47f4d4452711b1da8059a872067613 ]] || { echo 'Legacy 0.7.0 vault requires its original verified build.' >&2; exit 76; }
+    else
+      echo 'An existing 0.8.0 vault without a build marker is refused.' >&2; exit 76
     fi
   fi
   build_marker=$(mktemp .profile-build.XXXXXXXX)
@@ -70,6 +76,22 @@ if [[ $op == status ]]; then
   elif [[ -n $current ]]; then echo saved
   else echo new
   fi
+  exit
+fi
+if [[ $op == seed ]]; then
+  [[ $release != 061 && $release != 070 && -z $current && ! -e active && ! -e apply.pending.json ]] || { echo 'Only an empty qualified vault can be seeded for migration.' >&2; exit 76; }
+  run=session.$(cat /proc/sys/kernel/random/uuid)
+  btrfs subvolume create "$run" >/dev/null
+  chmod 700 "$run"
+  mkdir -p -m 700 "$run/config/LearnHarness/data"
+  sync -f "$run"
+  btrfs property set -ts "$run" ro true
+  [[ $(btrfs property get -ts "$run" ro) == ro=true ]] || exit 76
+  printf '%s\n' "$run" > current.next
+  sync -f current.next
+  mv -T current.next current
+  sync -f .
+  echo seeded
   exit
 fi
 helper_args=()

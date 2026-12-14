@@ -20,8 +20,8 @@ pub fn fixture(text: &str) -> Result<Payload> {
     ]))
 }
 
-/// Detect a reviewed build by exact bytes, then describe any unverified update.
-/// Only the AppImage directory and our own private pinned-image cache are read.
+/// Detect a reviewed build by exact bytes in Sync's private pinned-image cache.
+/// Ordinary LearnHarness installations and profiles are never consulted.
 pub fn detect_installation() -> std::result::Result<String, String> {
     #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
     {

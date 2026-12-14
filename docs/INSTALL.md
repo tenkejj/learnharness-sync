@@ -1,6 +1,6 @@
 # Install LearnHarness Sync on Linux
 
-The v1.0.1 packages target Linux x86_64. Download the AppImage, DEB or RPM and `SHA256SUMS` from the [v1.0.1 release](https://github.com/tenkejj/learnharness-sync/releases/tag/v1.0.1). Check the downloaded files in one directory:
+The v1.1.0 packages target Linux x86_64. Download the AppImage, DEB or RPM and `SHA256SUMS` from the [v1.1.0 release](https://github.com/tenkejj/learnharness-sync/releases/tag/v1.1.0). Check the downloaded files in one directory:
 
 ```sh
 sha256sum -c --ignore-missing SHA256SUMS
@@ -10,21 +10,21 @@ Choose one package:
 
 ```sh
 # Portable AppImage
-chmod u+x LearnHarness-Sync_1.0.1_amd64.AppImage
-./LearnHarness-Sync_1.0.1_amd64.AppImage
+chmod u+x LearnHarness-Sync_1.1.0_amd64.AppImage
+./LearnHarness-Sync_1.1.0_amd64.AppImage
 
 # Ubuntu or Debian
-sudo apt install ./LearnHarness-Sync_1.0.1_amd64.deb
+sudo apt install ./LearnHarness-Sync_1.1.0_amd64.deb
 
 # Fedora or another RPM distribution
-sudo dnf install ./LearnHarness-Sync-1.0.1-1.x86_64.rpm
+sudo dnf install ./LearnHarness-Sync-1.1.0-1.x86_64.rpm
 ```
 
 The AppImage has a GLIBC 2.39 symbol floor, as observed in the earlier package audit; this release is checked separately. If FUSE 2 is unavailable, run it with `--appimage-extract-and-run`. The DEB/RPM entries launch **LearnHarness Sync** from the application menu. Ubuntu 24.04.5 and Fedora 44 userlands were used for earlier package qualification; [release readiness](RELEASE_READINESS.md) records this build’s checks. Other distributions and graphics drivers can differ. Arch Linux and Omarchy users can build the version-pinned [`learnharness-sync-bin` recipe](../packaging/aur/README.md) once the release AppImage is published. A recipe in this repository is not an AUR listing. After the release asset and checksum are verified, run `makepkg -si` from `packaging/aur/` to install it through pacman.
 
 ## Install LearnHarness for managed use
 
-Download the exact [LearnHarness 0.7.0 Linux x86_64 AppImage](https://github.com/amosblomqvist/learnharness/releases/tag/v0.7.0) and place it at `~/Applications/LearnHarness-0.7.0-x86_64.AppImage`. LearnHarness Sync checks its full size and SHA-256 against the [reviewed build catalog](../support/learnharness-builds.json) before opening it. The upstream AppImage is not bundled or sent to peers. A separately reviewed 0.6.1 AppImage is also recognized. Its vault and peer wire format remain separate; the explicit one-way snapshot migration is described in the [compatibility guide](UPSTREAM_COMPATIBILITY.md).
+Open the LearnHarness workspace while online. Sync downloads the exact reviewed [LearnHarness 0.8.0 Linux x86_64 AppImage](https://github.com/amosblomqvist/learnharness/releases/tag/v0.8.0) into its private application data and checks its full size and SHA-256 against the [reviewed build catalog](../support/learnharness-builds.json). No ordinary LearnHarness installation is required. Existing 0.7.0 managed profiles stay selected while Sync prepares 0.8.0 separately. The upstream AppImage is not bundled or sent to peers. A separately reviewed 0.6.1 build retains its distinct vault and peer wire format. [Compatibility and upgrade guide](UPSTREAM_COMPATIBILITY.md).
 
 Managed profiles require:
 

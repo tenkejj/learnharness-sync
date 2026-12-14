@@ -21,6 +21,10 @@ const MANAGED_APPLY_QUALIFIED: bool = true;
 #[serde(rename_all = "snake_case")]
 enum Command {
     ManagedStatus,
+    ManagedCompatibility,
+    ManagedPrepare,
+    ManagedUpgrade,
+    ManagedRollback,
     ManagedLaunch,
     ManagedRecover,
     ManagedSnapshot,
@@ -61,6 +65,10 @@ impl Command {
     fn name(&self) -> &'static str {
         match self {
             Self::ManagedStatus => "managed_status",
+            Self::ManagedCompatibility => "managed_compatibility",
+            Self::ManagedPrepare => "managed_prepare",
+            Self::ManagedUpgrade => "managed_upgrade",
+            Self::ManagedRollback => "managed_rollback",
             Self::ManagedLaunch => "managed_launch",
             Self::ManagedRecover => "managed_recover",
             Self::ManagedSnapshot => "managed_snapshot",
@@ -282,6 +290,37 @@ async fn dispatch_engine_request(
         return Ok(status);
     }
     if let Some(op) = command.name().strip_prefix("managed_") {
+        if matches!(op, "compatibility" | "prepare") {
+            return tauri::async_runtime::spawn_blocking(move || {
+                let data = harness_sync_native::compatibility::data_from_env()
+                    .map_err(|error| error.to_string())?;
+                if op == "prepare" {
+                    harness_sync_native::compatibility::ensure_selected(&data)
+                        .map_err(|error| error.to_string())?;
+                    harness_sync_native::compatibility::prepare_latest(&data)
+                        .map_err(|error| error.to_string())?;
+                }
+                harness_sync_native::compatibility::status(&data).map_err(|error| error.to_string())
+            })
+            .await
+            .map_err(|_| "Compatibility task stopped unexpectedly.")?;
+        }
+        if op == "upgrade" {
+            if args.get("confirmed") != Some(&Value::Bool(true)) {
+                return Err("Confirm the local qualified managed profile upgrade.".into());
+            }
+            return tauri::async_runtime::spawn_blocking(managed::upgrade_to_latest)
+                .await
+                .map_err(|_| "Managed upgrade stopped unexpectedly.")?;
+        }
+        if op == "rollback" {
+            if args.get("confirmed") != Some(&Value::Bool(true)) {
+                return Err("Confirm returning to the retained previous managed profile.".into());
+            }
+            return tauri::async_runtime::spawn_blocking(managed::rollback_to_previous)
+                .await
+                .map_err(|_| "Managed rollback stopped unexpectedly.")?;
+        }
         if op == "launch" {
             if engine.automatic_sync() {
                 if let Err(error) = automatic::tick(&engine).await {
@@ -484,6 +523,13 @@ async fn dispatch_engine_request(
                     .map_err(|error| error.to_string())?;
                 let destination = selected.build.wire_format;
                 let source = source_format.as_deref().unwrap_or(&destination);
+                if source == "learnharness-0.6.1-disposable-v1" && selected.build.version != "0.7.0"
+                {
+                    return Err(
+                        "The 0.6.1 snapshot migration is qualified only for a 0.7.0 destination."
+                            .into(),
+                    );
+                }
                 let (manifest, payload) =
                     harness_sync_native::backup_inspection::import_bundle_from_format(
                         std::path::Path::new(&path),

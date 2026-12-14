@@ -91,6 +91,7 @@ def main():
         with args.github_output.open("a") as output:
             for key, value in {
                 "candidate": str(not bool(known)).lower(),
+                "candidate_version": version,
                 "asset_url": url,
                 "asset_sha256": digest[7:],
                 "asset_size": str(asset["size"]),
