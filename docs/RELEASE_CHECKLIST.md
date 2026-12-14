@@ -1,5 +1,14 @@
 # Release checklist
 
+## v1.1.1 managed OAuth browser handoff
+
+- [x] Reproduced the packaged failure: the isolated opener runs as mapped UID 1 and cannot read the host-created mode `600` URL guard.
+- [x] Corrected guard readability; synthetic PKCE authorization requests pass through the isolated opener and host relay to a disposable HTTPS handler. Unexpected origin and host relay refusal are blocked with sanitized errors; clean managed window close passes. [Browser handoff evidence](evidence/managed-oauth-handoff-1.1.1.md).
+- [ ] Signed v1.1.1 AppImage, DEB, RPM, package audit, checksums and AUR recipe checks.
+- [ ] v1.1.1 tag, GitHub prerelease and public signed updater endpoint.
+
+Live ChatGPT sign-in, refresh and logout remain unverified. The v1.1.1 tag must retain prerelease status.
+
 ## v1.1.0 upstream compatibility release
 
 - [x] Official 0.8.0 AppImage exact size and SHA-256 verified; tracked schema contracts match 0.7.0. [Disposable evidence](evidence/learnharness-080-compatibility-2026-12-14.md).

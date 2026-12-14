@@ -199,7 +199,8 @@ run_app() {
   browser_mounts=()
   app_path=/usr/bin
   if [[ $op == launch ]]; then
-    browser_mounts=(--ro-bind /browser-bin /browser-bin --bind /browser-request /browser-request)
+    browser_mounts=(--ro-bind /browser-bin /browser-bin --bind /browser-request /browser-request
+                    --bind /browser-response /browser-response --bind /browser-lock /browser-lock)
     app_path=/browser-bin:/usr/bin
   fi
   bwrap --die-with-parent --new-session --unshare-all "${app_network_args[@]}" --clearenv \

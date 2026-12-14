@@ -15,6 +15,6 @@ The provider decides whether an account, subscription, workspace or model is all
 
 ## What is verified
 
-The qualified upstream 0.7.0/0.8.0 source and managed runtime include the browser OAuth implementation. Automated Sync checks cover the browser bridge's allowed and refused URL shapes and exclusion of credential paths from the sync format. A real ChatGPT account sign-in, callback, token refresh and logout on the packaged Sync release require final owner validation; they are not claimed as passed by these disposable tests.
+The qualified upstream 0.7.0/0.8.0 source and managed runtime include the browser OAuth implementation. Automated Sync checks cover the browser bridge's allowed and refused URL shapes, the isolated opener to host browser relay with synthetic requests, and exclusion of credential paths from the sync format. A real ChatGPT account sign-in, callback, token refresh and logout on the packaged Sync release require final owner validation; they are not claimed as passed by these disposable tests.
 
 For provider errors, see [Troubleshooting](TROUBLESHOOTING.md). For local credential and transfer boundaries, see [Security](../SECURITY.md).

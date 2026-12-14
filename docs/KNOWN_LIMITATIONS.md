@@ -1,4 +1,4 @@
-# Known limitations of v1.1.0
+# Known limitations of v1.1.1
 
 The GitHub release is a prerelease while real-account and physical two-device validation remain outstanding. Keep an independent backup of important LearnHarness data and review Sync status after a new device first receives data.
 
@@ -6,7 +6,7 @@ The GitHub release is a prerelease while real-account and physical two-device va
 
 - Linux x86_64 is packaged. Windows, macOS and other CPU architectures have no managed-profile installer.
 - Only exact, hash-verified LearnHarness 0.6.1, 0.7.0 and 0.8.0 AppImages are qualified. The 0.7.0/0.8.0 builds share a strict peer schema but keep separate vaults and credentials. Their disposable managed upgrade and readback passed; packaged 1.1.0 migration and physical peer validation remain open. The 0.6.1 wire format stays separate and its explicit 0.6.1→0.7.0 snapshot migration retains its earlier validation limit.
-- The 0.7.0 build owns ChatGPT browser OAuth, refresh, persistence and logout. Sync's host-browser guard and credential exclusion have disposable checks, but a live ChatGPT account, subscription entitlement, workspace policy and model use have not been verified in this release run. Provider policies decide access.
+- The 0.7.0/0.8.0 builds own ChatGPT browser OAuth, refresh, persistence and logout. Sync's packaged host-browser handoff, guard and credential exclusion have disposable checks, but a live ChatGPT account, subscription entitlement, workspace policy and model use have not been verified in this release run. Provider policies decide access.
 - Ordinary-profile import requires a user-selected read-only Btrfs snapshot from the same supported LearnHarness build and an empty managed vault. The explicit 0.6.1→0.7.0 migration is the one cross-version exception; it has its own dual-format validation. The source schema does not prove its build version. Sync never opens an ordinary profile automatically.
 
 ## Data and conflicts

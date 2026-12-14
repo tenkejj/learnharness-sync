@@ -135,6 +135,10 @@ if [[ $op == launch || $op == qa-populate || $op == qa-extend ]]; then
     mkdir -m 755 "$tmp/browser-bin"
     mkfifo "$tmp/browser-request"
     chmod 622 "$tmp/browser-request"
+    mkfifo "$tmp/browser-response"
+    chmod 644 "$tmp/browser-response"
+    : >"$tmp/browser-lock"
+    chmod 622 "$tmp/browser-lock"
     cat >"$tmp/browser-bin/url-guard" <<'GUARD'
 oauth_url_allowed() {
   [[ $# == 1 && ${#1} -le 4096 && $1 == https://auth.openai.com/api/accounts/authorize\?* ]] || return 1
@@ -163,27 +167,52 @@ oauth_url_allowed() {
   [[ ${params[code_challenge]:-} =~ ^[A-Za-z0-9_-]{43}$ && -n ${params[client_id]:-} ]] || return 1
 }
 GUARD
+    # The outer supervisor owns this file, while Electron runs as mapped UID 1.
+    chmod 644 "$tmp/browser-bin/url-guard"
     cat >"$tmp/browser-bin/xdg-open" <<'OPENER'
 #!/usr/bin/env bash
 set -euo pipefail
-source /browser-bin/url-guard
-oauth_url_allowed "$@" || exit 1
-printf '%s\n' "$1" >/browser-request
+source /browser-bin/url-guard || { echo 'The managed browser guard is unavailable. Close LearnHarness and retry.' >&2; exit 1; }
+oauth_url_allowed "$@" || { echo 'Managed browser refused an unexpected authorization request. Update LearnHarness Sync before retrying sign-in.' >&2; exit 1; }
+exec 9>/browser-lock
+flock -w 20 9 || { echo 'The managed browser handoff is busy. Retry sign-in.' >&2; exit 1; }
+result=$(timeout 25 bash -c 'printf "%s\n" "$1" >/browser-request; IFS= read -r -t 20 reply </browser-response; printf "%s" "$reply"' opener "$1") || { echo 'The host browser did not respond. Close LearnHarness and retry sign-in.' >&2; exit 1; }
+[[ $result == opened ]] || { echo 'The host browser could not open sign-in. Check the default HTTPS browser and retry.' >&2; exit 1; }
 OPENER
     chmod 755 "$tmp/browser-bin/xdg-open"
     # Keep one reader open for the entire managed session. Open on the host
     # without forwarding the URL, browser state, or session bus to the app.
     (
       exec 8<>"$tmp/browser-request"
+      exec 9<>"$tmp/browser-response"
       source "$tmp/browser-bin/url-guard"
       while IFS= read -r -u 8 target; do
         if oauth_url_allowed "$target"; then
           /usr/bin/xdg-open "$target" >/dev/null 2>&1 &
+          open_pid=$!
+          launch_result=opened
+          # A browser can keep xdg-open alive for its whole session. Detect
+          # immediate launcher failures without terminating a healthy browser.
+          for _ in {1..20}; do
+            if ! kill -0 "$open_pid" 2>/dev/null; then
+              wait "$open_pid" || launch_result=failed
+              break
+            fi
+            sleep .1
+          done
+          if [[ $launch_result == failed ]]; then
+            printf 'The host browser could not open ChatGPT sign-in. Check the default HTTPS browser and retry.\n' >"$tmp/browser-error"
+          fi
+          printf '%s\n' "$launch_result" >&9
+        else
+          printf 'Managed browser refused an unexpected authorization request. Update LearnHarness Sync before retrying sign-in.\n' >"$tmp/browser-error"
+          printf 'failed\n' >&9
         fi
       done
     ) &
     browser_pid=$!
-    mounts+=(--ro-bind "$tmp/browser-bin" /browser-bin --bind "$tmp/browser-request" /browser-request)
+    mounts+=(--ro-bind "$tmp/browser-bin" /browser-bin --bind "$tmp/browser-request" /browser-request
+             --bind "$tmp/browser-response" /browser-response --bind "$tmp/browser-lock" /browser-lock)
   fi
 fi
 acceptance_env=()
@@ -215,9 +244,15 @@ qa_network_env=()
 if [[ $qa_online == true ]]; then
   qa_network_env=(--setenv LEARNHARNESS_SYNC_MANAGED_QA_ONLINE 1)
 fi
-unshare --user --map-auto --map-root-user --mount --propagation private \
+if unshare --user --map-auto --map-root-user --mount --propagation private \
   bwrap --die-with-parent --new-session --unshare-pid "${network_args[@]}" --unshare-ipc --unshare-uts --clearenv \
   --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib /lib64 --symlink usr/bin /bin \
   --dir /etc --ro-bind /etc/fonts /etc/fonts "${host_network_mounts[@]}" --proc /proc --dev /dev --tmpfs /tmp \
   --bind "$base/slot" /slot "${mounts[@]}" --setenv PATH /usr/bin --setenv LANG C.UTF-8 "${acceptance_env[@]}" "${qa_network_env[@]}" \
-  setpriv --reuid=1 --regid=1 --clear-groups bash -c "$worker" worker "$op" "$displaynum" "${LEARNHARNESS_SYNC_MANAGED_QA_LOG:-}" "" "$helper" "$qa_root" "$release" "$expected_sha"
+  setpriv --reuid=1 --regid=1 --clear-groups bash -c "$worker" worker "$op" "$displaynum" "${LEARNHARNESS_SYNC_MANAGED_QA_LOG:-}" "" "$helper" "$qa_root" "$release" "$expected_sha"; then
+  if [[ $op == launch && -f $tmp/browser-error ]]; then
+    fail "$(cat "$tmp/browser-error")"
+  fi
+else
+  exit $?
+fi

@@ -1,4 +1,6 @@
-# v1.1.0 release readiness
+# v1.1.1 release readiness
+
+The managed OAuth browser handoff fix corrects the isolated URL guard's readability, adds host launch acknowledgement and sanitized failure reporting, and preserves the strict authorization request shape. [Focused disposable browser handoff evidence](evidence/managed-oauth-handoff-1.1.1.md) covers the bridge, not live ChatGPT authentication. The v1.1.1 GitHub release remains a prerelease.
 
 The [0.8.0 disposable qualification](evidence/learnharness-080-compatibility-2026-12-14.md) passed exact-binary download, private-cache selection, strict real-app capture, 0.7.0→0.8.0 record migration, application readback, rollback and interrupted-switch recovery. The daily upstream monitor prepares draft compatibility updates; it cannot enable an unknown executable on a user device. Existing v1.0.1 security evidence is reused where the code path did not change. The new download, migration and package changes require focused v1.1.0 checks in the [release checklist](RELEASE_CHECKLIST.md).
 

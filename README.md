@@ -4,7 +4,7 @@
 
 LearnHarness Sync is an independent, unofficial Linux companion for [LearnHarness](https://github.com/amosblomqvist/learnharness). It keeps a separate, local managed LearnHarness profile on each computer and exchanges qualified conversations and knowledge graph data directly between devices you pair. It is not endorsed by the LearnHarness developers.
 
-**v1.1.0 · Linux x86_64 prerelease.** Sync downloads exact reviewed upstream AppImages into its own private cache, supports LearnHarness 0.8.0 and keeps the previous managed version available during upgrades. Live ChatGPT account sign-in and the two-computer automatic real-data path still need final owner validation. See [release readiness](docs/RELEASE_READINESS.md) before relying on this prerelease for important study data.
+**v1.1.1 · Linux x86_64 prerelease.** Sync downloads exact reviewed upstream AppImages into its own private cache, supports LearnHarness 0.8.0 and keeps the previous managed version available during upgrades. This maintenance release fixes the managed ChatGPT browser handoff on Omarchy/Hyprland. Live ChatGPT account sign-in and the two-computer automatic real-data path still need final owner validation. See [release readiness](docs/RELEASE_READINESS.md) before relying on this prerelease for important study data.
 
 ![LearnHarness Sync v1 home with disposable fixture data](docs/evidence/ux/v1-fixture-home.png)
 
@@ -12,7 +12,7 @@ Screenshots use synthetic fixtures. [Pairing](docs/evidence/ux/v1-fixture-pairin
 
 ## Install
 
-Download the AppImage, DEB or RPM together with `SHA256SUMS` from the [v1.1.0 release](https://github.com/tenkejj/learnharness-sync/releases/tag/v1.1.0), then verify the download:
+Download the AppImage, DEB or RPM together with `SHA256SUMS` from the [v1.1.1 release](https://github.com/tenkejj/learnharness-sync/releases/tag/v1.1.1), then verify the download:
 
 ```sh
 sha256sum -c --ignore-missing SHA256SUMS
@@ -20,9 +20,9 @@ sha256sum -c --ignore-missing SHA256SUMS
 
 | Package | Run or install |
 |---|---|
-| AppImage | `chmod u+x LearnHarness-Sync_1.1.0_amd64.AppImage && ./LearnHarness-Sync_1.1.0_amd64.AppImage` |
-| Ubuntu/Debian | `sudo apt install ./LearnHarness-Sync_1.1.0_amd64.deb` |
-| Fedora/RPM | `sudo dnf install ./LearnHarness-Sync-1.1.0-1.x86_64.rpm` |
+| AppImage | `chmod u+x LearnHarness-Sync_1.1.1_amd64.AppImage && ./LearnHarness-Sync_1.1.1_amd64.AppImage` |
+| Ubuntu/Debian | `sudo apt install ./LearnHarness-Sync_1.1.1_amd64.deb` |
+| Fedora/RPM | `sudo dnf install ./LearnHarness-Sync-1.1.1-1.x86_64.rpm` |
 
 Arch Linux and Omarchy users can build the version-pinned [`learnharness-sync-bin` recipe](packaging/aur/README.md) after the release assets are published; the recipe is not itself an AUR listing.
 
