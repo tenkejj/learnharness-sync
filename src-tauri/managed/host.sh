@@ -48,9 +48,11 @@ if [[ $op == launch || $op == qa-populate || $op == qa-extend ]]; then
   tmp=$(mktemp -d)
   server=''
   browser_pid=''
+  controller_pid=''
   mkdir -m 755 -- "$tmp/display-close"
   cleanup() {
     if [[ -n $browser_pid ]]; then kill "$browser_pid" 2>/dev/null || true; wait "$browser_pid" 2>/dev/null || true; fi
+    if [[ -n $controller_pid ]]; then kill "$controller_pid" 2>/dev/null || true; wait "$controller_pid" 2>/dev/null || true; fi
     if [[ -n $server ]]; then kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true; fi
     rm -r -- "$tmp"
   }
@@ -94,9 +96,11 @@ if [[ $op == launch || $op == qa-populate || $op == qa-extend ]]; then
     xauth -q -f "$auth" add ":$candidate" . "$cookie"
     chmod 444 "$auth"
     if [[ -n ${WAYLAND_DISPLAY:-} && -x /usr/bin/Xwayland ]]; then
-      run_display Xwayland ":$candidate" -geometry 1120x760 -decorate -noreset -nolisten tcp -auth "$auth" >display.log 2>&1 &
+      # Geometry is only the first size. The compositor can resize the root;
+      # the controller below keeps Electron fitted to that changing root.
+      run_display Xwayland ":$candidate" -geometry 1120x760 -decorate -hidpi -noreset -nolisten tcp -auth "$auth" >display.log 2>&1 &
     elif [[ -n ${DISPLAY:-} && -x /usr/bin/Xephyr ]]; then
-      run_display Xephyr ":$candidate" -screen 1120x760 -noreset -nolisten tcp -auth "$auth" >display.log 2>&1 &
+      run_display Xephyr ":$candidate" -screen 1120x760 -resizeable -noreset -nolisten tcp -auth "$auth" >display.log 2>&1 &
     else
       fail 'A Wayland session with Xwayland, or an X11 session with Xephyr, is required.'
     fi
@@ -112,6 +116,16 @@ if [[ $op == launch || $op == qa-populate || $op == qa-extend ]]; then
     server=''
   done
   [[ $displaynum =~ ^[0-9]+$ && -S /tmp/.X11-unix/X$displaynum ]] || fail 'The private display did not start.'
+  controller=${LEARNHARNESS_SYNC_WINDOW_CONTROLLER:-}
+  [[ $controller == /* && -x $controller && ! -L $controller ]] || fail 'Managed window controller is unavailable.'
+  DISPLAY=":$displaynum" XAUTHORITY="$auth" "$controller" --managed-window-controller "$tmp/window-controller.ready" >window-controller.log 2>&1 &
+  controller_pid=$!
+  for _ in {1..120}; do
+    [[ -f $tmp/window-controller.ready ]] && break
+    kill -0 "$controller_pid" 2>/dev/null || break
+    sleep .05
+  done
+  [[ -f $tmp/window-controller.ready ]] && kill -0 "$controller_pid" 2>/dev/null || fail 'Managed window controller did not start.'
   mounts+=(--ro-bind "$tmp/squashfs-root" /app --ro-bind "$auth" /auth --ro-bind "/tmp/.X11-unix/X$displaynum" /display
            --ro-bind "$tmp/display-close" /display-close)
   if [[ $op == launch ]]; then

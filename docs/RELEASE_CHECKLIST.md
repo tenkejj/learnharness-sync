@@ -1,4 +1,13 @@
-# v1.0.0 release checklist
+# Release checklist
+
+## v1.0.1 maintenance release
+
+- [x] Dynamic managed-window resize, maximization and HiDPI on Omarchy/Hyprland passed with synthetic windows; a disposable real LearnHarness 0.7.0 managed window closed cleanly. [Evidence](evidence/managed-window-resize-1.0.1.md).
+- [x] Signed v1.0.1 AppImage, DEB, RPM, manifest and checksums built and verified; production smoke and package-content audit passed. [Artifact integrity](evidence/release-artifact-integrity-1.0.1.md).
+- [x] v1.0.1 AUR/Omarchy recipe stamped; local source verification, package build and extracted AppImage digest comparison passed. Fresh public-release download is pending publication. [AUR evidence](evidence/aur-package-v1.0.1.md).
+- [ ] v1.0.1 tag, GitHub prerelease and updater manifest published; asset digests verified.
+
+## v1.0.0 release
 
 This checklist records v1 source, package and publication evidence without promoting outstanding checks to passed status.
 

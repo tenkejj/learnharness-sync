@@ -650,6 +650,10 @@ async fn smoke_report(
     Ok(())
 }
 fn main() {
+    #[cfg(target_os = "linux")]
+    if std::env::args().nth(1).as_deref() == Some("--managed-window-controller") {
+        std::process::exit(managed::window_controller());
+    }
     let bridge_args: Vec<String> = std::env::args().collect();
     #[cfg(debug_assertions)]
     let interrupt_probe = bridge_args.len() == 3

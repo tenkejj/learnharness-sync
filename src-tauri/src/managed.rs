@@ -7,6 +7,21 @@ use std::{
     time::{Duration, Instant},
 };
 
+#[cfg(target_os = "linux")]
+pub fn window_controller() -> i32 {
+    use std::{ffi::CString, os::raw::c_char};
+    unsafe extern "C" {
+        fn managed_window_controller(ready_path: *const c_char) -> i32;
+    }
+    let Some(path) = std::env::args_os().nth(2) else {
+        return 64;
+    };
+    let Ok(path) = CString::new(std::os::unix::ffi::OsStrExt::as_bytes(path.as_os_str())) else {
+        return 64;
+    };
+    unsafe { managed_window_controller(path.as_ptr()) }
+}
+
 struct StagedHelper(PathBuf);
 
 impl Drop for StagedHelper {
@@ -606,6 +621,10 @@ fn qa_real_app_session(operation: &str) -> Result<String, String> {
         .env("PATH", "/usr/bin")
         .env("LANG", "C.UTF-8");
     configure_verified_image(&mut cmd)?;
+    cmd.env(
+        "LEARNHARNESS_SYNC_WINDOW_CONTROLLER",
+        std::env::current_exe().map_err(|_| "LearnHarness Sync executable unavailable")?,
+    );
     for key in [
         "HOME",
         "XDG_DATA_HOME",
@@ -678,6 +697,12 @@ pub fn run(operation: &str) -> Result<String, String> {
         .env("PATH", "/usr/bin")
         .env("LANG", "C.UTF-8");
     configure_verified_image(&mut cmd)?;
+    if operation == "launch" {
+        cmd.env(
+            "LEARNHARNESS_SYNC_WINDOW_CONTROLLER",
+            std::env::current_exe().map_err(|_| "LearnHarness Sync executable unavailable")?,
+        );
+    }
     for key in [
         "HOME",
         "XDG_DATA_HOME",

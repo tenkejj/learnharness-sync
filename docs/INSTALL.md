@@ -1,6 +1,6 @@
 # Install LearnHarness Sync on Linux
 
-The v1.0.0 packages target Linux x86_64. Download the AppImage, DEB or RPM and `SHA256SUMS` from the [v1.0.0 release](https://github.com/tenkejj/learnharness-sync/releases/tag/v1.0.0). Check the downloaded files in one directory:
+The v1.0.1 packages target Linux x86_64. Download the AppImage, DEB or RPM and `SHA256SUMS` from the [v1.0.1 release](https://github.com/tenkejj/learnharness-sync/releases/tag/v1.0.1). Check the downloaded files in one directory:
 
 ```sh
 sha256sum -c --ignore-missing SHA256SUMS
@@ -10,14 +10,14 @@ Choose one package:
 
 ```sh
 # Portable AppImage
-chmod u+x LearnHarness-Sync_1.0.0_amd64.AppImage
-./LearnHarness-Sync_1.0.0_amd64.AppImage
+chmod u+x LearnHarness-Sync_1.0.1_amd64.AppImage
+./LearnHarness-Sync_1.0.1_amd64.AppImage
 
 # Ubuntu or Debian
-sudo apt install ./LearnHarness-Sync_1.0.0_amd64.deb
+sudo apt install ./LearnHarness-Sync_1.0.1_amd64.deb
 
 # Fedora or another RPM distribution
-sudo dnf install ./LearnHarness-Sync-1.0.0-1.x86_64.rpm
+sudo dnf install ./LearnHarness-Sync-1.0.1-1.x86_64.rpm
 ```
 
 The AppImage has a GLIBC 2.39 symbol floor, as observed in the earlier package audit; this release is checked separately. If FUSE 2 is unavailable, run it with `--appimage-extract-and-run`. The DEB/RPM entries launch **LearnHarness Sync** from the application menu. Ubuntu 24.04.5 and Fedora 44 userlands were used for earlier package qualification; [release readiness](RELEASE_READINESS.md) records this build’s checks. Other distributions and graphics drivers can differ. Arch Linux and Omarchy users can build the version-pinned [`learnharness-sync-bin` recipe](../packaging/aur/README.md) once the release AppImage is published. A recipe in this repository is not an AUR listing. After the release asset and checksum are verified, run `makepkg -si` from `packaging/aur/` to install it through pacman.

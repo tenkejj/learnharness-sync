@@ -1,6 +1,6 @@
 [package]
 name = "learnharness-sync"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 license = "MIT"
 
@@ -12,6 +12,7 @@ managed-acceptance = ["harness-sync-native/managed-acceptance"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
+cc = "1"
 [dependencies]
 tauri = { version = "2", features = ["tray-icon"] }
 tokio = { version = "1", features = ["sync"] }

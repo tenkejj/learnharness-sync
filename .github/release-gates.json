@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "production_writer_exclusion_verified": true,
   "learnharness_schema_adapter_verified": true,
   "linux_native_install_verified": true,
@@ -8,7 +8,7 @@
   "native_quic_two_process_verified": true,
   "two_physical_devices_verified": false,
   "production_crash_recovery_verified": true,
-  "managed_compositor_close_verified": false,
+  "managed_compositor_close_verified": true,
   "provider_authentication_verified": false,
   "provider_flow_automated_verified": true,
   "existing_user_import_verified": true,

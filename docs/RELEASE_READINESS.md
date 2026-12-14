@@ -1,4 +1,6 @@
-# v1.0.0 release readiness
+# v1.0.1 release readiness
+
+v1.0.1 is a managed-window maintenance patch. Its [Omarchy resize and clean-close evidence](evidence/managed-window-resize-1.0.1.md) covers a 1.25-scale output, floating resize, maximization and a disposable managed LearnHarness 0.7.0 session. Earlier v1.0.0 production, security and package evidence below is reused where this patch does not change those paths. The v1.0.1 signed package and checksum evidence is recorded separately in the [release checklist](RELEASE_CHECKLIST.md).
 
 The [machine-readable gate](../.github/release-gates.json) separates required production checks from owner-only validation. A false gate is not treated as a passed test. The publication script selects GitHub prerelease status whenever any owner-only gate remains false. Known critical security or data-loss defects block binary publication.
 
@@ -16,7 +18,7 @@ The [machine-readable gate](../.github/release-gates.json) separates required pr
 
 ## Current source checks
 
-Integrated `cargo test --locked -p harness-sync-core -p harness-sync-native` passed 45 tests (11 core, 14 native unit, 20 native integration); three were ignored by design. A separate disposable Btrfs transaction test passed but its mapped-UID cleanup left only fixture subvolumes under ignored `target/`. The v1 browser fixture suite passed 12 of 12 checks. The pinned updater graph passed desktop `cargo check`. `cargo audit -q` found zero vulnerabilities after removing the updater ZIP feature and updating `serde_json` to 1.0.157. It still reports four warnings: unmaintained `chrono` and `proc-macro-error`, `glib` iterator unsoundness, and a yanked `pin-project-lite` version. These are not counted as passed vulnerability fixes.
+Integrated `cargo test --locked -p harness-sync-core -p harness-sync-native` passed 45 tests (11 core, 14 native unit, 20 native integration) for v1.0.0; three were ignored by design. A separate disposable Btrfs transaction test passed but its mapped-UID cleanup left only fixture subvolumes under ignored `target/`. The v1 browser fixture suite passed 12 of 12 checks. For v1.0.1, the [targeted resize and packaged close checks](evidence/managed-window-resize-1.0.1.md), desktop `cargo check` and Clippy passed. `cargo audit -q` found zero vulnerabilities. It reports seven warnings: unmaintained `chrono` and `proc-macro-error`, `glib` iterator unsoundness, and yanked `pin-project-lite`, `serde`, `serde_core` and `serde_derive` versions. These are not counted as passed vulnerability fixes. `npm audit --audit-level=high` found zero vulnerabilities.
 
 ## Owner validation still outstanding
 
