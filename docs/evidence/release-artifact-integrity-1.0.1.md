@@ -9,6 +9,6 @@
 | `LearnHarness-Sync_1.0.1_amd64.deb` | `5b4a7d5e741ca3fbf0a533d5436c6de9f7d3b0d966c7f072b09813b09a1f0359` |
 | `LearnHarness-Sync-1.0.1-1.x86_64.rpm` | `2c6eabe000dcb89f8ba148cf95f7b6cb2d547c02ac9800043c9d6b316bf79a3e` |
 | `latest.json` | `cae923d80f2cdb12009ad6b74c590816cc79320faf2014984a56663a777cb42a` |
-| `SHA256SUMS` | `68b5b104cacd6a67d2d78e934a1a866dd890cca556e39dc8f5826bbb8607ff82` |
+| `SHA256SUMS` (published, flat download format) | `d9ae5cbc7a419461b57e1ead34ec7a301953726aacc8449e27941a91f1f74822` |
 
-GitHub asset digests and the remote updater endpoint are checked after publication.
+The build directory's path-qualified `SHA256SUMS` has SHA-256 `68b5b104cacd6a67d2d78e934a1a866dd890cca556e39dc8f5826bbb8607ff82`. The release publisher rewrote it with bare filenames so users can verify a flat download directory. All six GitHub asset digests match the corresponding local files, and the five published checksum entries match their payloads. The release API confirms `isPrerelease=true`. The public raw updater endpoint is checked after the manifest commit reaches `main`.
