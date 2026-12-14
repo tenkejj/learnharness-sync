@@ -19,7 +19,7 @@
   "managed_deletion_safety_verified": true,
   "packaged_automatic_apply_readback_verified": true,
   "linux_upgrade_verified": true,
-  "release_artifact_integrity_verified": false,
+  "release_artifact_integrity_verified": true,
   "full_automatic_two_device_verified": false,
   "nested_record_tombstones_verified": false,
   "in_app_conflict_resolution_verified": true,

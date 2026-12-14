@@ -15,9 +15,15 @@ forbidden = {'identity.json','devices.json','ledger.json','sandbox.json','engine
 patterns = [re.compile(rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----\r?\n[A-Za-z0-9+/=\r\n]{48,}-----END'), re.compile(rb'gh[pousr]_[A-Za-z0-9]{30,}'), re.compile(rb'github_pat_[A-Za-z0-9_]{40,}'), re.compile(rb'AKIA[0-9A-Z]{16}')]
 # Manually inspected: this exact bundled public Unicode-name table contains the
 # AWS-prefix regex as concatenated dictionary words, not an AWS credential.
-PUBLIC_TABLE_SHA256 = '9be222982d717cd29b2ce262b4f7410bd2601725563bb2df4b3517f5fab2d199'
+PUBLIC_TABLE_MATCHES = {
+    ('9be222982d717cd29b2ce262b4f7410bd2601725563bb2df4b3517f5fab2d199', 972850),
+    ('acac4935b3c6dae2c2fb51445e5f25c1cdf64e03187ce3fe729cfdf8603eccb8', 1084582),
+}
 # Verified byte-for-byte against the official GnuTLS crypto-selftests-pk.c.
-PUBLIC_GNUTLS_SHA256 = '7f3e375be368b886e898a4f0ec0ee194a1179d50a4139b8dea10afff54dfd815'
+PUBLIC_GNUTLS_SHA256 = {
+    '7f3e375be368b886e898a4f0ec0ee194a1179d50a4139b8dea10afff54dfd815',
+    '8865c4995676397e7d25838c4f676a8b956d991f0719b96c3c2717b4584ad534',
+}
 PUBLIC_SELFTEST_MATCHES = {
 '8f7e981b1bf5ea40670d1215da5c92c7bcce577ea8296720cc0ea183f47d6503',
 '5ddf905c9d54ece0fe06ae61c74ca76af2a9a800f57637978eb6e37f9d3f2ce5',
@@ -61,12 +67,12 @@ for artifact in artifacts:
             for index, pattern in enumerate(patterns):
                 for match in pattern.finditer(data):
                     if (index == 3 and name == 'libunistring.so.5'
-                            and hashlib.sha256(data).hexdigest() == PUBLIC_TABLE_SHA256
-                            and match.start() == 972850
+                            and (hashlib.sha256(data).hexdigest(), match.start()) in PUBLIC_TABLE_MATCHES
+                            and match.group() == b'AKIA' + b'ISLANDISSHARITAL'
                             and data[match.start()-8:match.start()] == b'INWARDIS'):
-                        reviewed_false_positives.append({'file':str(path.relative_to(stage)), 'offset':match.start(), 'reason':'Manually reviewed public Unicode-name dictionary words; not a credential', 'sha256':PUBLIC_TABLE_SHA256})
+                        reviewed_false_positives.append({'file':str(path.relative_to(stage)), 'offset':match.start(), 'reason':'Manually reviewed public Unicode-name dictionary words; not a credential', 'sha256':hashlib.sha256(data).hexdigest()})
                     elif (index == 0 and name == 'libgnutls.so.30'
-                            and hashlib.sha256(data).hexdigest() == PUBLIC_GNUTLS_SHA256
+                            and hashlib.sha256(data).hexdigest() in PUBLIC_GNUTLS_SHA256
                             and hashlib.sha256(match.group()).hexdigest() in PUBLIC_SELFTEST_MATCHES):
                         reviewed_false_positives.append({'file':str(path.relative_to(stage)), 'offset':match.start(), 'reason':'Public GnuTLS cryptographic self-test vector; exact match verified against official upstream source', 'match_sha256':hashlib.sha256(match.group()).hexdigest(), 'source':'https://github.com/gnutls/gnutls/blob/master/lib/crypto-selftests-pk.c'})
                     else:
