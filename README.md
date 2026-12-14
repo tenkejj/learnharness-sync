@@ -44,7 +44,7 @@ To bring supported conversations from an existing profile, use **Import conversa
 | Platforms | Linux x86_64 AppImage, DEB and RPM |
 | LearnHarness | Exact pinned 0.8.0 and 0.7.0 builds for the shared reviewed online text schema; legacy 0.6.1 for its qualified offline subset |
 | Network | Mutually approved devices, authenticated direct QUIC transfer, LAN discovery and persistent trusted IPv4 endpoints such as Tailscale addresses; no relay or required account |
-| Data | Reviewed text conversations, message ordering, graph records and relationships, 0.7.0 folders and placements; complete-capture whole-file deletion records require exact parent and prior bytes; conflicting paths require an explicit in-app choice |
+| Data | Reviewed text conversations, message ordering, graph records and relationships, 0.7.0/0.8.0 folders and placements; complete-capture whole-file deletion records require exact parent and prior bytes; conflicting paths require an explicit in-app choice |
 | Safety | Device-local credentials, writer exclusion, quarantine, independent backup, transactional Apply, generation recovery and application readback |
 
 Unsupported attachments, arbitrary files, plugins, jobs and unknown durable records stop export or Apply. Missing files in an older or incomplete revision never imply deletion. Nested message, folder and graph entity deletions inside retained files remain unqualified. Conflicting paths are reviewed in-app against a fixed managed generation. Explicit one-way migration from a read-only 0.6.1 snapshot to an empty 0.7.0 vault is available; reverse migration is refused. [Compatibility matrix](docs/UPSTREAM_COMPATIBILITY.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Security](SECURITY.md)

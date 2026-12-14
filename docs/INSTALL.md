@@ -33,7 +33,7 @@ Managed profiles require:
 - `bubblewrap`, util-linux and `btrfs-progs`.
 - `xauth` plus rootful Xwayland on Wayland, or Xephyr for an X11 session.
 
-Sync reports a specific managed-launch refusal when a prerequisite is missing. It creates a separate, subordinate-UID-owned vault; it does not select or edit your ordinary LearnHarness profile. The managed 0.7.0 application has network access for its supported providers. Its ChatGPT browser sign-in uses a tightly limited host-browser handoff; upstream LearnHarness handles callback, refresh and logout. API keys and OAuth credentials stay on each device. Real-account sign-in still needs final validation. [Authentication](AUTHENTICATION.md)
+Sync reports a specific managed-launch refusal when a prerequisite is missing. It creates a separate, subordinate-UID-owned vault; it does not select or edit your ordinary LearnHarness profile. The managed 0.7.0/0.8.0 application has network access for its supported providers. Its ChatGPT browser sign-in uses a tightly limited host-browser handoff; upstream LearnHarness handles callback, refresh and logout. API keys and OAuth credentials stay on each device. Real-account sign-in still needs final validation. [Authentication](AUTHENTICATION.md)
 
 ## First use
 

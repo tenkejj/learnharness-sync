@@ -59,8 +59,10 @@ def verified_build(registry, version):
     if len(rows) != 1:
         raise RuntimeError(f"LearnHarness {version} has no unique verified build in the registry")
     row = rows[0]
+    expected_format = ("learnharness-0.6.1-disposable-v1" if version == "0.6.1"
+                       else "learnharness-0.7.0-disposable-v1")
     if (row.get("filename") != f"LearnHarness-{version}-x86_64.AppImage"
-            or row.get("wire_format") != f"learnharness-{version}-disposable-v1"
+            or row.get("wire_format") != expected_format
             or not isinstance(row.get("size"), int) or not 100_000_000 < row["size"] < 500_000_000
             or not isinstance(row.get("sha256"), str)
             or not re.fullmatch(r"[a-f0-9]{64}", row["sha256"])):
@@ -95,6 +97,14 @@ def environment(root, test=False):
     return env
 
 
+def sync_directory(path):
+    directory = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+
+
 def write_state(root, state):
     temporary = root / (MARKER + ".next")
     with temporary.open("x", encoding="utf-8") as target:
@@ -104,11 +114,7 @@ def write_state(root, state):
         target.flush()
         os.fsync(target.fileno())
     temporary.replace(root / MARKER)
-    directory = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
-    try:
-        os.fsync(directory)
-    finally:
-        os.close(directory)
+    sync_directory(root)
 
 
 def read_state(root):
@@ -126,6 +132,10 @@ def read_state(root):
     if build["sha256"] != state["learnharness_sha256"]:
         raise RuntimeError("Disposable LearnHarness build identity changed")
     verify_image(root / "home/Applications" / build["filename"], build)
+    pinned = root / "data/io.github.tenkejj.learnharness-sync/managed/pinned-images" / f'{build["sha256"]}.AppImage'
+    verify_image(pinned, build)
+    if (pinned.parent.parent / "selected-version").read_text() != build["version"] + "\n":
+        raise RuntimeError("Disposable managed version selection changed")
     for name in ("home", "data"):
         path = root / name
         if path.is_symlink() or not path.is_dir() or path.stat().st_uid != os.getuid():
@@ -162,6 +172,22 @@ def prepare(args):
             target.flush()
             os.fsync(target.fileno())
         verify_image(private_app, build)
+        pinned_dir = root / "data/io.github.tenkejj.learnharness-sync/managed/pinned-images"
+        pinned_dir.mkdir(parents=True, mode=0o700)
+        pinned_dir.parent.chmod(0o700)
+        pinned = pinned_dir / f'{build["sha256"]}.AppImage'
+        with private_app.open("rb") as source, pinned.open("xb") as target:
+            os.chmod(pinned, 0o700)
+            for chunk in iter(lambda: source.read(1024 * 1024), b""):
+                target.write(chunk)
+            target.flush()
+            os.fsync(target.fileno())
+        verify_image(pinned, build)
+        with (pinned_dir.parent / "selected-version").open("x") as target:
+            target.write(build["version"] + "\n")
+            target.flush()
+            os.fsync(target.fileno())
+        sync_directory(pinned_dir.parent)
         with registry.open("rb") as source, (root / REGISTRY).open("xb") as target:
             os.chmod(root / REGISTRY, 0o600)
             target.write(source.read())
@@ -184,8 +210,8 @@ def prepare(args):
             "acceptance": {"path": str(acceptance), "sha256": digest(acceptance)},
         })
     except BaseException:
-        # A private LearnHarness copy is the only file created before the
-        # marker. Never recursively delete a root after a vault may exist.
+        # Disposable verified images may already exist before the marker.
+        # Never recursively delete a root after a vault may exist.
         print(f"Preparation stopped; inspect this new disposable directory: {root}", file=sys.stderr)
         raise
     print(root)
@@ -313,7 +339,7 @@ def verify(root, state, chat_id, expected_messages):
     positions = json.loads(records["graph/positions.json"])["positions"]
     if len(positions) != 4 or not node_ids.issubset(positions) or not any(chain["id"] in positions for chain in chains):
         raise RuntimeError("Saved graph layout differs")
-    if state["learnharness_version"] == "0.7.0":
+    if state["learnharness_version"] in ("0.7.0", "0.8.0"):
         organization = json.loads(records["graph/source-organization.json"])
         folders = organization["folders"]
         if (organization["version"] != 1 or len(folders) != 1
@@ -337,7 +363,7 @@ def main():
     for name in ("parent", "ordinary", "acceptance", "learnharness"):
         create.add_argument("--" + name, type=Path, required=True)
     create.add_argument("--registry", type=Path, required=True)
-    create.add_argument("--version", required=True, choices=("0.6.1", "0.7.0"))
+    create.add_argument("--version", required=True, choices=("0.6.1", "0.7.0", "0.8.0"))
     for name in ("seed", "extend", "app", "learnharness", "snapshot", "verify"):
         action = choices.add_parser(name)
         action.add_argument("root", type=Path)

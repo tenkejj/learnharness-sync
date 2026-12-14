@@ -608,7 +608,6 @@ pub fn retain_verified_image(selected: &SelectedBuild, data: &Path) -> Result<Pa
 mod tests {
     use super::*;
     use std::fs::File;
-    use tempfile::TempDir;
 
     #[test]
     fn catalog_is_reviewed_and_versions_are_distinct_from_schema() {
@@ -628,7 +627,7 @@ mod tests {
 
     #[test]
     fn ordinary_installation_is_never_used_as_a_managed_executable() {
-        let temp = TempDir::new().unwrap();
+        let temp = crate::storage::test_tempdir();
         let apps = temp.path().join("home/Applications");
         fs::create_dir_all(&apps).unwrap();
         File::create(apps.join("LearnHarness-0.9.0-x86_64.AppImage")).unwrap();
