@@ -1,10 +1,10 @@
 {
-  "version": "1.0.1",
-  "notes": "LearnHarness Sync v1.0.1",
+  "version": "1.1.0",
+  "notes": "LearnHarness Sync v1.1.0",
   "platforms": {
     "linux-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTVVYydmd4U3ljejUySDhHZ1p0U05wRGVlb2RVK3BsOXpaNlE5RUZ4bm1QRERQTHBjWEphV0FsS0UrUi9nUkdHL0ZTQnpzSDFOSU5VNHc1RWhkYjk4Q24wMlI4Y1lMZEFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjgxODU5CWZpbGU6TGVhcm5IYXJuZXNzIFN5bmNfMS4wLjFfYW1kNjQuQXBwSW1hZ2UJdmVyc2lvbjoxLjAuMQoxUGVDRmo3RFMzc0NOTkhVMXp1eXlIOFBXc0MrUGFQQ1hHMXBDN1ZmbGdEVGlYVTRtK2xMT3FyMUMrYnk5aWpTd1E1clpwb2NyYTF1a0pueW1XWFBBQT09Cg==",
-      "url": "https://github.com/tenkejj/learnharness-sync/releases/download/v1.0.1/LearnHarness-Sync_1.0.1_amd64.AppImage"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTVVYydmd4U3ljejdyU2NlNlRneDNBckg1TWxnb2V1ckJoY1IzSll2OWJmNmptdk13akdtZkJFT0pJaTUvcXU3SGFob2tBRWtxRDBnZHRFOGpEUEduUE1HdWh2VDYvanc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Mjg2MjUyCWZpbGU6TGVhcm5IYXJuZXNzIFN5bmNfMS4xLjBfYW1kNjQuQXBwSW1hZ2UJdmVyc2lvbjoxLjEuMAp2K3NrbGdEcFQ5YnR0Z1hQalNGQWI1STlnNWNqbmwwTU1VY0l3WVJsZE1rbTZWcllKYnlhdmZBUTMvc3FEcE1uTEcvTmRHY0tlcGhVRE4xQTZKZ2tBUT09Cg==",
+      "url": "https://github.com/tenkejj/learnharness-sync/releases/download/v1.1.0/LearnHarness-Sync_1.1.0_amd64.AppImage"
     }
   }
 }
