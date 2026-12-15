@@ -5,7 +5,7 @@
 - [x] Reproduced the packaged failure: the isolated opener runs as mapped UID 1 and cannot read the host-created mode `600` URL guard.
 - [x] Corrected guard readability; synthetic PKCE authorization requests pass through the signed packaged opener and host relay to a disposable HTTPS handler. Unexpected origin and host relay refusal are blocked with sanitized errors; clean managed window close passes. The [final cross-platform CI run](https://github.com/tenkejj/learnharness-sync/actions/runs/49573648501) passed. [Browser handoff evidence](evidence/managed-oauth-handoff-1.1.1.md).
 - [x] Signed v1.1.1 AppImage, DEB, RPM, package audit, checksums, production smoke and local AUR recipe checks passed. [Artifact integrity](evidence/release-artifact-integrity-1.1.1.md) · [Package audit](evidence/native-package-audit-1.1.1.json) · [AUR evidence](evidence/aur-package-v1.1.1.md).
-- [ ] v1.1.1 tag, GitHub prerelease and public signed updater endpoint.
+- [x] v1.1.1 tag and GitHub prerelease published; all six asset digests and five published checksum entries verified. Fresh public AUR source download passed. The public updater endpoint matches the signed manifest byte for byte. [Artifact integrity](evidence/release-artifact-integrity-1.1.1.md) · [AUR evidence](evidence/aur-package-v1.1.1.md).
 
 Live ChatGPT sign-in, refresh and logout remain unverified. The v1.1.1 tag must retain prerelease status.
 
