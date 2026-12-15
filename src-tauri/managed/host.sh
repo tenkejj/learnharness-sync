@@ -188,7 +188,7 @@ OPENER
       source "$tmp/browser-bin/url-guard"
       while IFS= read -r -u 8 target; do
         if oauth_url_allowed "$target"; then
-          /usr/bin/xdg-open "$target" >/dev/null 2>&1 &
+          /usr/bin/xdg-open "$target" 8>&- 9>&- >/dev/null 2>&1 &
           open_pid=$!
           launch_result=opened
           # A browser can keep xdg-open alive for its whole session. Detect
