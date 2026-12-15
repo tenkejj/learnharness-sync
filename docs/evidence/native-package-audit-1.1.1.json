@@ -1,0 +1,89 @@
+{
+  "candidates": [
+    {
+      "artifact": "target/release/bundle/appimage/LearnHarness-Sync_1.1.1_amd64.AppImage",
+      "bytes": 92436984,
+      "sha256": "24bf72a8f3cfab6af4d09cd6a691c52f3d4d085c6ebaa8f50871e700ab67de90",
+      "extracted_regular_files": 369,
+      "external_engine_or_private_state_files": false,
+      "targeted_credentials_found": false,
+      "reviewed_false_positives": [
+        {
+          "file": "squashfs-root/usr/lib/libunistring.so.5",
+          "offset": 1084582,
+          "reason": "Manually reviewed public Unicode-name dictionary words; not a credential",
+          "sha256": "acac4935b3c6dae2c2fb51445e5f25c1cdf64e03187ce3fe729cfdf8603eccb8"
+        },
+        {
+          "file": "squashfs-root/usr/lib/libgnutls.so.30",
+          "offset": 1722944,
+          "reason": "Public GnuTLS cryptographic self-test vector; exact match verified against official upstream source",
+          "match_sha256": "8f7e981b1bf5ea40670d1215da5c92c7bcce577ea8296720cc0ea183f47d6503",
+          "source": "https://github.com/gnutls/gnutls/blob/master/lib/crypto-selftests-pk.c"
+        },
+        {
+          "file": "squashfs-root/usr/lib/libgnutls.so.30",
+          "offset": 1723200,
+          "reason": "Public GnuTLS cryptographic self-test vector; exact match verified against official upstream source",
+          "match_sha256": "5ddf905c9d54ece0fe06ae61c74ca76af2a9a800f57637978eb6e37f9d3f2ce5",
+          "source": "https://github.com/gnutls/gnutls/blob/master/lib/crypto-selftests-pk.c"
+        },
+        {
+          "file": "squashfs-root/usr/lib/libgnutls.so.30",
+          "offset": 1725856,
+          "reason": "Public GnuTLS cryptographic self-test vector; exact match verified against official upstream source",
+          "match_sha256": "effa052b9d20c73aa9aca90486f5d1cb32662e909d841d4049afe9a00b46d8da",
+          "source": "https://github.com/gnutls/gnutls/blob/master/lib/crypto-selftests-pk.c"
+        },
+        {
+          "file": "squashfs-root/usr/lib/libgnutls.so.30",
+          "offset": 1726080,
+          "reason": "Public GnuTLS cryptographic self-test vector; exact match verified against official upstream source",
+          "match_sha256": "0200ea14848fe59717c21a32ba6d7f8000a688b0e57b06b3bd515528f97f6d07",
+          "source": "https://github.com/gnutls/gnutls/blob/master/lib/crypto-selftests-pk.c"
+        },
+        {
+          "file": "squashfs-root/usr/lib/libgnutls.so.30",
+          "offset": 1726240,
+          "reason": "Public GnuTLS cryptographic self-test vector; exact match verified against official upstream source",
+          "match_sha256": "d34730e61db9f0788eb86bfd04f5c69d11713b16d834d28ca95782ec361a408c",
+          "source": "https://github.com/gnutls/gnutls/blob/master/lib/crypto-selftests-pk.c"
+        },
+        {
+          "file": "squashfs-root/usr/lib/libgnutls.so.30",
+          "offset": 1727072,
+          "reason": "Public GnuTLS cryptographic self-test vector; exact match verified against official upstream source",
+          "match_sha256": "6b5f7abf3daad2dee80976d65b8576f38b64d2a1618589f27a2877a26aac2714",
+          "source": "https://github.com/gnutls/gnutls/blob/master/lib/crypto-selftests-pk.c"
+        },
+        {
+          "file": "squashfs-root/usr/lib/libgnutls.so.30",
+          "offset": 1728992,
+          "reason": "Public GnuTLS cryptographic self-test vector; exact match verified against official upstream source",
+          "match_sha256": "1e4ef7695765f411b0b2c282757d8ba6dfe3379538d03b2a092b37537b726c9c",
+          "source": "https://github.com/gnutls/gnutls/blob/master/lib/crypto-selftests-pk.c"
+        }
+      ]
+    },
+    {
+      "artifact": "target/release/bundle/deb/LearnHarness-Sync_1.1.1_amd64.deb",
+      "bytes": 9241852,
+      "sha256": "20ad78b5bdb401a8b80712c93b7b62cc2f0040e8202eb218121d427cda16ac32",
+      "extracted_regular_files": 14,
+      "external_engine_or_private_state_files": false,
+      "targeted_credentials_found": false,
+      "reviewed_false_positives": []
+    },
+    {
+      "artifact": "target/release/bundle/rpm/LearnHarness-Sync-1.1.1-1.x86_64.rpm",
+      "bytes": 9246651,
+      "sha256": "3d3bb6d8c4cd1f9222c10143f2becaa5fe553038f79846088c87a868e0aa927d",
+      "extracted_regular_files": 13,
+      "external_engine_or_private_state_files": false,
+      "targeted_credentials_found": false,
+      "reviewed_false_positives": []
+    }
+  ],
+  "scope": "targeted filenames and common credential patterns; not exhaustive certification",
+  "installed": false
+}
