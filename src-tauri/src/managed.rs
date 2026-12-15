@@ -390,10 +390,8 @@ pub fn upgrade_to_latest() -> Result<serde_json::Value, String> {
                 run("recover")?;
                 target_state = run("status")?;
             }
-            if target_state == "new" {
-                if run("seed")? != "seeded" {
-                    return Err("The empty managed vault could not be prepared.".into());
-                }
+            if target_state == "new" && run("seed")? != "seeded" {
+                return Err("The empty managed vault could not be prepared.".into());
             }
             let empty_saved = target_state == "saved" && snapshot()?["files"] == 0;
             if target_state == "new" || empty_saved {
@@ -929,7 +927,6 @@ mod tests {
             "Managed sessions require Linux x86_64."
         );
     }
-
 
     #[test]
     fn snapshot_metadata_rejects_unsafe_manifest_entries() {
